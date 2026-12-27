@@ -2259,7 +2259,7 @@
   };
 
   // === FAMILY 4-DIGIT PIN LOCK (Remembers unlocked tablet in localStorage) ===
-  const PIN_STORE_KEY = 'lucy_exam_1151_pin_v2';
+  const PIN_STORE_KEY = 'lucy_exam_1151_pin_v3';
   // Salted FNV-1a hash of 4-digit family PIN (no plaintext stored)
   function pinHash(str) {
     let h = 2166136261;
@@ -2270,7 +2270,7 @@
     }
     return (h >>> 0).toString(16);
   }
-  const EXPECTED_PIN_HASH = 'd742585c';
+  const EXPECTED_PIN_HASH = 'dd44a065';
 
   const PinGate = {
     buf: '',
