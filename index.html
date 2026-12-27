@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Lucy 115上 期末考互動測驗系統 v3.0</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
+  <div id="pin-gate" class="pin-gate hidden no-print">
+    <div class="pin-card">
+      <div class="pin-badge">🔒 家庭專屬測驗空間</div>
+      <h2>Lucy 115上 期末考小幫手</h2>
+      <p class="muted">請輸入 4 位數家庭通關碼（平板輸入一次就會記住，下次不用重打！）</p>
+      <div id="pin-dots" class="pin-dots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div id="pin-error" class="pin-error hidden">通關碼不正確，請再試一次！</div>
+      <div class="pin-pad">
+        <button type="button" class="pin-key" onclick="PinGate.press('1')">1</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('2')">2</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('3')">3</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('4')">4</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('5')">5</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('6')">6</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('7')">7</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('8')">8</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('9')">9</button>
+        <button type="button" class="pin-key pin-fn" onclick="PinGate.clear()">清空</button>
+        <button type="button" class="pin-key" onclick="PinGate.press('0')">0</button>
+        <button type="button" class="pin-key pin-fn" onclick="PinGate.back()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Storage Warning Banner (Private Browsing / Quota Full Protection) -->
+    <div id="storage-warn" class="storage-warn hidden no-print">
+      ⚠️ 偵測到瀏覽器目前無法寫入儲存空間（可能是「私密瀏覽」模式），作答紀錄關閉視窗後會遺失，建議改用一般視窗開啟！
+    </div>
+
+    <!-- Top Header -->
+    <header id="top-bar" class="top-bar no-print">
+      <div class="brand" onclick="App.safeNav('home')">
+        <span class="brand-badge">115上 期末考</span>
+        <h1>Lucy 互動測驗小幫手</h1>
+      </div>
+
+      <div class="top-tools">
+        <button id="btn-sound" class="icon-btn" title="音效開關" onclick="App.toggleSound()">🔔</button>
+        <button id="btn-eyecare" class="icon-btn" title="護眼米黃模式" onclick="App.toggleEyecare()">👁️</button>
+        <button id="btn-fontsize" class="icon-btn" title="切換字體大小" onclick="App.cycleFontSize()">A</button>
+      </div>
+
+      <nav class="top-nav">
+        <button class="nav-btn active" data-view="home" onclick="App.safeNav('home')">🏠 選科出題</button>
+        <button class="nav-btn" data-view="mistakes" onclick="App.safeNav('mistakes')">
+          🔥 錯題複習 <span id="nav-mistake-badge" class="badge-pill hidden">0</span>
+        </button>
+        <button class="nav-btn" data-view="cram" onclick="App.safeNav('cram')">🚑 寶典・急救卡</button>
+        <button class="nav-btn" data-view="stats" onclick="App.safeNav('stats')">📊 弱點・家長報表</button>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-content" class="main-content">
+      <!-- VIEW 1: HOME / CONFIG -->
+      <section id="view-home" class="view active">
+        <!-- Daily Goal + Tonight's 15-min Prescription -->
+        <div class="hero-strip">
+          <div class="daily-card">
+            <div class="daily-head">
+              <strong>🎯 今日衝刺目標</strong>
+              <span id="daily-progress-text" class="daily-num">0 / 20 題</span>
+            </div>
+            <div class="progress-bar"><div id="daily-progress-fill" class="progress-fill" style="background:#16A34A"></div></div>
+            <div id="daily-sub-text" class="muted" style="margin-top:6px;">今日已克服 0 題錯題・穩紮穩打！</div>
+          </div>
+
+          <div class="sprint-card">
+            <div class="sprint-info">
+              <strong>💊 今晚 15 分鐘智慧複習處方箋</strong>
+              <span id="rx-summary-text">優先清到期錯題 ＋ 觀念弱點變形題 ＋ 未練單元補漏（10 題防背答案）</span>
+              <span id="rx-parent-tip" class="rx-tip"></span>
+            </div>
+            <button class="btn btn-accent" onclick="App.startTonightPrescription()">🚀 開始今晚處方</button>
+          </div>
+        </div>
+
+        <div id="mistake-banner" class="mistake-banner hidden">
+          <div class="banner-text">
+            <strong id="banner-mistake-title">🔥 有 0 題待加強錯題！</strong>
+            <span id="banner-mistake-sub">防背答案模式：優先出同觀念變形題，跨時段獨立答對 2 次即拿 ★★★ 畢業！</span>
+          </div>
+          <div class="banner-btns">
+            <button class="btn btn-danger" onclick="App.startMistakeQuiz('all', true)">🛡️ 變形重考錯題</button>
+            <button class="btn btn-outline" onclick="App.startMistakeQuiz('all', false)">原題重考</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">1. 選擇科目（四年級上學期・第二次段考純淨期末範圍）</h2>
+        <div id="subject-grid" class="subject-grid"></div>
+
+        <!-- Quiz Config Panel -->
+        <div id="config-panel" class="card config-panel">
+          <div class="config-header">
+            <div class="config-title-wrap">
+              <span id="cfg-icon" class="cfg-icon">📖</span>
+              <div>
+                <h3 id="cfg-subject-name">國語</h3>
+                <p id="cfg-subject-meta" class="muted">翰林 4上 ｜ 第 7 ～ 12 課</p>
+              </div>
+            </div>
+            <div class="cfg-quick-actions">
+              <button class="btn btn-gold" onclick="App.startMockFinalExam()">🏆 100 分模擬段考（20題・35分）</button>
+              <button class="btn btn-accent" onclick="App.startSubjectDynamicChallenge()">🎲 動態變形特訓（10題）</button>
+              <button class="btn btn-outline" onclick="App.startGoldenSprint(App.getCurrentSubject())">⚡ 本科黃金弱點卷</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="group-label">選擇單元範圍（可複選，不選代表期末全範圍）</label>
+            <div id="unit-chips" class="chip-group"></div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-group">
+              <label class="group-label">難度篩選（已排除過簡單送分題）</label>
+              <div class="seg-group" id="diff-seg">
+                <button class="seg-btn active" data-val="all" onclick="App.setConfig('difficulty','all')">全部（中＋困難）</button>
+                <button class="seg-btn" data-val="medium" onclick="App.setConfig('difficulty','medium')">中等</button>
+                <button class="seg-btn" data-val="hard" onclick="App.setConfig('difficulty','hard')">困難・素養</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <label class="group-label">作答模式</label>
+              <div class="seg-group" id="mode-seg">
+                <button class="seg-btn active" data-val="instant" onclick="App.setConfig('mode','instant')">⚡ 即時批改（含兩段提示）</button>
+                <button class="seg-btn" data-val="exam" onclick="App.setConfig('mode','exam')">📝 自由模擬考（跳題＋交卷計分）</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-group">
+              <label class="group-label">題數設定</label>
+              <div class="seg-group" id="count-seg">
+                <button class="seg-btn" data-val="5" onclick="App.setConfig('count',5)">5 題</button>
+                <button class="seg-btn active" data-val="10" onclick="App.setConfig('count',10)">10 題</button>
+                <button class="seg-btn" data-val="15" onclick="App.setConfig('count',15)">15 題</button>
+                <button class="seg-btn" data-val="20" onclick="App.setConfig('count',20)">20 題</button>
+                <button class="seg-btn" data-val="999" onclick="App.setConfig('count',999)">全部</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <label class="group-label">防背答案與變形題設定（四科通用）</label>
+              <label class="toggle-box">
+                <input type="checkbox" id="chk-mix-dynamic" checked />
+                <span>🛡️ 自動洗牌選項 ＋ 混入動態變形題（杜絕背位置與死背）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="config-footer">
+            <span id="cfg-available-hint" class="muted">符合條件題目：0 題</span>
+            <button class="btn btn-primary btn-lg" onclick="App.startConfiguredQuiz()">🚀 開始作答</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ RUNNER -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-topbar">
+          <button class="btn btn-ghost btn-sm" onclick="App.confirmExitQuiz()">← 返回</button>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="quiz-title-label">國語・即時練習</span>
+              <span id="quiz-combo-pill" class="combo-pill hidden">🔥 3 連對！</span>
+              <span id="quiz-timer-wrap" class="timer-pill hidden">
+                <span id="quiz-timer-text">⏱️ 35:00</span>
+                <button class="timer-hide-btn" onclick="App.toggleTimerHide()" title="顯示或隱藏計時器">👁️</button>
+              </span>
+              <strong id="quiz-progress-text">第 1 / 10 題</strong>
+            </div>
+            <div class="progress-bar"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+          </div>
+          <div class="quiz-top-btns">
+            <button id="btn-tts" class="btn btn-outline btn-sm" onclick="App.toggleSpeak()">🔊 朗讀</button>
+            <button id="btn-tts-rate" class="btn btn-outline btn-sm" onclick="App.toggleSpeechRate()" title="切換朗讀語速">1.0x</button>
+            <button class="btn btn-outline btn-sm" onclick="Scratchpad.toggle()">✏️ 計算紙</button>
+          </div>
+        </div>
+
+        <!-- Exam Mode Question Navigator -->
+        <div id="exam-nav-bar" class="exam-nav-bar hidden"></div>
+
+        <div id="question-card" class="card question-card">
+          <div class="q-top-row">
+            <div class="q-badges">
+              <span id="q-unit-badge" class="pill pill-unit">第7課</span>
+              <span id="q-diff-badge" class="pill pill-hard">困難</span>
+              <span id="q-type-badge" class="pill pill-type">選擇題</span>
+              <span id="q-concept-badge" class="pill pill-concept">觀念</span>
+              <span id="q-variant-badge" class="pill pill-variant hidden">🔁 變形題</span>
+            </div>
+            <div class="q-top-actions">
+              <button id="btn-hint" class="btn btn-sm btn-hint hidden" onclick="App.revealNextHint()">💡 先想一下（提示 0/2）</button>
+              <button id="btn-flag-q" class="btn btn-sm btn-ghost hidden" onclick="App.toggleFlagCurrent()">🚩 標記不確定</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Responsive Body (Landscape Tablet Split-View when Passage or SVG exists!) -->
+          <div class="q-body">
+            <div id="q-media-pane" class="q-media-pane hidden">
+              <div id="q-passage-wrap" class="hidden">
+                <div class="passage-toolbar">
+                  <span>📄 閱讀短文（點擊句子可畫黃色螢光筆找證據！）</span>
+                  <button class="btn-link" onclick="App.clearPassageHighlights()">清除螢光</button>
+                </div>
+                <div id="q-passage" class="q-passage"></div>
+              </div>
+              <div id="q-svg" class="q-svg hidden"></div>
+            </div>
+
+            <div class="q-interact-pane">
+              <div id="q-hint-box" class="q-hint-box hidden"></div>
+              <div id="q-prompt" class="q-prompt"></div>
+
+              <!-- Dynamic answer interaction area -->
+              <div id="q-answer-area" class="q-answer-area"></div>
+
+              <!-- Instant Feedback Box -->
+              <div id="q-feedback" class="q-feedback hidden">
+                <div id="q-feedback-header" class="feedback-header"></div>
+                <div id="q-feedback-answer" class="feedback-answer"></div>
+                <div id="q-feedback-explain" class="feedback-explain"></div>
+
+                <!-- Root-Cause Tagging when Wrong -->
+                <div id="q-reason-box" class="reason-box hidden">
+                  <span class="reason-label">📌 記一下為什麼錯（幫助今晚處方精準抓弱點）：</span>
+                  <div class="reason-btns">
+                    <button class="reason-btn" data-reason="careless" onclick="App.tagErrorReason('careless')">😵 粗心算錯</button>
+                    <button class="reason-btn" data-reason="misread" onclick="App.tagErrorReason('misread')">👀 沒看清題目</button>
+                    <button class="reason-btn" data-reason="concept" onclick="App.tagErrorReason('concept')">🧩 觀念還不熟</button>
+                  </div>
+                </div>
+
+                <div class="feedback-actions">
+                  <button id="btn-variant" class="btn btn-accent hidden" onclick="App.spawnVariantQuestion()">
+                    🔁 立刻練一題「同觀念變形題」
+                  </button>
+                  <button id="btn-grid-write" class="btn btn-outline hidden" onclick="App.openChineseGridForCurrent()">
+                    ✍️ 在田字格手寫一遍
+                  </button>
+                </div>
+              </div>
+
+              <div class="q-footer">
+                <div id="q-source" class="q-source muted"></div>
+                <div class="q-nav-actions">
+                  <button id="btn-prev" class="btn btn-ghost hidden" onclick="App.prevQuestion()">上一題</button>
+                  <button id="btn-check" class="btn btn-primary btn-lg" onclick="App.submitCurrent()">確認送出</button>
+                  <button id="btn-next" class="btn btn-primary btn-lg hidden" onclick="App.nextQuestion()">下一題 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SUMMARY -->
+      <section id="view-summary" class="view">
+        <div class="card summary-card">
+          <div class="summary-hero">
+            <div id="sum-score-ring" class="score-ring">100</div>
+            <div>
+              <h2 id="sum-headline">太棒了！</h2>
+              <p id="sum-sub" class="muted">答對 10 / 10 題</p>
+            </div>
+          </div>
+
+          <!-- Unit Score Breakdown (especially for 100-pt Mock Final Exam!) -->
+          <div id="sum-unit-breakdown" class="unit-breakdown hidden"></div>
+
+          <div class="summary-actions">
+            <button id="btn-variant-wrong" class="btn btn-accent hidden" onclick="App.practiceSessionVariants()">🔁 針對本次錯題出「變形題」</button>
+            <button id="btn-retry-wrong" class="btn btn-danger hidden" onclick="App.retrySessionWrongs()">🔥 重練本次原錯題</button>
+            <button class="btn btn-primary" onclick="App.goHome()">🏠 回首頁選其他科</button>
+          </div>
+
+          <h3 class="sub-heading">作答明細與詳解（答錯題可直接補標錯因）</h3>
+          <div id="sum-review-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MISTAKES (with Spaced Repetition Tiers!) -->
+      <section id="view-mistakes" class="view">
+        <div class="card">
+          <div class="panel-header">
+            <div>
+              <h2>🔥 錯題本（跨時段防假懂・星等熟練追蹤）</h2>
+              <p class="muted">☆☆☆ 待攻克 → ★☆☆ 剛練過（8 小時後或明日驗證）→ ★★☆ 今日到期驗證 → ★★★ 跨時段獨立對 2 次且過變形題即畢業！</p>
+            </div>
+            <div class="header-btns">
+              <button class="btn btn-accent" onclick="App.startMistakeQuiz(App.getMistakeFilter(), true)">🛡️ 變形重考錯題</button>
+              <button class="btn btn-danger" onclick="App.startMistakeQuiz(App.getMistakeFilter(), false)">原題重考</button>
+            </div>
+          </div>
+          <div id="mistakes-filter" class="chip-group" style="margin-bottom:16px;"></div>
+          <div id="mistakes-list" class="mistakes-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: CRAM SHEET & BUILT-IN CHEAT SHEET -->
+      <section id="view-cram" class="view">
+        <div class="card">
+          <div class="panel-header no-print">
+            <div>
+              <h2>🚑 考前必背陷阱寶典 ＆ 個人急救卡</h2>
+              <p class="muted">考前 10 分鐘黃金速讀！開啟「遮罩自我抽考」點擊翻牌驗證，也能一鍵列印 A4 兩欄考前小抄。</p>
+            </div>
+            <div class="header-btns">
+              <button id="btn-cram-mask" class="btn btn-accent" onclick="App.toggleCramMask()">🙈 開啟遮罩抽考</button>
+              <button class="btn btn-outline" onclick="window.print()">🖨️ 列印 A4 小抄</button>
+            </div>
+          </div>
+
+          <div class="seg-group no-print" style="margin-bottom:14px;">
+            <button id="tab-cram-ref" class="seg-btn active" onclick="App.setCramTab('ref')">📖 四科必考陷阱寶典</button>
+            <button id="tab-cram-personal" class="seg-btn" onclick="App.setCramTab('personal')">🩹 我的個人錯題急救卡</button>
+          </div>
+
+          <div class="print-only-header">
+            <h2>Lucy 115上 期末考・必考陷阱與個人急救小抄</h2>
+          </div>
+          <div id="cram-filter" class="chip-group no-print" style="margin-bottom:16px;"></div>
+          <div id="cram-list" class="cram-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: STATS / PARENT 5-SEC REPORT / HEATMAP -->
+      <section id="view-stats" class="view">
+        <div class="card">
+          <div class="panel-header">
+            <div>
+              <h2>📊 家長 5 秒備戰紅綠燈 ＆ 弱點分析</h2>
+              <p class="muted">一眼看懂四科備戰狀態，點擊任何單元方塊或弱點觀念即可直接開練特訓！</p>
+            </div>
+            <div class="header-btns">
+              <button class="btn btn-outline" onclick="App.exportProgress()">💾 匯出學習紀錄</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                📂 匯入紀錄
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="App.importProgress(event)" />
+              </label>
+              <button class="btn btn-ghost" onclick="App.resetProgress()">🗑️ 清除紀錄</button>
+            </div>
+          </div>
+
+          <div id="parent-readiness" class="parent-grid"></div>
+
+          <h3 class="sub-heading" style="margin-top:22px;">🗺️ 單元掌握度熱力格（點擊任一單元立即 10 題特訓）</h3>
+          <div id="stats-heatmap" class="heatmap-wrap"></div>
+
+          <div class="stats-two-col">
+            <div>
+              <h3 class="sub-heading">📌 錯因診斷分析</h3>
+              <div id="stats-reasons" class="reason-summary"></div>
+            </div>
+            <div>
+              <h3 class="sub-heading">📈 最近測驗分數趨勢（含模擬段考）</h3>
+              <div id="stats-trend" class="trend-box"></div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" style="margin-top:22px;">⚠️ 最常錯的觀念排行榜（點擊任一列立刻開練 5 題）</h3>
+          <div id="stats-weak-concepts" class="weak-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tablet Scratchpad 2.0++ Modal / Dock / 田字格 -->
+  <div id="scratchpad-modal" class="scratchpad-modal mode-overlay hidden no-print">
+    <div class="scratchpad-box">
+      <div class="scratchpad-toolbar">
+        <div class="scratch-mode-btns">
+          <button class="btn btn-sm btn-outline active" data-scratch-mode="overlay" onclick="Scratchpad.setMode('overlay')">🪟 透明寫</button>
+          <button id="btn-scratch-pass" class="btn btn-sm btn-outline" onclick="Scratchpad.togglePassthrough()">👆 穿透點題</button>
+          <button class="btn btn-sm btn-outline" data-scratch-mode="dock" onclick="Scratchpad.setMode('dock')">📱 右側欄</button>
+          <button class="btn btn-sm btn-outline" data-scratch-mode="solid" onclick="Scratchpad.setMode('solid')">📄 白紙</button>
+          <button class="btn btn-sm btn-outline" data-scratch-mode="grid" onclick="Scratchpad.setMode('grid')">✍️ 田字格</button>
+        </div>
+        <div class="scratch-btns">
+          <button class="btn btn-sm btn-outline active" data-scratch-color="#1E293B" onclick="Scratchpad.setColor('#1E293B')">⚫</button>
+          <button class="btn btn-sm btn-outline" data-scratch-color="#DC2626" onclick="Scratchpad.setColor('#DC2626')">🔴</button>
+          <button class="btn btn-sm btn-outline" data-scratch-color="#2563EB" onclick="Scratchpad.setColor('#2563EB')">🔵</button>
+          <button class="btn btn-sm btn-outline" data-scratch-width="2" onclick="Scratchpad.setThickness(2)">細</button>
+          <button class="btn btn-sm btn-outline active" data-scratch-width="3.5" onclick="Scratchpad.setThickness(3.5)">中</button>
+          <button class="btn btn-sm btn-outline" data-scratch-width="6" onclick="Scratchpad.setThickness(6)">粗</button>
+          <button id="btn-scratch-eraser" class="btn btn-sm btn-outline" onclick="Scratchpad.setTool('eraser')">🧽</button>
+          <button class="btn btn-sm btn-outline" onclick="Scratchpad.undo()">↩️</button>
+          <button class="btn btn-sm btn-outline" onclick="Scratchpad.clear()">🧹</button>
+          <button class="btn btn-sm btn-primary" onclick="Scratchpad.toggle(false)">收起</button>
+        </div>
+      </div>
+      <canvas id="scratchpad-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Load All Banks & Engines (100% offline compatible via file:// or start_server.py) -->
+  <script src="data/chinese.js"></script>
+  <script src="data/chinese_extra.js"></script>
+  <script src="data/math.js"></script>
+  <script src="data/math_extra.js"></script>
+  <script src="data/science.js"></script>
+  <script src="data/science_extra.js"></script>
+  <script src="data/social.js"></script>
+  <script src="data/social_extra.js"></script>
+  <script src="data/cheatsheet.js"></script>
+  <script src="js/math-generator.js"></script>
+  <script src="js/variant-engine.js"></script>
+  <script src="js/hint-engine.js"></script>
+  <script src="js/scratchpad.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
