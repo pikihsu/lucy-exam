@@ -865,6 +865,95 @@ body[data-theme="eyecare"] .sync-details { background: #F5EFE0; }
   font-size: 0.92rem;
 }
 
+/* === v4.0 Teacher Challenge Pill & Timing Diagnostics === */
+.pill-teacher {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  font-weight: 900;
+}
+
+.timing-box {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+}
+body[data-theme="eyecare"] .timing-box {
+  background: #F3ECDC;
+  border-color: #D8CCB0;
+}
+.timing-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.timing-pace-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.timing-pace-pill.ok { background: #DCFCE7; color: #166534; }
+.timing-pace-pill.warn { background: #FEF3C7; color: #92400E; }
+.timing-pace-pill.slow { background: #FEE2E2; color: #991B1B; }
+
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.timing-type-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+.timing-type-card strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+.timing-holes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.timing-hole-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  flex-wrap: wrap;
+}
+.timing-hole-row.is-wrong { border-left: 4px solid var(--danger); }
+.timing-hole-row.is-ok { border-left: 4px solid var(--success); }
+.timing-sec-badge {
+  font-weight: 900;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.review-time-pill {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #475569;
+  background: #F1F5F9;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   :root, body[data-theme="eyecare"] { --bg: #FFFFFF !important; --card: #FFFFFF !important; }

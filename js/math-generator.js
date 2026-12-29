@@ -505,6 +505,116 @@
     };
   }
 
+  // 22. U9 動態兩步驟：分數乘整數再借位減法（情境素養）
+  function genU9MulBorrow() {
+    const dens = [4, 5, 6, 7, 8, 9, 10];
+    let den = 6, eachNum = 5, cnt = 4, usedNum = 20;
+    for (let tries = 0; tries < 20; tries++) {
+      den = dens[randInt(0, dens.length - 1)];
+      eachNum = randInt(Math.max(2, Math.floor(den / 2)), den - 1);
+      cnt = randInt(3, 6);
+      usedNum = eachNum * cnt;
+      if (usedNum % den !== 0 && usedNum > den) break;
+    }
+    const usedW = Math.floor(usedNum / den);
+    const usedR = usedNum % den;
+    const totalWhole = usedW + randInt(2, 4);
+    const remNum = totalWhole * den - usedNum;
+    const remW = Math.floor(remNum / den);
+    const remR = remNum % den;
+    const scenes = [
+      { item: '綜合果汁', unit: '公升', pack: '壺', act: '裝了' },
+      { item: '紅色緞帶', unit: '公尺', pack: '份禮物', act: '包裝了' },
+      { item: '低筋麵粉', unit: '公斤', pack: '盤餅乾', act: '製作了' },
+      { item: '白色油漆', unit: '公升', pack: '面牆', act: '粉刷了' }
+    ];
+    const sc = scenes[randInt(0, scenes.length - 1)];
+    return {
+      id: uid('dyn-u9mb'), unit: 'U9', difficulty: 'hard', type: 'fill', inputMode: 'fraction',
+      concept: '分數乘整數再借位減法（動態延伸）', conceptGroup: 'math-u9-frac-sub',
+      mathGeneratorKey: 'u9-mul-borrow', isTeacherChallenge: true, teacherTag: '兩步借位',
+      source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true,
+      prompt: `店裡原本準備了 ${totalWhole} ${sc.unit}${sc.item}，${sc.act} ${cnt} ${sc.pack}，每${sc.pack.length > 1 ? sc.pack.slice(0, 1) : sc.pack}用掉 ${eachNum}/${den} ${sc.unit}。請問還「剩下」幾${sc.unit}${sc.item}？（請寫成帶分數）`,
+      placeholder: '輸入帶分數（例如：整數又分子/分母）',
+      answer: [`${remW}又${remR}/${den}`, `${remW} ${remR}/${den}`],
+      explanation: `第一步：${eachNum}/${den} × ${cnt} ＝ ${usedNum}/${den} ＝ ${usedW}又${usedR}/${den}（${sc.unit}）。第二步向整數借 1：${totalWhole} － ${usedW}又${usedR}/${den} ＝ ${totalWhole - 1}又${den}/${den} － ${usedW}又${usedR}/${den} ＝ ${remW}又${remR}/${den}（${sc.unit}）！`
+    };
+  }
+
+  // 23. U10 動態含省略符號雙折線氣溫圖
+  function genU10OmittedDualLine() {
+    const months = ['1月', '2月', '3月', '4月', '5月', '6月'];
+    const baseOpts = [14, 16, 18];
+    const base = baseOpts[randInt(0, baseOpts.length - 1)];
+    const maxTick = base + 14;
+    const cityA = [base + randInt(0, 2)];
+    const cityB = [cityA[0] + randInt(4, 6)];
+    for (let i = 1; i < 6; i++) {
+      cityA.push(Math.min(maxTick - 1, cityA[i - 1] + randInt(1, 3)));
+      cityB.push(Math.min(maxTick, cityB[i - 1] + randInt(0, 2)));
+    }
+    const diffs = months.map((_, i) => Math.abs(cityB[i] - cityA[i]));
+    let maxDiff = -1, maxIdx = 0, minDiff = 999, minIdx = 0;
+    diffs.forEach((d, i) => {
+      if (d > maxDiff) { maxDiff = d; maxIdx = i; }
+      if (d < minDiff) { minDiff = d; minIdx = i; }
+    });
+    const gap = maxDiff - minDiff;
+    const xPos = (i) => 95 + i * 57;
+    const yPos = (t) => 170 - (t - base) * 10;
+    const polyA = cityA.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+    const polyB = cityB.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+    let gridLines = '';
+    let yLabels = '<text x="54" y="199">0</text>';
+    for (let t = base; t <= maxTick; t += 2) {
+      const y = yPos(t);
+      if (t < maxTick) gridLines += `<line x1="62" y1="${y}" x2="405" y2="${y}"/>`;
+      yLabels += `<text x="54" y="${y + 4}">${t}</text>`;
+    }
+    const dotsA = cityA.map((v, i) => `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="4"/><text x="${xPos(i)}" y="${yPos(v) + 14}" font-size="9.5" text-anchor="middle" fill="#1E3A8A" font-weight="bold">${v}</text>`).join('');
+    const dotsB = cityB.map((v, i) => `<rect x="${xPos(i) - 3.5}" y="${yPos(v) - 3.5}" width="7" height="7"/><text x="${xPos(i)}" y="${yPos(v) - 7}" font-size="9.5" text-anchor="middle" fill="#9A3412" font-weight="bold">${v}</text>`).join('');
+    const svg = `<svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" style="max-width:440px;width:100%;height:auto;display:block;margin:0 auto;">
+      <rect x="0" y="0" width="440" height="230" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="220" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#0F172A">北區與南區 1～6 月氣溫雙折線圖（℃・省略符號）</text>
+      <line x1="62" y1="30" x2="62" y2="176" stroke="#334155" stroke-width="2"/>
+      <path d="M55 184 L62 180 L69 184" fill="none" stroke="#334155" stroke-width="1.8"/>
+      <line x1="62" y1="176" x2="62" y2="196" stroke="#334155" stroke-width="2"/>
+      <line x1="62" y1="196" x2="405" y2="196" stroke="#334155" stroke-width="2"/>
+      <g stroke="#E2E8F0" stroke-width="1">${gridLines}</g>
+      <g font-size="11" fill="#475569" text-anchor="end">${yLabels}</g>
+      <g font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">${months.map((m, i) => `<text x="${xPos(i)}" y="213">${m}</text>`).join('')}</g>
+      <polyline points="${polyA}" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+      <g fill="#2563EB">${dotsA}</g>
+      <polyline points="${polyB}" fill="none" stroke="#EA580C" stroke-width="2.5"/>
+      <g fill="#EA580C">${dotsB}</g>
+      <rect x="292" y="152" width="106" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <circle cx="306" cy="164" r="3.5" fill="#2563EB"/><text x="316" y="168" font-size="11" fill="#1E3A8A">北區（℃）</text>
+      <rect x="302.5" y="175" width="7" height="7" fill="#EA580C"/><text x="316" y="183" font-size="11" fill="#9A3412">南區（℃）</text>
+    </svg>`;
+    const askRise = Math.random() < 0.4;
+    if (askRise) {
+      const rise = cityA[5] - cityA[0];
+      return {
+        id: uid('dyn-u10odl'), unit: 'U10', difficulty: 'hard', type: 'fill', inputMode: 'numeric',
+        concept: '含省略符號雙折線圖變化量（動態延伸）', conceptGroup: 'math-u10-line-chart',
+        mathGeneratorKey: 'u10-omitted-dual-line', isTeacherChallenge: true, teacherTag: '省略軸陷阱',
+        source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true, svg,
+        prompt: '觀察這張含省略符號的雙折線氣溫圖，請問「北區」從 1 月到 6 月總共上升了幾 ℃？（只需填數字）',
+        placeholder: '輸入數字（℃）', answer: [String(rise), `${rise}度`, `${rise}℃`],
+        explanation: `北區 1 月是 ${cityA[0]}℃，6 月是 ${cityA[5]}℃，總共上升 ${cityA[5]} － ${cityA[0]} ＝ ${rise}℃！`
+      };
+    }
+    return {
+      id: uid('dyn-u10odl'), unit: 'U10', difficulty: 'hard', type: 'fill', inputMode: 'numeric',
+      concept: '含省略符號雙折線圖溫差比較（動態延伸）', conceptGroup: 'math-u10-line-chart',
+      mathGeneratorKey: 'u10-omitted-dual-line', isTeacherChallenge: true, teacherTag: '圖表陷阱',
+      source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true, svg,
+      prompt: '觀察雙折線氣溫圖，請問「兩地溫差最大的月份」與「兩地溫差最小的月份」，溫差「相差」幾 ℃？（只需填數字）',
+      placeholder: '輸入數字（℃）', answer: [String(gap), `${gap}度`, `${gap}℃`],
+      explanation: `各月兩地溫差：${months.map((m, i) => `${m} ${diffs[i]}℃`).join('、')}。最大是 ${months[maxIdx]}（${maxDiff}℃），最小是 ${months[minIdx]}（${minDiff}℃），相差 ${maxDiff} － ${minDiff} ＝ ${gap}℃！`
+    };
+  }
+
   const GENERATORS = {
     'u6-congruent': genU6Congruent,
     'u6-triangle-type': genU6TriangleType,
@@ -521,20 +631,22 @@
     'u8-word-bracket': genU8WordBracket,
     'u8-word-save': genU8WordSave,
     'u9-fraction-borrow': genU9FractionBorrow,
+    'u9-mul-borrow': genU9MulBorrow,
     'u9-fraction-mul': genU9FractionMul,
     'u9-frac-range': genU9FracRange,
     'u9-frac-convert': genU9FracConvert,
     'u9-frac-reverse': genU9FracReverse,
     'u10-chart-svg': genU10ChartSvg,
-    'u10-line-svg': genU10LineSvg
+    'u10-line-svg': genU10LineSvg,
+    'u10-omitted-dual-line': genU10OmittedDualLine
   };
 
   const UNIT_TO_KEYS = {
     U6: ['u6-congruent', 'u6-triangle-type', 'u6-isosceles-angle', 'u6-isosceles-perim'],
     U7: ['u7-decimal-unit', 'u7-decimal-compose', 'u7-decimal-sub', 'u7-decimal-compare-chain', 'u7-decimal-blank', 'u7-decimal-word'],
     U8: ['u8-order-ops', 'u8-equiv-rule', 'u8-word-bracket', 'u8-word-save'],
-    U9: ['u9-fraction-borrow', 'u9-fraction-mul', 'u9-frac-range', 'u9-frac-convert', 'u9-frac-reverse'],
-    U10: ['u10-chart-svg', 'u10-line-svg']
+    U9: ['u9-fraction-borrow', 'u9-mul-borrow', 'u9-fraction-mul', 'u9-frac-range', 'u9-frac-convert', 'u9-frac-reverse'],
+    U10: ['u10-chart-svg', 'u10-line-svg', 'u10-omitted-dual-line']
   };
 
   window.MATH_GENERATOR = {

@@ -18,19 +18,22 @@
     (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0
   );
 
-  // === MERGE EXTRA BANKS ===
+  // === MERGE EXTRA BANKS + v4.0 TEACHER PACK ===
   function mergeExtraBanks() {
     const extra = window.EXAM_EXTRA || {};
+    const v4 = window.EXAM_V4_PACK || {};
     SUBJECT_ORDER.forEach((sid) => {
       const bank = window.EXAM_BANKS && window.EXAM_BANKS[sid];
-      const list = extra[sid];
-      if (!bank || !Array.isArray(list)) return;
+      if (!bank) return;
       const seen = new Set(bank.questions.map((q) => q.id));
-      list.forEach((q) => {
-        if (q && q.id && !seen.has(q.id)) {
-          seen.add(q.id);
-          bank.questions.push(q);
-        }
+      [extra[sid], v4[sid]].forEach((list) => {
+        if (!Array.isArray(list)) return;
+        list.forEach((q) => {
+          if (q && q.id && !seen.has(q.id)) {
+            seen.add(q.id);
+            bank.questions.push(q);
+          }
+        });
       });
     });
   }
@@ -642,9 +645,11 @@
     return bank.questions
       .filter((q) => {
         if (units.length > 0 && !units.includes(q.unit)) return false;
+        if (diff === 'teacher') return Boolean(q.isTeacherChallenge || q.passage || q.svg);
         if (diff !== 'all' && q.difficulty !== diff) return false;
         return true;
       })
+      .sort((a, b) => (diff === 'teacher' ? (Number(Boolean(b.isTeacherChallenge)) - Number(Boolean(a.isTeacherChallenge))) : 0))
       .map((q) => ({ ...q, subjectId: bank.id, subjectName: bank.name }));
   }
 
@@ -658,20 +663,36 @@
 
   function startMockTimer() {
     stopTimer();
+    const s0 = state.session;
+    const limitMin = (s0 && s0.timeLimitMin) ? s0.timeLimitMin : 35;
+    const timerEl = document.getElementById('quiz-timer-text');
+    if (timerEl && s0 && !s0.timerHidden) timerEl.textContent = `⏱️ ${String(limitMin).padStart(2, '0')}:00`;
     state.timerInterval = setInterval(() => {
       const s = state.session;
       if (!s || !s.isMockExam || s.completed) { stopTimer(); return; }
+      const lim = s.timeLimitMin || 35;
       const elapsedSec = Math.floor((Date.now() - s.startedAt) / 1000);
-      const remain = Math.max(0, 35 * 60 - elapsedSec);
+      const remain = Math.max(0, lim * 60 - elapsedSec);
       const mm = String(Math.floor(remain / 60)).padStart(2, '0');
       const ss = String(remain % 60).padStart(2, '0');
       const el = document.getElementById('quiz-timer-text');
       if (el) el.textContent = s.timerHidden ? '⏱️ 已隱藏' : `⏱️ ${mm}:${ss}`;
       if (remain === 0 && !s.timeoutNotified) {
         s.timeoutNotified = true;
-        alert('⏰ 35 分鐘建議作答時間到囉！別緊張，把剩下的題目穩穩寫完再交卷就好！');
+        alert(`⏰ ${lim} 分鐘模擬考時間到囉！別緊張，把剩下的題目穩穩寫完再交卷就好！`);
       }
     }, 1000);
+  }
+
+  function flushCurrentQuestionTime() {
+    const s = state.session;
+    if (!s || s.completed) return;
+    const now = Date.now();
+    const entered = s.questionEnteredAt || now;
+    const delta = Math.min(600, Math.max(0, (now - entered) / 1000));
+    if (!s.questionTimes) s.questionTimes = {};
+    s.questionTimes[s.index] = (s.questionTimes[s.index] || 0) + delta;
+    s.questionEnteredAt = now;
   }
 
   // === QUIZ SESSION ENGINE ===
@@ -693,9 +714,12 @@
       subjectTag: subjectTag || state.config.subject,
       mode,
       isMockExam: Boolean(o.isMockExam),
+      timeLimitMin: o.timeLimitMin || 35,
       timerHidden: false,
       timeoutNotified: false,
       startedAt: Date.now(),
+      questionEnteredAt: Date.now(),
+      questionTimes: {},
       questions: questions.map((q) => prepareQuestionInstance(q, forceShuffle)),
       index: 0,
       answers: {},
@@ -793,6 +817,7 @@
       }
       dot.onclick = () => {
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        flushCurrentQuestionTime();
         Speaker.stop();
         s.index = idx;
         s.matchPickLeft = null;
@@ -890,6 +915,11 @@
     const typeMap = { single: '單選題', tf: '是非題', multi: '複選題', fill: '鍵盤填空', match: '點擊配對' };
     document.getElementById('q-type-badge').textContent = typeMap[q.type] || q.type;
     document.getElementById('q-concept-badge').textContent = q.concept || '重點觀念';
+    const tBadge = document.getElementById('q-teacher-badge');
+    if (tBadge) {
+      tBadge.classList.toggle('hidden', !q.isTeacherChallenge);
+      if (q.isTeacherChallenge) tBadge.textContent = `👨‍🏫 ${q.teacherTag || '老師素養'}`;
+    }
     document.getElementById('q-variant-badge').classList.toggle('hidden', !(q.isVariant || q.isDynamic));
 
     // Landscape Split-View Media Pane (Passage + SVG)
@@ -1261,6 +1291,7 @@
   function finishQuizAndShowSummary() {
     const s = state.session;
     if (!s || s.completed) return; // Double-submit guard!
+    flushCurrentQuestionTime();
     s.completed = true;
     stopTimer();
     Speaker.stop();
@@ -1327,6 +1358,64 @@
       ubEl.classList.add('hidden');
     }
 
+    // Render v4.0 Per-Question Timing & Time-Sink Diagnostics
+    const timingEl = document.getElementById('sum-timing-box');
+    if (timingEl) {
+      const qTimes = s.questionTimes || {};
+      const avgSec = total > 0 ? Math.round(durSec / total) : 0;
+      const targetPerQ = s.isMockExam ? Math.round(((s.timeLimitMin || 35) * 60) / Math.max(1, total)) : 60;
+      const paceCls = avgSec <= targetPerQ * 0.9 ? 'ok' : avgSec <= targetPerQ * 1.15 ? 'warn' : 'slow';
+      const paceText = paceCls === 'ok' ? '配速充裕' : paceCls === 'warn' ? '剛剛好・留意檢查' : '偏慢・要練提速';
+
+      const catStats = {};
+      const catLabel = (q) => {
+        if (q.isTeacherChallenge || q.passage || q.svg) return '👨‍🏫 素養／圖表題';
+        if (q.type === 'tf') return '⭕ 是非題';
+        if (q.type === 'single') return '🔘 單選題';
+        if (q.type === 'fill') return '⌨️ 填空／計算';
+        return '☑️ 複選／配對';
+      };
+      const holeItems = [];
+      s.questions.forEach((q, idx) => {
+        const sec = Math.max(1, Math.round(qTimes[idx] || 0));
+        const ok = Boolean(s.graded[idx] && s.graded[idx].isCorrect);
+        const cat = catLabel(q);
+        if (!catStats[cat]) catStats[cat] = { ok: 0, total: 0, sumSec: 0 };
+        catStats[cat].total += 1;
+        catStats[cat].sumSec += sec;
+        if (ok) catStats[cat].ok += 1;
+        holeItems.push({ idx, sec, ok, concept: q.concept || '重點觀念' });
+      });
+      holeItems.sort((a, b) => b.sec - a.sec);
+      const top5 = holeItems.slice(0, 5);
+
+      timingEl.classList.remove('hidden');
+      timingEl.innerHTML = `
+        <div class="timing-box-head">
+          <strong>⏱️ 配速與時間黑洞診斷（平均 ${avgSec} 秒／題，建議 ≤ ${targetPerQ} 秒）</strong>
+          <span class="timing-pace-pill ${paceCls}">${paceText}</span>
+        </div>
+        <div class="timing-grid">
+          ${Object.entries(catStats).map(([lbl, st]) => `
+            <div class="timing-type-card">
+              <strong>${escapeHtml(lbl)}</strong>
+              <div>正確 ${st.ok}/${st.total}（${Math.round((st.ok / st.total) * 100)}%）</div>
+              <div class="muted">均時 ${Math.round(st.sumSec / st.total)} 秒／題</div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="font-size:0.88rem;font-weight:800;margin-bottom:6px;">🕳️ 最花時間 Top ${top5.length} 題（優先練審題與計算速度）</div>
+        <div class="timing-holes">
+          ${top5.map((h) => `
+            <div class="timing-hole-row ${h.ok ? 'is-ok' : 'is-wrong'}">
+              <span><strong>第 ${h.idx + 1} 題</strong>｜${h.ok ? '✅' : '❌'} ${escapeHtml(h.concept)}</span>
+              <span class="timing-sec-badge">⏱️ ${h.sec} 秒</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrongQuestions.length === 0);
     document.getElementById('btn-variant-wrong').classList.toggle('hidden', wrongQuestions.length === 0);
 
@@ -1347,7 +1436,7 @@
 
       div.innerHTML = `
         <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-          <strong>第 ${idx + 1} 題｜${g.isCorrect ? '✅ 答對' : '❌ 答錯'}（${escapeHtml(q.concept)}）</strong>
+          <strong>第 ${idx + 1} 題｜${g.isCorrect ? '✅ 答對' : '❌ 答錯'}（${escapeHtml(q.concept)}）<span class="review-time-pill">⏱️ ${Math.max(1, Math.round((s.questionTimes && s.questionTimes[idx]) || 0))} 秒</span></strong>
           <span class="muted">${escapeHtml(q.source || '')}</span>
         </div>
         <div style="margin-bottom:8px;white-space:pre-line;">${escapeHtml(q.prompt)}</div>
@@ -1867,6 +1956,98 @@
     return paper.slice(0, 20);
   }
 
+  // === v4.0: 40-QUESTION / 60-MIN REALISTIC MIXED FINAL EXAM ===
+  function buildFullMockExam(subjectId) {
+    const bank = window.EXAM_BANKS[subjectId];
+    if (!bank) return [];
+    const used = new Set();
+    const paper = [];
+    const allPool = bank.questions.map((q) => ({ ...q, subjectId: bank.id, subjectName: bank.name }));
+
+    const takeMatching = (pred, limit, prioritizeHard) => {
+      let cands = allPool.filter((q) => !used.has(q.id) && pred(q));
+      if (prioritizeHard) {
+        cands = shuffle(cands.filter((q) => q.isTeacherChallenge)).concat(
+          shuffle(cands.filter((q) => !q.isTeacherChallenge && q.difficulty === 'hard')),
+          shuffle(cands.filter((q) => !q.isTeacherChallenge && q.difficulty !== 'hard'))
+        );
+      } else {
+        cands = shuffle(cands);
+      }
+      const out = [];
+      for (const q of cands) {
+        if (out.length >= limit) break;
+        used.add(q.id);
+        out.push(q);
+      }
+      return out;
+    };
+
+    // 1. Reserve 8 teacher / literacy / SVG questions first (group adjacent if shared passage!)
+    const litPicked = takeMatching((q) => Boolean(q.isTeacherChallenge || q.passage || q.svg), 8, true);
+    paper.push(...litPicked);
+
+    // 2. Question-type quotas approximating real Grade 4 40-Q mixed exam papers
+    const tfQuota = subjectId === 'math' ? 2 : 6;
+    const fillQuota = (subjectId === 'math' || subjectId === 'chinese') ? 8 : 4;
+    const multiMatchQuota = 4;
+    paper.push(...takeMatching((q) => q.type === 'tf', tfQuota, false));
+    paper.push(...takeMatching((q) => q.type === 'multi' || q.type === 'match', multiMatchQuota, true));
+    paper.push(...takeMatching((q) => q.type === 'fill', fillQuota, true));
+
+    // Fill math dynamic fill items if static fills are short
+    if (subjectId === 'math' && window.MATH_GENERATOR) {
+      let fillCount = paper.filter((q) => q.type === 'fill').length;
+      const fillKeys = ['u9-mul-borrow', 'u9-fraction-borrow', 'u10-omitted-dual-line', 'u7-decimal-compare-chain', 'u8-order-ops', 'u6-isosceles-angle'];
+      let fi = 0;
+      while (fillCount < 8 && paper.length < 36) {
+        const dyn = { ...window.MATH_GENERATOR.generateByKey(fillKeys[fi % fillKeys.length]), subjectId: 'math', subjectName: '數學', isVariant: true };
+        if (!used.has(dyn.id)) {
+          used.add(dyn.id);
+          paper.push(dyn);
+          fillCount += 1;
+        }
+        fi += 1;
+      }
+    }
+
+    // 3. Single-choice questions to approach 40
+    const remainForSingle = Math.max(0, 40 - paper.length);
+    paper.push(...takeMatching((q) => q.type === 'single', remainForSingle, true));
+
+    // 4. Backfill from any remaining unused questions in the bank
+    if (paper.length < 40) {
+      paper.push(...takeMatching(() => true, 40 - paper.length, false));
+    }
+
+    // 5. Final dynamic backfill if a subject ever had < 40 static questions
+    if (paper.length < 40 && window.VARIANT_ENGINE) {
+      const dynExtra = window.VARIANT_ENGINE.generateBatch(subjectId, [], 40 - paper.length);
+      dynExtra.forEach((dq) => {
+        if (paper.length < 40 && !used.has(dq.id)) {
+          used.add(dq.id);
+          paper.push(dq);
+        }
+      });
+    }
+
+    // Order realistically: TF -> Single -> Multi/Match -> Fill -> Literacy/Teacher sets
+    const typeRank = (q) => {
+      if (q.isTeacherChallenge || q.passage) return 4;
+      if (q.type === 'tf') return 0;
+      if (q.type === 'single') return 1;
+      if (q.type === 'multi' || q.type === 'match') return 2;
+      return 3;
+    };
+    paper.sort((a, b) => {
+      const ra = typeRank(a), rb = typeRank(b);
+      if (ra !== rb) return ra - rb;
+      if (ra === 4 && a.passage && b.passage && a.passage !== b.passage) return a.passage.localeCompare(b.passage);
+      return 0;
+    });
+    return paper.slice(0, 40);
+  }
+
   // === PUBLIC APP API ===
   window.App = {
     getCurrentSubject() { return state.config.subject; },
@@ -1949,7 +2130,92 @@
       const sid = state.config.subject;
       const bank = window.EXAM_BANKS[sid];
       const paper = buildMockFinalExam(sid);
-      startSession(`🏆 ${bank.name}・100分期末模擬段考`, paper, 'exam', sid, { isMockExam: true, forceShuffle: true });
+      startSession(`🏆 ${bank.name}・20題速戰模擬考`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: 35, forceShuffle: true });
+    },
+    startFullMockExam(minutes) {
+      const sid = state.config.subject;
+      const bank = window.EXAM_BANKS[sid];
+      const mins = Number(minutes) || 60;
+      const paper = buildFullMockExam(sid);
+      startSession(`🏆 ${bank.name}・40題 ${mins}分擬真期末大考`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: mins, forceShuffle: true });
+    },
+    startExtendedMistakeDrill(scope) {
+      const sc = scope || 'all';
+      const weakRecords = Object.entries(state.progress.records || {})
+        .filter(([, rec]) => rec && (rec.activeMistake || (rec.wrongCount || 0) >= 2) && (sc === 'all' || rec.subjectId === sc))
+        .sort((a, b) => {
+          const aDue = a[1].activeMistake ? 1 : 0;
+          const bDue = b[1].activeMistake ? 1 : 0;
+          if (aDue !== bDue) return bDue - aDue;
+          return (b[1].wrongCount || 0) - (a[1].wrongCount || 0);
+        });
+      if (weakRecords.length === 0) {
+        alert('目前還沒有錯題紀錄可以延伸變形喔！先挑戰一份「👨‍🏫 老師素養魔王」或「40題擬真大考」吧！');
+        return;
+      }
+      const picked = [];
+      const used = new Set();
+      const targetMax = Math.min(12, Math.max(8, weakRecords.length));
+      // Avoid repeating the exact original question IDs
+      weakRecords.forEach(([key]) => { if (!key.startsWith('dyn:')) used.add(key); });
+
+      weakRecords.forEach(([key, rec]) => {
+        if (picked.length >= targetMax) return;
+        const sid = rec.subjectId;
+        const bank = window.EXAM_BANKS[sid];
+        if (!bank) return;
+
+        // 1. Try generating a fresh dynamic variant matching this exact weak concept
+        let added = null;
+        if (rec.generatorKey && window.MATH_GENERATOR) {
+          const dyn = { ...window.MATH_GENERATOR.generateByKey(rec.generatorKey), subjectId: 'math', subjectName: '數學', isVariant: true, _parentMistakeKey: key };
+          added = dyn;
+        } else if (window.VARIANT_ENGINE) {
+          const staticQ = key.startsWith('dyn:') ? null : getQuestionById(key);
+          const v = staticQ
+            ? window.VARIANT_ENGINE.generateForQuestion(staticQ)
+            : window.VARIANT_ENGINE.generateForQuestion({ subjectId: sid, conceptGroup: rec.conceptGroup });
+          if (v) { v._parentMistakeKey = key; added = v; }
+        }
+        if (added && !used.has(added.id)) {
+          used.add(added.id);
+          picked.push(added);
+          return;
+        }
+
+        // 2. Otherwise pull a matching-concept or matching-unit v4 teacher challenge question
+        const tCands = shuffle(bank.questions.filter((q) => !used.has(q.id) && (
+          (rec.conceptGroup && q.conceptGroup === rec.conceptGroup) ||
+          (q.isTeacherChallenge && rec.unit && q.unit === rec.unit)
+        )));
+        if (tCands.length > 0) {
+          const pickQ = { ...tCands[0], subjectId: sid, subjectName: bank.name, _parentMistakeKey: key, isVariant: true };
+          used.add(pickQ.id);
+          picked.push(pickQ);
+        }
+      });
+
+      // Backfill with v4 teacher challenge questions from weak subjects so drill feels substantial
+      if (picked.length < 8) {
+        const weakSubjs = [...new Set(weakRecords.map(([, r]) => r.subjectId))];
+        const pool = [];
+        weakSubjs.forEach((sid) => {
+          const b = window.EXAM_BANKS[sid];
+          if (!b) return;
+          b.questions.filter((q) => q.isTeacherChallenge && !used.has(q.id))
+            .forEach((q) => pool.push({ ...q, subjectId: sid, subjectName: b.name }));
+        });
+        shuffle(pool).slice(0, 8 - picked.length).forEach((q) => {
+          used.add(q.id);
+          picked.push(q);
+        });
+      }
+
+      if (picked.length === 0) {
+        alert('這個範圍的延伸變形題已經都練過囉，試試全四科或擬真大考吧！');
+        return;
+      }
+      startSession('🧬 錯題延伸變形特訓（只出變化與素養）', shuffle(picked), 'instant', sc, { forceShuffle: true });
     },
     startSubjectDynamicChallenge() {
       const bank = window.EXAM_BANKS[state.config.subject];
@@ -2117,6 +2383,7 @@
         return;
       }
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      flushCurrentQuestionTime();
       const isCorrect = evaluateAnswer(q, userAns);
       const usedHint = (s.hintLevel[s.index] || 0) > 0;
       const { key, outcome } = recordAttempt(q, isCorrect, usedHint);
@@ -2129,6 +2396,7 @@
       const s = state.session;
       if (!s) return;
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      flushCurrentQuestionTime();
       Speaker.stop();
       s.matchPickLeft = null;
       if (s.index < s.questions.length - 1) {
@@ -2156,6 +2424,7 @@
       const s = state.session;
       if (!s) return;
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      flushCurrentQuestionTime();
       Speaker.stop();
       s.matchPickLeft = null;
       if (s.index > 0) {
@@ -2173,6 +2442,7 @@
       const g = s.graded[s.index];
       if (g && g.recKey) variant._parentMistakeKey = g.recKey;
 
+      flushCurrentQuestionTime();
       s.questions.splice(s.index + 1, 0, prepareQuestionInstance(variant, true));
       const shiftMap = (obj) => {
         const out = {};
@@ -2185,6 +2455,8 @@
       s.reasonTagged = shiftMap(s.reasonTagged);
       s.hintLevel = shiftMap(s.hintLevel);
       s.useOsKeyboard = shiftMap(s.useOsKeyboard);
+      s.questionTimes = shiftMap(s.questionTimes || {});
+      s.questionEnteredAt = Date.now();
       s.index += 1;
       s.matchPickLeft = null;
       Speaker.stop();

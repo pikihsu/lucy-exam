@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v3.5</title>
+  <title>Lucy 115上 期末考互動測驗系統 v4.0</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -100,6 +100,7 @@
             <span id="banner-mistake-sub">防背答案模式：優先出同觀念變形題，跨時段獨立答對 2 次即拿 ★★★ 畢業！</span>
           </div>
           <div class="banner-btns">
+            <button class="btn btn-accent" onclick="App.startExtendedMistakeDrill('all')">🧬 錯題延伸變形特訓</button>
             <button class="btn btn-danger" onclick="App.startMistakeQuiz('all', true)">🛡️ 變形重考錯題</button>
             <button class="btn btn-outline" onclick="App.startMistakeQuiz('all', false)">原題重考</button>
           </div>
@@ -119,8 +120,9 @@
               </div>
             </div>
             <div class="cfg-quick-actions">
-              <button class="btn btn-gold" onclick="App.startMockFinalExam()">🏆 100 分模擬段考（20題・35分）</button>
-              <button class="btn btn-accent" onclick="App.startSubjectDynamicChallenge()">🎲 動態變形特訓（10題）</button>
+              <button class="btn btn-gold" onclick="App.startFullMockExam(60)">🏆 40題・60分擬真大考</button>
+              <button class="btn btn-outline" onclick="App.startMockFinalExam()">⏱️ 20題・35分速戰模擬</button>
+              <button class="btn btn-accent" onclick="App.startSubjectDynamicChallenge()">🎲 動態變形特訓</button>
               <button class="btn btn-outline" onclick="App.startGoldenSprint(App.getCurrentSubject())">⚡ 本科黃金弱點卷</button>
             </div>
           </div>
@@ -137,6 +139,7 @@
                 <button class="seg-btn active" data-val="all" onclick="App.setConfig('difficulty','all')">全部（中＋困難）</button>
                 <button class="seg-btn" data-val="medium" onclick="App.setConfig('difficulty','medium')">中等</button>
                 <button class="seg-btn" data-val="hard" onclick="App.setConfig('difficulty','hard')">困難・素養</button>
+                <button class="seg-btn" data-val="teacher" onclick="App.setConfig('difficulty','teacher')">👨‍🏫 老師素養魔王</button>
               </div>
             </div>
 
@@ -210,6 +213,7 @@
               <span id="q-diff-badge" class="pill pill-hard">困難</span>
               <span id="q-type-badge" class="pill pill-type">選擇題</span>
               <span id="q-concept-badge" class="pill pill-concept">觀念</span>
+              <span id="q-teacher-badge" class="pill pill-teacher hidden">👨‍🏫 老師素養</span>
               <span id="q-variant-badge" class="pill pill-variant hidden">🔁 變形題</span>
             </div>
             <div class="q-top-actions">
@@ -291,6 +295,9 @@
           <!-- Unit Score Breakdown (especially for 100-pt Mock Final Exam!) -->
           <div id="sum-unit-breakdown" class="unit-breakdown hidden"></div>
 
+          <!-- Per-question Timing & Time-Sink Diagnostics (v4.0) -->
+          <div id="sum-timing-box" class="timing-box hidden"></div>
+
           <div class="summary-actions">
             <button id="btn-variant-wrong" class="btn btn-accent hidden" onclick="App.practiceSessionVariants()">🔁 針對本次錯題出「變形題」</button>
             <button id="btn-retry-wrong" class="btn btn-danger hidden" onclick="App.retrySessionWrongs()">🔥 重練本次原錯題</button>
@@ -311,7 +318,8 @@
               <p class="muted">☆☆☆ 待攻克 → ★☆☆ 剛練過（8 小時後或明日驗證）→ ★★☆ 今日到期驗證 → ★★★ 跨時段獨立對 2 次且過變形題即畢業！</p>
             </div>
             <div class="header-btns">
-              <button class="btn btn-accent" onclick="App.startMistakeQuiz(App.getMistakeFilter(), true)">🛡️ 變形重考錯題</button>
+              <button class="btn btn-accent" onclick="App.startExtendedMistakeDrill(App.getMistakeFilter())">🧬 錯題延伸變形特訓</button>
+              <button class="btn btn-outline" onclick="App.startMistakeQuiz(App.getMistakeFilter(), true)">🛡️ 變形重考錯題</button>
               <button class="btn btn-danger" onclick="App.startMistakeQuiz(App.getMistakeFilter(), false)">原題重考</button>
             </div>
           </div>
@@ -484,6 +492,7 @@
   <script src="data/social.js"></script>
   <script src="data/social_extra.js"></script>
   <script src="data/cheatsheet.js"></script>
+  <script src="data/v4_teacher_pack.js"></script>
   <script src="js/math-generator.js"></script>
   <script src="js/variant-engine.js"></script>
   <script src="js/hint-engine.js"></script>

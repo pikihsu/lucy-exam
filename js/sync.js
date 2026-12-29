@@ -573,8 +573,8 @@
         if (e.target === modal) closeModal();
       });
     }
-    if (boundFromUrl) {
-      // Pull & merge quietly right after one-tap link binding
+    if (boundFromUrl || isConfigured()) {
+      // Auto pull & merge quietly on page open so every bound device sees the latest progress
       syncNow('pull', { silent: true });
     }
   }

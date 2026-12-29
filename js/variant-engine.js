@@ -462,10 +462,15 @@
     { same: true, pair: '「鑽」木取火 ／ 「鑽」研學問', read: '皆讀 ㄗㄨㄢ（動詞）；名詞「鑽石」才讀 ㄗㄨㄢˋ' },
     { same: true, pair: '滿「載」而歸 ／ 「載」運漁貨', read: '皆讀 ㄗㄞˋ（裝運）；「一年半載」讀 ㄗㄞˇ' },
     { same: true, pair: '不「禁」落淚 ／ 情不自「禁」', read: '皆讀 ㄐㄧㄣ（承受、忍住）；「禁止」才讀 ㄐㄧㄣˋ' },
-    { same: true, pair: '「散」步聊天 ／ 閒「散」生活', read: '皆讀 ㄙㄢˇ（鬆弛悠閒）；「分散／散開」讀 ㄙㄢˋ' },
+    { same: true, pair: '「散」文創作 ／ 鬆「散」結構', read: '皆讀 ㄙㄢˇ（鬆弛、不聚集）；「散步／解散」讀 ㄙㄢˋ' },
+    { same: true, pair: '解「散」隊伍 ／ 「散」步聊天', read: '皆讀 ㄙㄢˋ（分開、出去）；「散文／鬆散」讀 ㄙㄢˇ' },
+    { same: true, pair: '「重」新開始 ／ 「重」複練習', read: '皆讀 ㄔㄨㄥˊ（再次）；「重量／體重」讀 ㄓㄨㄥˋ' },
     { same: true, pair: '拍手「稱」讚 ／ 眾人「稱」頌', read: '皆讀 ㄔㄥ（讚揚）；「稱心如意」讀 ㄔㄣˋ' },
+    { same: false, pair: '「散」步聊天 ／ 鬆「散」結構', read: '前者讀 ㄙㄢˋ（動作出去），後者讀 ㄙㄢˇ（鬆弛）' },
+    { same: false, pair: '分「散」人群 ／ 「散」文創作', read: '前者讀 ㄙㄢˋ（分開），後者讀 ㄙㄢˇ（文體）' },
     { same: false, pair: '一年半「載」 ／ 「載」運漁貨', read: '前者讀 ㄗㄞˇ（年），後者讀 ㄗㄞˋ（裝運）' },
     { same: false, pair: '沉「沒」海底 ／ 「沒」有辦法', read: '前者讀 ㄇㄛˋ（淹沒），後者讀 ㄇㄟˊ（無）' },
+    { same: false, pair: '「重」新開始 ／ 「重」量變輕', read: '前者讀 ㄔㄨㄥˊ（再次），後者讀 ㄓㄨㄥˋ（份量）' },
     { same: false, pair: '「縫」補衣服 ／ 珊瑚礁「縫」隙', read: '前者讀 ㄈㄥˊ（動詞），後者讀 ㄈㄥˋ（裂縫名詞）' },
     { same: false, pair: '挑撥離「間」 ／ 寬敞房「間」', read: '前者讀 ㄐㄧㄢˋ（離間），後者讀 ㄐㄧㄢ（空間）' },
     { same: false, pair: '新「鮮」麵包 ／ 「鮮」為人知', read: '前者讀 ㄒㄧㄢ（新鮮），後者讀 ㄒㄧㄢˇ（少）' }
@@ -474,18 +479,22 @@
   function genChPolyphone() {
     const samePool = POLYPHONE_SETS.filter((x) => x.same);
     const diffPool = POLYPHONE_SETS.filter((x) => !x.same);
-    const correct = pick(samePool);
-    const wrongs = shuffle(diffPool).slice(0, 3);
+    const askDiff = Math.random() < 0.45;
+    const correct = pick(askDiff ? diffPool : samePool);
+    const wrongs = shuffle(askDiff ? samePool : diffPool).slice(0, 3);
     const opts = shuffle([correct, ...wrongs]);
     return {
       id: uid('dyn-ch-py'), subjectId: 'chinese', subjectName: '國語',
       unit: 'L_ALL', difficulty: 'hard', type: 'single',
       concept: '多音字讀音辨析（動態變形）', conceptGroup: 'ch-polyphone',
+      isTeacherChallenge: true, teacherTag: '一字多音',
       source: '🎲 國語動態變形題', isDynamic: true, isVariant: true,
-      prompt: '下列哪一組語詞中，「　」裡的字讀音「完全相同」？',
+      prompt: askDiff
+        ? '下列哪一組語詞中，「　」裡的字讀音【完全不同】？'
+        : '下列哪一組語詞中，「　」裡的字讀音「完全相同」？',
       options: opts.map((x) => x.pair),
       answer: opts.indexOf(correct),
-      explanation: `正確答案：${correct.pair}（${correct.read}）。其餘三組讀音皆不同！`
+      explanation: `正確答案：${correct.pair}（${correct.read}）。其餘三組與題目要求相反！`
     };
   }
 
@@ -529,12 +538,109 @@
     };
   }
 
+  // === v4.0 新增：自然科控制變因實驗對照表生成器 ===
+  function genSciLabVariable() {
+    const isRust = Math.random() < 0.5;
+    if (isRust) {
+      const targetWater = Math.random() < 0.5;
+      const passage = '【四支鐵釘對照實驗紀錄表】\n• 甲管：浸一半自來水、開口（有水＋有空氣）\n• 乙管：完全浸入煮沸冷卻水、水面滴油並塞緊（有水＋隔絕空氣）\n• 丙管：乾燥試管放乾燥劑並塞緊（無水＋有空氣）\n• 丁管：浸一半白醋、開口（酸性液體＋有空氣）';
+      const opts = shuffle(targetWater ? [
+        { t: '甲管和丙管（空氣條件相同，只改變「有沒有水」）', ok: true },
+        { t: '甲管和乙管（兩者都有水）', ok: false },
+        { t: '乙管和丙管（水與空氣條件都不同）', ok: false },
+        { t: '丙管和丁管（水與酸鹼性都不同）', ok: false }
+      ] : [
+        { t: '甲管和乙管（都有水，只改變「有沒有空氣」）', ok: true },
+        { t: '甲管和丙管（都有空氣，只改變有沒有水）', ok: false },
+        { t: '乙管和丙管（水與空氣條件都不同）', ok: false },
+        { t: '甲管和丁管（改變的是液體酸鹼性）', ok: false }
+      ]);
+      return {
+        id: uid('dyn-sci-lab'), subjectId: 'science', subjectName: '自然',
+        unit: 'U3', difficulty: 'hard', type: 'single',
+        concept: '鐵生鏽控制變因實驗設計（動態延伸）', conceptGroup: 'sci-matter-rust',
+        isTeacherChallenge: true, teacherTag: '實驗變因',
+        source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true,
+        passage,
+        prompt: targetWater
+          ? '如果想驗證「水是不是鐵釘生鏽的必要條件」，一次只能改變一個變因，應該比較哪兩支試管？'
+          : '如果想驗證「空氣是不是鐵釘生鏽的必要條件」，一次只能改變一個變因，應該比較哪兩支試管？',
+        options: opts.map((x) => x.t),
+        answer: opts.findIndex((x) => x.ok),
+        explanation: targetWater
+          ? '甲管和丙管都有空氣，唯一不同的是「有無水分」，最能驗證水的影響！'
+          : '甲管和乙管都泡在水裡，唯一不同的是乙管用油層「隔絕空氣」，最能驗證空氣的影響！'
+      };
+    }
+    const askYeast = Math.random() < 0.5;
+    const passage = '【四碗麵團發酵實驗表】\n• A 碗：加酵母菌｜28℃ 溫暖室溫 → 大幅膨脹\n• B 碗：加酵母菌｜4℃ 冰箱冷藏 → 幾乎沒膨脹\n• C 碗：加酵母菌｜95℃ 滾水拌揉 → 完全沒膨脹\n• D 碗：不加酵母菌｜28℃ 溫暖室溫 → 完全沒膨脹';
+    const opts = shuffle(askYeast ? [
+      { t: 'A 碗和 D 碗（溫度相同，只改變「有沒有加酵母菌」）', ok: true },
+      { t: 'A 碗和 B 碗（比較溫度高低）', ok: false },
+      { t: 'B 碗和 D 碗（溫度和酵母菌同時改變）', ok: false },
+      { t: 'C 碗和 D 碗（溫度和酵母菌同時改變）', ok: false }
+    ] : [
+      { t: 'A 碗和 B 碗（都加酵母菌，只改變「溫度」）', ok: true },
+      { t: 'A 碗和 D 碗（溫度相同，只改變有無酵母菌）', ok: false },
+      { t: 'B 碗和 D 碗（溫度和酵母菌同時改變）', ok: false },
+      { t: 'C 碗和 D 碗（溫度和酵母菌同時改變）', ok: false }
+    ]);
+    return {
+      id: uid('dyn-sci-lab'), subjectId: 'science', subjectName: '自然',
+      unit: 'U3', difficulty: 'hard', type: 'single',
+      concept: '酵母菌發酵控制變因實驗設計（動態延伸）', conceptGroup: 'sci-matter-yeast',
+      isTeacherChallenge: true, teacherTag: '實驗變因',
+      source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true,
+      passage,
+      prompt: askYeast
+        ? '如果想驗證「麵團膨脹是不是由酵母菌引起的」，應該選擇哪兩碗對照？'
+        : '如果想驗證「溫度會不會影響酵母菌讓麵團膨脹」，應該選擇哪兩碗對照？',
+      options: opts.map((x) => x.t),
+      answer: opts.findIndex((x) => x.ok),
+      explanation: askYeast
+        ? '控制溫度都是 28℃，只改變「有無加酵母菌」，所以選 A 碗和 D 碗！'
+        : '兩碗都加酵母菌，只改變「溫度」（28℃ vs 4℃），所以選 A 碗和 B 碗！'
+    };
+  }
+
+  // === v4.0 新增：社會科文化筆記挑刺生成器 ===
+  function genSocDiarySpotError() {
+    const facts = [
+      { t: '達悟族（雅美族）的飛魚季有招魚祭、收藏祭、終食祭，終食祭後就不再食用飛魚。', err: '達悟族舉行完飛魚終食祭後，依然可以全年繼續捕撈並大吃新鮮飛魚。', exp: '飛魚終食祭代表飛魚季結束，之後禁止再繼續食用飛魚！' },
+      { t: '布農族會在木板上刻畫圖形符號（木刻畫曆／板曆）來記錄月圓月缺與農耕狩獵時間。', err: '在木板上刻畫圖形符號的「木刻畫曆（板曆）」是由魯凱族發明的。', exp: '發明木刻畫曆（板曆）的是「布農族」；冬季低溫打獵易保存才是魯凱族！' },
+      { t: '邵族在農曆 3 月春天舉辦播種祭，祈求一年作物順利生長。', err: '邵族是在每年冬天 12 月舉辦播種祭，慶祝稻米收割完畢。', exp: '邵族「播種祭」是在農曆 3 月春天舉辦，祈求播種的農作物順利長大！' },
+      { t: '臺灣的清明節配合陽曆節氣（多在國曆 4 月 4 日或 5 日），越南雄王節則是依農曆三月初十。', err: '臺灣的清明節與越南雄王節每年都在國曆完全相同的同一天慶祝。', exp: '清明節依陽曆節氣（4/4 或 4/5），越南雄王節則依農曆三月初十！' },
+      { t: '泰國潑水節互相溫柔潑水，象徵洗去過去厄運、祝福新年平安。', err: '泰國潑水節的潑水只是因為天氣太熱大家隨便打水仗，沒有任何祝福意義。', exp: '泰國潑水節潑水象徵「洗去厄運、祝福平安」，有深厚的祈福文化意涵！' },
+      { t: '端午節、中秋節、元宵節屬於漢人傳統節慶；勞動節與教師節屬於各行各業節日。', err: '端午節、中秋節、元宵節屬於現代節日中的「外來文化節日」。', exp: '端午、中秋、元宵都是依農曆舉行的「漢人傳統節慶」，不是外來文化節日！' }
+    ];
+    const picked = shuffle(facts).slice(0, 4);
+    const bad = picked[0];
+    const items = shuffle([
+      { text: bad.err, isErr: true },
+      { text: picked[1].t, isErr: false },
+      { text: picked[2].t, isErr: false },
+      { text: picked[3].t, isErr: false }
+    ]);
+    return {
+      id: uid('dyn-soc-diary'), subjectId: 'social', subjectName: '社會',
+      unit: 'U4', difficulty: 'hard', type: 'single',
+      concept: 'U4 節慶與原民文化筆記挑刺（動態延伸）', conceptGroup: 'soc-festival-indigenous',
+      isTeacherChallenge: true, teacherTag: '筆記挑刺',
+      source: '🎲 命題老師動態變形題', isDynamic: true, isVariant: true,
+      prompt: '下面是同學寫的四條「家鄉作息與節慶」複習筆記，請問哪一條敘述【錯誤】？',
+      options: items.map((x) => x.text),
+      answer: items.findIndex((x) => x.isErr),
+      explanation: `錯誤的是：「${bad.err}」。正確觀念：${bad.exp}`
+    };
+  }
+
   // Track each generator's unit so generateBatch respects selected unitIds!
   const SUBJECT_GENERATORS = {
     science: [
       { unit: 'U3', fn: genSciAcidBase },
       { unit: 'U3', fn: genSciTempReversible },
       { unit: 'U3', fn: genSciMatterCause },
+      { unit: 'U3', fn: genSciLabVariable },
       { unit: 'U4', fn: genSciSoundLight },
       { unit: 'U4', fn: genSciSoundMedium },
       { unit: 'U4', fn: genSciLightSource }
@@ -543,6 +649,7 @@
       { unit: 'U3', fn: genSocOldStreet },
       { unit: 'U3', fn: genSocTempleBelief },
       { unit: 'U4', fn: genSocTribeTrap },
+      { unit: 'U4', fn: genSocDiarySpotError },
       { unit: 'U4', fn: genSocHolidayClass },
       { unit: 'U4', fn: genSocHanFestival }
     ],
@@ -561,8 +668,9 @@
     'sci-acid-base-food': genSciMatterCause,
     'sci-acid-base-clean': genSciMatterCause,
     'sci-matter-cause': genSciMatterCause,
-    'sci-matter-rust': genSciMatterCause,
-    'sci-matter-yeast': genSciMatterCause,
+    'sci-matter-rust': genSciLabVariable,
+    'sci-matter-yeast': genSciLabVariable,
+    'sci-lab-variable': genSciLabVariable,
     'sci-temp-reversible': genSciTempReversible,
     'sci-light-reflect': genSciSoundLight,
     'sci-light-straight': genSciSoundLight,
@@ -570,7 +678,8 @@
     'sci-sound-medium': genSciSoundMedium,
     'sci-sound-vibrate': genSciSoundMedium,
     'sci-light-source': genSciLightSource,
-    'soc-festival-indigenous': genSocTribeTrap,
+    'soc-festival-indigenous': genSocDiarySpotError,
+    'soc-diary-spot-error': genSocDiarySpotError,
     'soc-calendar-bunun': genSocTribeTrap,
     'soc-indigenous-belief': genSocTribeTrap,
     'soc-modern-holiday': genSocHolidayClass,
