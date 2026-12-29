@@ -717,6 +717,154 @@ body.pin-locked .app-shell {
 .pin-key:active { background: #DBEAFE; border-color: var(--primary); transform: scale(0.96); }
 .pin-key.pin-fn { font-size: 1rem; background: #F1F5F9; color: #475569; }
 
+/* === v3.5 Cloud Sync Pill & Modal === */
+.sync-pill {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.sync-pill:hover { border-color: var(--primary); background: #EFF6FF; }
+.sync-pill.synced { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+.sync-pill.syncing { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+.sync-pill.sync-error { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+
+.sync-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sync-card {
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+}
+.sync-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sync-card-head h3 { margin: 0; font-size: 1.2rem; }
+.sync-status {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 14px;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1.5px solid #CBD5E1;
+}
+.sync-status.is-info { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+.sync-status.is-ok { background: #ECFDF5; color: #166534; border-color: #86EFAC; }
+.sync-status.is-warn { background: #FFFBEB; color: #92400E; border-color: #FCD34D; }
+.sync-status.is-error { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sync-actions .btn { min-height: 44px; }
+.sync-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sync-auto-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sync-auto-row input { width: 18px; height: 18px; }
+
+.sync-details {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: #F8FAFC;
+  margin-bottom: 14px;
+}
+body[data-theme="eyecare"] .sync-details { background: #F5EFE0; }
+.sync-details summary {
+  padding: 12px 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+}
+.sync-details-body {
+  padding: 0 14px 14px;
+}
+.sync-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin: 10px 0 4px;
+}
+.sync-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+.sync-link:hover { text-decoration: underline; }
+.sync-input, .sync-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--card);
+  color: var(--text);
+}
+.sync-input:focus, .sync-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.sync-fallback {
+  border-top: 1.5px dashed var(--border);
+  padding-top: 14px;
+}
+.sync-fallback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+}
+
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   :root, body[data-theme="eyecare"] { --bg: #FFFFFF !important; --card: #FFFFFF !important; }

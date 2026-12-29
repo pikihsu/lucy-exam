@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v3.0</title>
+  <title>Lucy 115上 期末考互動測驗系統 v3.5</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -53,6 +53,7 @@
       </div>
 
       <div class="top-tools">
+        <button id="btn-sync" class="sync-pill" title="雲端同步／一鍵上傳" onclick="CloudSync.openModal()">☁️ 雲端同步</button>
         <button id="btn-sound" class="icon-btn" title="音效開關" onclick="App.toggleSound()">🔔</button>
         <button id="btn-eyecare" class="icon-btn" title="護眼米黃模式" onclick="App.toggleEyecare()">👁️</button>
         <button id="btn-fontsize" class="icon-btn" title="切換字體大小" onclick="App.cycleFontSize()">A</button>
@@ -355,6 +356,7 @@
               <p class="muted">一眼看懂四科備戰狀態，點擊任何單元方塊或弱點觀念即可直接開練特訓！</p>
             </div>
             <div class="header-btns">
+              <button class="btn btn-primary" onclick="CloudSync.openModal()">☁️ 雲端同步／一鍵上傳</button>
               <button class="btn btn-outline" onclick="App.exportProgress()">💾 匯出學習紀錄</button>
               <label class="btn btn-outline" style="cursor:pointer;">
                 📂 匯入紀錄
@@ -415,6 +417,63 @@
     </div>
   </div>
 
+  <!-- Cloud Sync Modal (Secret GitHub Gist + Zero-setup Copy/Paste Fallback) -->
+  <div id="sync-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="sync-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="sync-modal-title">☁️ 跨裝置雲端同步／一鍵上傳</h3>
+          <p class="muted" style="margin:2px 0 0;">平板、手機、電腦雙向合併進度，不會蓋掉舊紀錄！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="CloudSync.closeModal()">✕</button>
+      </div>
+
+      <div id="sync-status-msg" class="sync-status is-info">尚未綁定雲端 Gist。可展開下方「進階設定」綁定一次，或直接用「一鍵複製進度文字」傳進度！</div>
+
+      <div class="sync-actions">
+        <button type="button" class="btn btn-primary" onclick="CloudSync.syncNow('both')">⬆️ 立即上傳並合併</button>
+        <button type="button" class="btn btn-outline" onclick="CloudSync.syncNow('pull')">⬇️ 僅從雲端下載合併</button>
+      </div>
+
+      <label class="sync-auto-row">
+        <input id="sync-auto" type="checkbox" checked onchange="CloudSync.toggleAutoSync()" />
+        <span>作答後自動背景同步（停頓 2.5 秒自動上傳）</span>
+      </label>
+
+      <details id="sync-setup-details" class="sync-details">
+        <summary>⚙️ 雲端 Gist 綁定設定（每台裝置只需設定一次）</summary>
+        <div class="sync-details-body">
+          <label class="sync-label" for="sync-gist-id">Secret Gist ID（或貼上完整 Gist 網址）</label>
+          <input id="sync-gist-id" class="sync-input" type="text" autocomplete="off" spellcheck="false" placeholder="例如 9aeae9a9..." />
+
+          <label class="sync-label" for="sync-token">
+            GitHub Token（僅需勾選 <code>gist</code> 權限，只存在這台裝置）
+            <a class="sync-link" href="https://github.com/settings/tokens/new?scopes=gist&description=LucyExamSync" target="_blank" rel="noopener noreferrer">點我一鍵建立 Token ↗</a>
+          </label>
+          <input id="sync-token" class="sync-input" type="password" autocomplete="off" spellcheck="false" placeholder="貼上 ghp_... 或 github_pat_..." />
+
+          <div class="sync-actions" style="margin-top:12px;">
+            <button type="button" class="btn btn-primary" onclick="CloudSync.saveConfigFromModal()">💾 儲存並測試同步</button>
+            <button id="btn-sync-copy-bind" type="button" class="btn btn-outline" onclick="CloudSync.copyBindLink()">🔗 複製一鍵綁定連結</button>
+            <button id="btn-sync-disconnect" type="button" class="btn btn-ghost" onclick="CloudSync.clearConfig()">解除綁定</button>
+          </div>
+          <p class="muted" style="margin:8px 0 0;font-size:0.82rem;">🔒 金鑰僅儲存在本機瀏覽器 localStorage，絕不會寫入網頁原始碼或公開 repo。</p>
+        </div>
+      </details>
+
+      <div class="sync-fallback">
+        <div class="sync-fallback-head">
+          <strong>📋 免設定備案：用 LINE 傳進度文字</strong>
+          <button type="button" class="btn btn-sm btn-outline" onclick="CloudSync.copyProgressText()">📋 一鍵複製進度文字</button>
+        </div>
+        <textarea id="sync-paste-box" class="sync-textarea" rows="3" placeholder="若要合併另一台裝置傳來的進度，請貼在這裡再按下方按鈕…"></textarea>
+        <div class="sync-actions" style="margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="CloudSync.pasteProgressText()">📥 貼上並安全合併進度</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Load All Banks & Engines (100% offline compatible via file:// or start_server.py) -->
   <script src="data/chinese.js"></script>
   <script src="data/chinese_extra.js"></script>
@@ -429,6 +488,7 @@
   <script src="js/variant-engine.js"></script>
   <script src="js/hint-engine.js"></script>
   <script src="js/scratchpad.js"></script>
+  <script src="js/sync.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -84,7 +84,7 @@
         const raw = localStorage.getItem(k);
         if (raw) {
           const norm = normalizeProgressSchema(JSON.parse(raw));
-          if (k !== STORAGE_KEY_V3) saveProgress(norm);
+          if (k !== STORAGE_KEY_V3) saveProgress(norm, true);
           return norm;
         }
       }
@@ -95,7 +95,7 @@
   }
 
   let storageWarned = false;
-  function saveProgress(data) {
+  function saveProgress(data, skipSync) {
     try {
       // Trim daily logs older than 90 days to protect quota
       const keys = Object.keys(data.daily || {}).sort();
@@ -103,6 +103,9 @@
         keys.slice(0, keys.length - 90).forEach((k) => delete data.daily[k]);
       }
       localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(data));
+      if (!skipSync && window.CloudSync && typeof window.CloudSync.scheduleAutoSync === 'function') {
+        window.CloudSync.scheduleAutoSync();
+      }
     } catch (e) {
       if (!storageWarned) {
         storageWarned = true;
@@ -2248,10 +2251,32 @@
       };
       reader.readAsText(file);
     },
+    getProgress() {
+      return state.progress;
+    },
+    applyExternalProgress(merged) {
+      state.progress = normalizeProgressSchema(merged);
+      saveProgress(state.progress, true);
+      applyPrefs();
+      const activeEl = document.querySelector('.view.active');
+      const activeId = activeEl ? activeEl.id : 'view-home';
+      if (activeId === 'view-home') renderHome();
+      else if (activeId === 'view-mistakes') renderMistakes();
+      else if (activeId === 'view-cram') renderCram();
+      else if (activeId === 'view-stats') renderStats();
+      else {
+        const badge = document.getElementById('nav-mistake-badge');
+        if (badge) {
+          const n = getActiveMistakeEntries('all').length;
+          badge.textContent = n;
+          badge.classList.toggle('hidden', n === 0);
+        }
+      }
+    },
     resetProgress() {
-      if (confirm('確定要清除這台裝置的所有作答、錯題與統計紀錄嗎？')) {
+      if (confirm('確定要清除這台裝置的所有作答、錯題與統計紀錄嗎？（不會清除雲端 Gist 備份）')) {
         state.progress = defaultProgress();
-        saveProgress(state.progress);
+        saveProgress(state.progress, true);
         renderStats();
         renderHome();
       }
@@ -2336,5 +2361,6 @@
     if (chk) chk.addEventListener('change', renderConfigPanel);
     window.addEventListener('resize', syncTopbarHeight);
     renderHome();
+    if (window.CloudSync) window.CloudSync.init();
   });
 })();
