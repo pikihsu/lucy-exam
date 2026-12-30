@@ -954,6 +954,40 @@ body[data-theme="eyecare"] .timing-box {
   margin-left: 6px;
 }
 
+/* === v4.5 ESL English Listening Audio Box === */
+.q-audio-box {
+  background: linear-gradient(135deg, #F5F3FF, #EFF6FF);
+  border: 2px solid #C4B5FD;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+body[data-theme="eyecare"] .q-audio-box {
+  background: #F3ECDC;
+  border-color: #C4B5FD;
+}
+.audio-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.audio-badge {
+  background: #7C3AED;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 900;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.audio-box-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.audio-box-btns .btn { min-height: 46px; }
+
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   :root, body[data-theme="eyecare"] { --bg: #FFFFFF !important; --card: #FFFFFF !important; }

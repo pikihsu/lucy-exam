@@ -9,7 +9,7 @@
   const STORAGE_KEY_V3 = 'lucy_exam_1151_progress_v3';
   const STORAGE_KEY_V2 = 'lucy_exam_1151_progress_v2';
   const STORAGE_KEY_V1 = 'lucy_exam_1151_progress_v1';
-  const SUBJECT_ORDER = ['chinese', 'math', 'science', 'social'];
+  const SUBJECT_ORDER = ['chinese', 'math', 'science', 'social', 'english'];
   const PAIR_COLORS = ['#2563EB', '#D97706', '#0D9488', '#DB2777', '#7C3AED', '#EA580C'];
   const PAIR_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const DAILY_TARGET = 20;
@@ -174,11 +174,16 @@
     queue: [],
     supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
     cachedVoice: null,
+    cachedEnVoice: null,
     init() {
       if (!this.supported) return;
       const load = () => {
         const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         this.cachedVoice = vs.find((v) => /zh[-_]TW/i.test(v.lang)) || vs.find((v) => /zh/i.test(v.lang)) || null;
+        this.cachedEnVoice = vs.find((v) => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Aria|Zira|Jenny|Google US/i.test(v.name || ''))
+          || vs.find((v) => /en[-_]US/i.test(v.lang))
+          || vs.find((v) => /^en/i.test(v.lang))
+          || null;
       };
       load();
       if ('onvoiceschanged' in window.speechSynthesis) {
@@ -215,6 +220,25 @@
       utter.rate = state.progress.prefs.speechRate || 1.0;
       if (this.cachedVoice) utter.voice = this.cachedVoice;
       utter.onend = () => this._speakNext();
+      utter.onerror = () => this.stop();
+      window.speechSynthesis.speak(utter);
+    },
+    playEnglish(rawText, rateOverride) {
+      if (!this.supported) {
+        alert('這台裝置的瀏覽器不支援語音朗讀，建議使用 Safari 或 Chrome 開啟！');
+        return;
+      }
+      this.stop();
+      const s = String(rawText || '').trim();
+      if (!s) return;
+      this.speaking = true;
+      const btn = document.getElementById('btn-tts');
+      if (btn) btn.textContent = '⏹️ 停止';
+      const utter = new SpeechSynthesisUtterance(s);
+      utter.lang = 'en-US';
+      utter.rate = rateOverride || Math.min(1.0, (state.progress.prefs.speechRate || 1.0) * 0.92);
+      if (this.cachedEnVoice) utter.voice = this.cachedEnVoice;
+      utter.onend = () => this.stop();
       utter.onerror = () => this.stop();
       window.speechSynthesis.speak(utter);
     }
@@ -269,7 +293,11 @@
     return null;
   }
 
-  function normalizeFillForCompare(str, inputMode, isFraction) {
+  function normalizeFillForCompare(str, inputMode, isFraction, caseSensitive) {
+    if (inputMode === 'english') {
+      const cleaned = normalizeText(str).replace(/[.,!?;:'"()]/g, '').trim();
+      return caseSensitive ? cleaned : cleaned.toLowerCase();
+    }
     let s = normalizeText(str);
     s = s.replace(/^(\d+)\s+(\d+\s*\/\s*\d+)$/, '$1又$2');
     s = s.replace(/\s*又\s*/g, '又').replace(/\s*\/\s*/g, '/');
@@ -634,6 +662,19 @@
     const mixOn = document.getElementById('chk-mix-dynamic').checked;
     document.getElementById('cfg-available-hint').textContent =
       `符合條件精選題庫：${pool.length} 題${mixOn ? '（已開啟洗牌＋動態變形）' : ''}`;
+
+    const btnFull = document.getElementById('btn-full-mock');
+    const btnQuick = document.getElementById('btn-quick-mock');
+    if (btnFull) {
+      btnFull.textContent = state.config.subject === 'english'
+        ? '🏆 40題・40分 ESL 期末考（含聽力）'
+        : '🏆 40題・60分擬真大考';
+    }
+    if (btnQuick) {
+      btnQuick.textContent = state.config.subject === 'english'
+        ? '⏱️ 20題・20分 ESL 速戰模擬'
+        : '⏱️ 20題・35分速戰模擬';
+    }
   }
 
   function getFilteredPool(subjectOverride, unitsOverride, diffOverride) {
@@ -645,7 +686,7 @@
     return bank.questions
       .filter((q) => {
         if (units.length > 0 && !units.includes(q.unit)) return false;
-        if (diff === 'teacher') return Boolean(q.isTeacherChallenge || q.passage || q.svg);
+        if (diff === 'teacher') return Boolean(q.isTeacherChallenge || q.passage || q.svg || q.audioText);
         if (diff !== 'all' && q.difficulty !== diff) return false;
         return true;
       })
@@ -759,8 +800,8 @@
       return a === b;
     }
     if (q.type === 'fill') {
-      const isFracQ = q.answer.some((a) => String(a).includes('/')) || /帶分數|假分數/.test(q.prompt || '');
-      const normUser = normalizeFillForCompare(userAns, q.inputMode, isFracQ);
+      const isFracQ = q.inputMode !== 'english' && (q.answer.some((a) => String(a).includes('/')) || /帶分數|假分數/.test(q.prompt || ''));
+      const normUser = normalizeFillForCompare(userAns, q.inputMode, isFracQ, Boolean(q.caseSensitive));
       if (!normUser) return false;
 
       if (isFracQ) {
@@ -777,7 +818,7 @@
           });
         }
       }
-      return q.answer.some((ans) => normalizeFillForCompare(ans, q.inputMode, isFracQ) === normUser);
+      return q.answer.some((ans) => normalizeFillForCompare(ans, q.inputMode, isFracQ, Boolean(q.caseSensitive)) === normUser);
     }
     if (q.type === 'match') {
       if (typeof userAns !== 'object') return false;
@@ -921,6 +962,9 @@
       if (q.isTeacherChallenge) tBadge.textContent = `👨‍🏫 ${q.teacherTag || '老師素養'}`;
     }
     document.getElementById('q-variant-badge').classList.toggle('hidden', !(q.isVariant || q.isDynamic));
+
+    const audioBox = document.getElementById('q-audio-box');
+    if (audioBox) audioBox.classList.toggle('hidden', !q.audioText);
 
     // Landscape Split-View Media Pane (Passage + SVG)
     const hasPassage = Boolean(q.passage);
@@ -1947,6 +1991,13 @@
     } else if (subjectId === 'chinese') {
       ['L7', 'L8', 'L9', 'L10', 'L11', 'L12'].forEach((u) => paper.push(...pickFromUnit(u, 2, used)));
       paper.push(...pickFromUnit('L_ALL', 8, used));
+    } else if (subjectId === 'english') {
+      ['U1_BL_CL', 'U2_FL_GL', 'U3_PL_SL', 'U4_BR_CR', 'U5_FR_GR', 'U6_PR', 'U7_DR_TR'].forEach((u) => {
+        paper.push(...pickFromUnit(u, 2, used));
+      });
+      if (window.VARIANT_ENGINE) {
+        paper.push(...window.VARIANT_ENGINE.generateBatch('english', [], 6));
+      }
     }
     // Backfill if any unit was short
     if (paper.length < 20) {
@@ -1982,6 +2033,28 @@
       }
       return out;
     };
+
+    // Special structured 40-Q ESL Paper (Part A: Listening 12 -> Part B: Phonics/TF 10 -> Part C: Cloze/Reading 10 -> Part D: Spelling 8)
+    if (subjectId === 'english') {
+      paper.push(...takeMatching((q) => Boolean(q.audioText) && q.type === 'single', 12, true));
+      paper.push(...takeMatching((q) => q.conceptGroup === 'eng-blend' || q.type === 'tf', 10, true));
+      paper.push(...takeMatching((q) => q.conceptGroup === 'eng-reading' || q.conceptGroup === 'eng-cloze' || q.type === 'match', 10, true));
+      paper.push(...takeMatching((q) => q.type === 'fill', 8, true));
+      if (paper.length < 40) paper.push(...takeMatching(() => true, 40 - paper.length, false));
+      if (paper.length < 40 && window.VARIANT_ENGINE) {
+        window.VARIANT_ENGINE.generateBatch('english', [], 40 - paper.length).forEach((dq) => {
+          if (paper.length < 40 && !used.has(dq.id)) { used.add(dq.id); paper.push(dq); }
+        });
+      }
+      const eslRank = (q) => {
+        if (q.audioText && q.type === 'single') return 0;
+        if (q.type === 'tf' || q.conceptGroup === 'eng-blend') return 1;
+        if (q.type === 'fill') return 3;
+        return 2;
+      };
+      paper.sort((a, b) => eslRank(a) - eslRank(b));
+      return paper.slice(0, 40);
+    }
 
     // 1. Reserve 8 teacher / literacy / SVG questions first (group adjacent if shared passage!)
     const litPicked = takeMatching((q) => Boolean(q.isTeacherChallenge || q.passage || q.svg), 8, true);
@@ -2129,15 +2202,16 @@
     startMockFinalExam() {
       const sid = state.config.subject;
       const bank = window.EXAM_BANKS[sid];
+      const mins = sid === 'english' ? 20 : 35;
       const paper = buildMockFinalExam(sid);
-      startSession(`🏆 ${bank.name}・20題速戰模擬考`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: 35, forceShuffle: true });
+      startSession(`🏆 ${bank.name}・20題速戰模擬考${sid === 'english' ? '（含聽力）' : ''}`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: mins, forceShuffle: true });
     },
     startFullMockExam(minutes) {
       const sid = state.config.subject;
       const bank = window.EXAM_BANKS[sid];
-      const mins = Number(minutes) || 60;
+      const mins = Number(minutes) || (sid === 'english' ? 40 : 60);
       const paper = buildFullMockExam(sid);
-      startSession(`🏆 ${bank.name}・40題 ${mins}分擬真期末大考`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: mins, forceShuffle: true });
+      startSession(`🏆 ${bank.name}・40題 ${mins}分擬真期末大考${sid === 'english' ? '（含聽力）' : ''}`, paper, 'exam', sid, { isMockExam: true, timeLimitMin: mins, forceShuffle: true });
     },
     startExtendedMistakeDrill(scope) {
       const sc = scope || 'all';
@@ -2337,8 +2411,24 @@
       const s = state.session;
       if (!s) return;
       const q = s.questions[s.index];
+      if (q.audioText) {
+        Speaker.playEnglish(q.audioText);
+        return;
+      }
+      if (q.subjectId === 'english') {
+        Speaker.playEnglish((q.passage ? q.passage + '. ' : '') + q.prompt);
+        return;
+      }
       const text = (q.passage ? q.passage + '。' : '') + q.prompt;
       Speaker.toggle(text);
+    },
+    playQuestionAudio(rate) {
+      const s = state.session;
+      if (!s) return;
+      const q = s.questions[s.index];
+      if (q && q.audioText) {
+        Speaker.playEnglish(q.audioText, rate);
+      }
     },
     toggleFlagCurrent() {
       const s = state.session;

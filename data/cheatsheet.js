@@ -145,5 +145,37 @@ window.EXAM_CHEATSHEET = [
       { key: 'L10～L12 海洋單元', secret: 'L10《海中的熱帶雨林》「珊瑚是動物非植物！」；L11《美食島》反諷海洋垃圾、繩子纏住生物、「從來」表強調；L12《寧靜的音樂會》魚兒唱友愛快樂（無悲傷）、作者唱歌跳舞回應。', conceptGroup: 'ch-L10-content' },
       { key: '期末高頻成語', secret: '膽小如鼠(極膽小)、息息相關(關係極密)、暴跳如雷(大怒)、易如反掌(極容易)、淚如雨下(大哭)、忠心不二(極忠誠)、異口同聲(說法一致)、不知所措(慌亂無計)。', conceptGroup: 'ch-idiom' }
     ]
+  },
+
+  // ========================
+  // 🔤 ESL 英文（Phonics Book 3A — 80 個高頻單字）
+  // ========================
+  {
+    id: 'cs-eng-1',
+    subjectId: 'english',
+    unitLabel: 'Phonics 3A 全部 80 字總表',
+    title: '🔤 七大複合子音群（L-blends & R-blends）80 單字速背表',
+    headers: ['子音群（字數）', '官方期末必背高頻單字（點我翻牌抽考）'],
+    rows: [
+      { key: 'bl & cl (11字)', secret: 'blow(吹)、blink(眨眼)、block(積木)、blouse(女襯衫) ｜ clap(拍手)、clean(乾淨)、click(點擊)、climb(爬)、clip(夾子)、close(關)、cloud(雲)', conceptGroup: 'eng-blend' },
+      { key: 'fl & gl (10字)', secret: 'flap(拍翅)、flashlight(手電筒)、flat(平的)、flight(航班)、flip(翻轉)、float(漂浮) ｜ glass(玻璃杯)、globe(地球儀)、glow(發微光)、igloo(冰屋-gl在字中!)', conceptGroup: 'eng-blend' },
+      { key: 'pl & sl (16字)', secret: 'plate(盤子)、playground(操場)、plane(飛機)、planet(行星)、plant(植物)、please(請)、plug(插頭)、plus(加) ｜ slide(溜滑梯)、slam(摔門)、sleep(睡)、slice(薄片)、slim(苗條)、slippers(拖鞋)、slope(斜坡)、slow(慢)', conceptGroup: 'eng-blend' },
+      { key: 'br & cr (11字)', secret: 'brain(大腦)、brave(勇敢)、breakfast(早餐)、broom(掃把)、breeze(微風)、brush(刷子) ｜ crazy(瘋狂)、crew(船員/團隊)、cross(穿越)、crowd(人群)、crown(皇冠)', conceptGroup: 'eng-blend' },
+      { key: 'fr & gr (12字)', secret: 'fruit(水果)、freeze(結冰)、free(免費)、fresh(新鮮)、Friday(星期五-大寫!)、friend(朋友)、frown(皺眉)、fry(煎炸) ｜ grass(草)、grin(大笑)、ground(地面)、grow(生長)', conceptGroup: 'eng-blend' },
+      { key: 'pr (8字) & dr / tr (12字)', secret: 'pr: prize(獎品)、pray(祈禱)、present(禮物)、press(按)、pretty(漂亮)、price(價格)、print(列印)、proud(自豪) ｜ dr: drum、drink、drive、draw、dream、dress、drop、dry ｜ tr: track(跑道)、train(火車)、tree(樹)、trip(旅行/絆倒)', conceptGroup: 'eng-blend' }
+    ]
+  },
+  {
+    id: 'cs-eng-2',
+    subjectId: 'english',
+    unitLabel: 'ESL 老師必考 10 大聽力與拼字地雷',
+    title: '⚠️ ESL 期末考最易失分陷阱總整理（考前必掃）',
+    headers: ['必考陷阱類型', '防錯口訣與辨析重點（點我翻牌抽考）'],
+    rows: [
+      { key: '無聲字母 & 位置陷阱', secret: 'climb（字尾 b 不發音）、flight（中間 gh 不發音）、igloo（全表唯一 gl 在單字中間，不是字首！）。', conceptGroup: 'eng-spell' },
+      { key: '大小寫 & 雙寫字母', secret: 'Friday（星期幾首字 F 必大寫！）、slippers（雙寫 pp＋s）、pretty（e 發 /ɪ/＋雙寫 tt）、friend（口訣 fri+end，勿寫反 ei）、fruit（u+i 勿漏 i）。', conceptGroup: 'eng-spell' },
+      { key: '聽力極近音對照', secret: 'crowd(人群 /d/) vs crown(皇冠 /n/)；price(價格 /s/) vs prize(獎品 /z/)；slice(片 /s/) vs slide(溜滑梯 /d/)；plane(飛機) vs planet(行星) vs plant(植物) vs plate(盤子)！', conceptGroup: 'eng-listen' },
+      { key: '押韻 & 反義詞高頻組', secret: '押韻：breeze/freeze、frown/crown、blow/glow/slow/grow、brain/train；反義詞：grin(笑) vs frown(皺眉)、dry(乾) vs wet(濕)、slow(慢) vs fast(快)、close(關) vs open(開)。', conceptGroup: 'eng-cloze' }
+    ]
   }
 ];

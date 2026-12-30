@@ -634,6 +634,104 @@
     };
   }
 
+  // ========================================================
+  // 5. ESL 英文動態變形題生成器（使用全部 80 個官方 Phonics 高頻單字！）
+  // ========================================================
+  function getEslPool(unitIds) {
+    const all = window.ESL_PHONICS_WORDS || [];
+    if (Array.isArray(unitIds) && unitIds.length > 0) {
+      const sub = all.filter((w) => unitIds.includes(w.unit));
+      if (sub.length >= 4) return sub;
+    }
+    return all;
+  }
+
+  function genEngListenWord(unitIds) {
+    const pool = getEslPool(unitIds);
+    const all = window.ESL_PHONICS_WORDS || pool;
+    const target = pick(pool);
+    // Prefer confusing distractors from same unit or same blend!
+    const sameUnit = all.filter((w) => w.word !== target.word && w.unit === target.unit);
+    const others = all.filter((w) => w.word !== target.word && w.unit !== target.unit);
+    const wrongs = shuffle(sameUnit).concat(shuffle(others)).slice(0, 3);
+    const opts = shuffle([target, ...wrongs]);
+    return {
+      id: uid('dyn-eng-lw'), subjectId: 'english', subjectName: 'ESL 英文',
+      unit: target.unit, difficulty: 'hard', type: 'single',
+      concept: `聽力辨字（${target.blend}・動態隨機）`, conceptGroup: 'eng-listen',
+      isTeacherChallenge: true, teacherTag: '聽力隨機',
+      source: '🎲 🎧 ESL 聽力動態題', isDynamic: true, isVariant: true,
+      audioText: `${target.word}. ${target.sent} ${target.word}.`,
+      prompt: '🎧 Listening: Listen carefully to the word and sentence, then choose the word you hear.',
+      options: opts.map((w) => w.word),
+      answer: opts.indexOf(target),
+      explanation: `正確單字是「${target.word}」（${target.zh}），複合子音：${target.blend}。例句：${target.sent}`
+    };
+  }
+
+  function genEngListenSpell(unitIds) {
+    const pool = getEslPool(unitIds);
+    const target = pick(pool);
+    const isCap = Boolean(target.caseSensitive);
+    const firstHint = target.word === 'igloo' ? '（gl 在字中！）' : `（${target.blend}- 開頭）`;
+    return {
+      id: uid('dyn-eng-sp'), subjectId: 'english', subjectName: 'ESL 英文',
+      unit: target.unit, difficulty: 'hard', type: 'fill', inputMode: 'english',
+      caseSensitive: isCap,
+      concept: `聽寫拼字（${target.blend}・動態隨機）`, conceptGroup: 'eng-spell',
+      isTeacherChallenge: true, teacherTag: '聽寫拼字',
+      source: '🎲 🎧 ESL 聽寫動態題', isDynamic: true, isVariant: true,
+      audioText: `${target.word}. ${target.sent} ${target.word}.`,
+      prompt: `🎧✍️ Listen & Spell: 聽英文發音並參考提示，拼出完整英文單字：\n中文意思：${target.zh} ${firstHint}\n例句：${target.cloze}${isCap ? '\n⚠️ 注意：專有名詞字首必須大寫！' : ''}`,
+      placeholder: isCap ? '輸入英文（注意大小寫）' : '輸入英文單字',
+      answer: [target.word],
+      explanation: `正確拼法：${target.word}（${target.zh}）。例句：${target.sent}`
+    };
+  }
+
+  function genEngBlendTrap(unitIds) {
+    const all = window.ESL_PHONICS_WORDS || [];
+    const pool = getEslPool(unitIds);
+    const target = pick(pool);
+    const sameBlend = shuffle(all.filter((w) => w.blend === target.blend && w.word !== target.word));
+    const diffBlend = shuffle(all.filter((w) => w.blend !== target.blend));
+    if (sameBlend.length < 3 || diffBlend.length < 1) return genEngListenWord(unitIds);
+    const odd = diffBlend[0];
+    const threes = sameBlend.slice(0, 3);
+    const opts = shuffle([odd, ...threes]);
+    return {
+      id: uid('dyn-eng-bl'), subjectId: 'english', subjectName: 'ESL 英文',
+      unit: target.unit, difficulty: 'medium', type: 'single',
+      concept: `子音群異類挑錯（${target.blend}・動態隨機）`, conceptGroup: 'eng-blend',
+      source: '🎲 ESL Phonics 動態題', isDynamic: true, isVariant: true,
+      prompt: 'Odd One Out（請挑出複合子音群和其他三個「不同」的單字）:',
+      options: opts.map((w) => w.word),
+      answer: opts.indexOf(odd),
+      explanation: `${threes.map((w) => w.word).join('、')} 都是「${target.blend}」子音群；只有「${odd.word}」（${odd.zh}）是「${odd.blend}」子音群！`
+    };
+  }
+
+  function genEngContextCloze(unitIds) {
+    const pool = getEslPool(unitIds);
+    const all = window.ESL_PHONICS_WORDS || pool;
+    const target = pick(pool);
+    const sameUnit = all.filter((w) => w.word !== target.word && w.unit === target.unit);
+    const others = all.filter((w) => w.word !== target.word && w.unit !== target.unit);
+    const wrongs = shuffle(sameUnit).concat(shuffle(others)).slice(0, 3);
+    const opts = shuffle([target, ...wrongs]);
+    return {
+      id: uid('dyn-eng-cz'), subjectId: 'english', subjectName: 'ESL 英文',
+      unit: target.unit, difficulty: 'medium', type: 'single',
+      concept: `句意克漏字（${target.blend}・動態隨機）`, conceptGroup: 'eng-cloze',
+      source: '🎲 ESL 句意動態題', isDynamic: true, isVariant: true,
+      audioText: target.sent,
+      prompt: `Choose the best word to complete the sentence:\n"${target.cloze}"`,
+      options: opts.map((w) => w.word),
+      answer: opts.indexOf(target),
+      explanation: `正確答案是「${target.word}」（${target.zh}）。完整句子：${target.sent}`
+    };
+  }
+
   // Track each generator's unit so generateBatch respects selected unitIds!
   const SUBJECT_GENERATORS = {
     science: [
@@ -659,6 +757,12 @@
       { unit: 'L_ALL', fn: genChPolyphone },
       { unit: 'L_ALL', fn: genChRadical },
       { unit: 'L_ALL', fn: genChNoticeType }
+    ],
+    english: [
+      { unit: 'ALL', fn: genEngListenWord },
+      { unit: 'ALL', fn: genEngListenSpell },
+      { unit: 'ALL', fn: genEngBlendTrap },
+      { unit: 'ALL', fn: genEngContextCloze }
     ]
   };
 
@@ -694,7 +798,12 @@
     'ch-idiom': genChIdiom,
     'ch-polyphone': genChPolyphone,
     'ch-radical': genChRadical,
-    'ch-notice-types': genChNoticeType
+    'ch-notice-types': genChNoticeType,
+    'eng-listen': genEngListenWord,
+    'eng-spell': genEngListenSpell,
+    'eng-blend': genEngBlendTrap,
+    'eng-cloze': genEngContextCloze,
+    'eng-reading': genEngContextCloze
   };
 
   window.VARIANT_ENGINE = {
@@ -723,6 +832,15 @@
         return window.MATH_GENERATOR.generateBatch(unitIds, count).map((q) => ({
           ...q, subjectId: 'math', subjectName: '數學', isVariant: true
         }));
+      }
+      if (subjectId === 'english') {
+        const list = SUBJECT_GENERATORS.english || [];
+        const shuffled = shuffle(list);
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          out.push(shuffled[i % shuffled.length].fn(unitIds));
+        }
+        return out;
       }
       let list = SUBJECT_GENERATORS[subjectId] || [];
       if (Array.isArray(unitIds) && unitIds.length > 0) {

@@ -242,6 +242,28 @@
     'ch-L9-content': [
       '回想《王子折箭》的核心故事：一支箭很容易折斷，但一捆箭就折不斷！',
       '再想想《平凡的大俠》主角是誰？兩課分別強調「日常助人」與「團結合作」。'
+    ],
+
+    // === ESL 英文（Phonics 3A）===
+    'eng-listen': [
+      '先點「🐢 慢速再聽一次」！仔細聽字首兩個子音（bl/cl、fl/gl、pl/sl、br/cr、fr/gr、pr、dr/tr）再聽字尾收音！',
+      '注意極近音尾音差別：crowd(/d/) vs crown(/n/)、price(/s/) vs prize(/z/)、slice(/s/) vs slide(/d/)。'
+    ],
+    'eng-spell': [
+      '先用自然發音拆解：字首複合子音（2 個字母）＋中間母音＋字尾收音，也可以按慢速重聽！',
+      '檢查 5 大拼字地雷：climb(不發音 b)、flight(不發音 gh)、friend(fri+end)、slippers(雙 pp+s)、Friday(字首 F 必大寫)！'
+    ],
+    'eng-blend': [
+      '先把四個單字的「前兩個字母」寫下來比對，或念出聲聽母音與字尾有沒有押韻！',
+      '記得唯一「字中複合子音」是 igloo（i-gl-oo），不是字首喔！'
+    ],
+    'eng-cloze': [
+      '先抓出英文句子裡認識的關鍵字（例如 rain→close、candles→blow、space→planet、wet→dry）！',
+      '把四個選項的中文意思逐一代回空格，馬上就能刪掉不合理的字！'
+    ],
+    'eng-reading': [
+      '用手指點擊英文短文句子畫上「黃色螢光筆」，直接對照題目關鍵字（who / why / how / NOT）找原文證據！',
+      '遇到 NOT true 題時，把每個選項回文章核對，找出故意反寫的單字（例如把 grin 偷換成 frown）。'
     ]
   };
 
@@ -323,6 +345,12 @@
       if (q.subjectId === 'chinese' && q.type === 'fill') {
         const rad = extractSafeChineseRadicalHint(q);
         if (rad) h2 = rad;
+      } else if (q.subjectId === 'english' && q.type === 'fill' && Array.isArray(q.answer) && q.answer[0]) {
+        const w = String(q.answer[0]);
+        if (w.length >= 4) {
+          const masked = w.slice(0, 2) + ' ' + '_ '.repeat(Math.max(1, w.length - 3)) + w.slice(-1);
+          h2 = `拼字線索：這個單字共有 ${w.length} 個字母，開頭和結尾像這樣 → ${masked}（不會全爆雷，想想中間母音！）`;
+        }
       }
       return [h1, h2];
     }

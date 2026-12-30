@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v4.0</title>
+  <title>Lucy 115上 期末考互動測驗系統 v4.5</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -120,8 +120,8 @@
               </div>
             </div>
             <div class="cfg-quick-actions">
-              <button class="btn btn-gold" onclick="App.startFullMockExam(60)">🏆 40題・60分擬真大考</button>
-              <button class="btn btn-outline" onclick="App.startMockFinalExam()">⏱️ 20題・35分速戰模擬</button>
+              <button id="btn-full-mock" class="btn btn-gold" onclick="App.startFullMockExam()">🏆 40題・60分擬真大考</button>
+              <button id="btn-quick-mock" class="btn btn-outline" onclick="App.startMockFinalExam()">⏱️ 20題・35分速戰模擬</button>
               <button class="btn btn-accent" onclick="App.startSubjectDynamicChallenge()">🎲 動態變形特訓</button>
               <button class="btn btn-outline" onclick="App.startGoldenSprint(App.getCurrentSubject())">⚡ 本科黃金弱點卷</button>
             </div>
@@ -237,6 +237,16 @@
 
             <div class="q-interact-pane">
               <div id="q-hint-box" class="q-hint-box hidden"></div>
+              <div id="q-audio-box" class="q-audio-box hidden">
+                <div class="audio-box-head">
+                  <span class="audio-badge">🎧 ESL 聽力題</span>
+                  <span class="muted">點擊播放按鈕仔細聽英文發音後作答（可無限重播）</span>
+                </div>
+                <div class="audio-box-btns">
+                  <button type="button" class="btn btn-primary" onclick="App.playQuestionAudio(0.92)">🔊 播放英文（正常速度）</button>
+                  <button type="button" class="btn btn-outline" onclick="App.playQuestionAudio(0.72)">🐢 慢速再聽一次</button>
+                </div>
+              </div>
               <div id="q-prompt" class="q-prompt"></div>
 
               <!-- Dynamic answer interaction area -->
@@ -343,7 +353,7 @@
           </div>
 
           <div class="seg-group no-print" style="margin-bottom:14px;">
-            <button id="tab-cram-ref" class="seg-btn active" onclick="App.setCramTab('ref')">📖 四科必考陷阱寶典</button>
+            <button id="tab-cram-ref" class="seg-btn active" onclick="App.setCramTab('ref')">📖 五科必考陷阱寶典</button>
             <button id="tab-cram-personal" class="seg-btn" onclick="App.setCramTab('personal')">🩹 我的個人錯題急救卡</button>
           </div>
 
@@ -491,6 +501,7 @@
   <script src="data/science_extra.js"></script>
   <script src="data/social.js"></script>
   <script src="data/social_extra.js"></script>
+  <script src="data/english.js"></script>
   <script src="data/cheatsheet.js"></script>
   <script src="data/v4_teacher_pack.js"></script>
   <script src="js/math-generator.js"></script>
