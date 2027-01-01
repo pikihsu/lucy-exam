@@ -662,6 +662,49 @@
       : `⏳ 倒數 ${diffDays} 天・集章 ${stamps}/10${stamps >= 3 ? ' ⭐' : ''}`;
   }
 
+  // === v5.1 SMART UNSEEN-FIRST QUEUE HELPERS ===
+  function classifyQuestionStatus(q) {
+    const rec = q && state.progress.records[q.id];
+    if (!rec || (rec.attempts || 0) === 0) return 'unseen';
+    if (rec.activeMistake) return 'mistake';
+    return 'mastered';
+  }
+
+  function isSkipMasteredOn() {
+    const el = document.getElementById('chk-skip-mastered');
+    return el ? el.checked : true;
+  }
+
+  function orderCandidatesByTier(list, skipMastered, prioritizeHard) {
+    const sortSub = (arr) => {
+      if (!prioritizeHard) return shuffle(arr);
+      return shuffle(arr.filter((q) => q.isTeacherChallenge)).concat(
+        shuffle(arr.filter((q) => !q.isTeacherChallenge && q.difficulty === 'hard')),
+        shuffle(arr.filter((q) => !q.isTeacherChallenge && q.difficulty !== 'hard'))
+      );
+    };
+    if (!skipMastered) return sortSub(list);
+    const unseen = [];
+    const mistakes = [];
+    const mastered = [];
+    const now = Date.now();
+    list.forEach((q) => {
+      const st = classifyQuestionStatus(q);
+      if (st === 'unseen') unseen.push(q);
+      else if (st === 'mistake') mistakes.push(q);
+      else mastered.push(q);
+    });
+    mistakes.sort((a, b) => {
+      const ra = state.progress.records[a.id] || {};
+      const rb = state.progress.records[b.id] || {};
+      const aDue = (!ra.nextReviewAt || ra.nextReviewAt <= now) ? 1 : 0;
+      const bDue = (!rb.nextReviewAt || rb.nextReviewAt <= now) ? 1 : 0;
+      if (aDue !== bDue) return bDue - aDue;
+      return (rb.wrongCount || 0) - (ra.wrongCount || 0);
+    });
+    return sortSub(unseen).concat(mistakes, sortSub(mastered));
+  }
+
   function renderHome() {
     applyPrefs();
     renderCountdownStamp();
@@ -739,6 +782,7 @@
       const bank = window.EXAM_BANKS[sid];
       if (!bank) return;
       const wrongNum = getActiveMistakeEntries(sid).length;
+      const unseenNum = bank.questions.filter((q) => classifyQuestionStatus(q) === 'unseen').length;
       const card = document.createElement('button');
       card.className = 'subject-card' + (state.config.subject === sid ? ' selected' : '');
       card.style.setProperty('--subj-color', bank.color);
@@ -751,7 +795,7 @@
       card.innerHTML = `
         <div class="subj-top">
           <span class="subj-icon">${bank.icon}</span>
-          <span class="subj-count">${bank.questions.length} 題＋動態</span>
+          <span class="subj-count">${unseenNum > 0 ? `🆕 剩 ${unseenNum} 新題` : `✅ ${bank.questions.length} 題全破`}</span>
         </div>
         <div class="subj-name">${escapeHtml(bank.name)}</div>
         <div class="subj-pub">${escapeHtml(bank.publisher)}</div>
@@ -774,15 +818,17 @@
     chips.innerHTML = '';
     const allChip = document.createElement('button');
     allChip.className = 'chip' + (state.config.units.length === 0 ? ' active' : '');
-    allChip.textContent = '✨ 全部期末單元';
+    const allUnseen = bank.questions.filter((q) => classifyQuestionStatus(q) === 'unseen').length;
+    allChip.textContent = allUnseen > 0 ? `✨ 全部期末單元 (新${allUnseen})` : '✨ 全部期末單元 ✅';
     allChip.onclick = () => { state.config.units = []; renderConfigPanel(); };
     chips.appendChild(allChip);
 
     bank.units.forEach((u) => {
       const btn = document.createElement('button');
       const isSelected = state.config.units.includes(u.id);
+      const uUnseen = bank.questions.filter((q) => q.unit === u.id && classifyQuestionStatus(q) === 'unseen').length;
       btn.className = 'chip' + (isSelected ? ' active' : '');
-      btn.textContent = u.name;
+      btn.textContent = uUnseen > 0 ? `${u.name} (新${uUnseen})` : `${u.name} ✅`;
       btn.onclick = () => {
         if (isSelected) state.config.units = state.config.units.filter((x) => x !== u.id);
         else state.config.units.push(u.id);
@@ -799,9 +845,12 @@
     });
 
     const pool = getFilteredPool();
-    const mixOn = document.getElementById('chk-mix-dynamic').checked;
+    const unseenCnt = pool.filter((q) => classifyQuestionStatus(q) === 'unseen').length;
+    const mistakeCnt = pool.filter((q) => classifyQuestionStatus(q) === 'mistake').length;
+    const masteredCnt = pool.length - unseenCnt - mistakeCnt;
+    const skipOn = isSkipMasteredOn();
     document.getElementById('cfg-available-hint').textContent =
-      `符合條件精選題庫：${pool.length} 題${mixOn ? '（已開啟洗牌＋動態變形）' : ''}`;
+      `🆕 剩 ${unseenCnt} 題沒寫過 ｜ 🔥 ${mistakeCnt} 題舊錯題 ｜ ✅ 已過關 ${masteredCnt} 題（${skipOn ? '自動跳過' : '包含抽題'}）`;
 
     const btnFull = document.getElementById('btn-full-mock');
     const btnQuick = document.getElementById('btn-quick-mock');
@@ -2103,8 +2152,10 @@
   function buildMockFinalExam(subjectId) {
     const bank = window.EXAM_BANKS[subjectId];
     if (!bank) return [];
+    const skipMastered = isSkipMasteredOn();
     const pickFromUnit = (uId, count, usedIds) => {
-      const pool = shuffle(bank.questions.filter((q) => q.unit === uId && !usedIds.has(q.id)));
+      const rawPool = bank.questions.filter((q) => q.unit === uId && !usedIds.has(q.id));
+      const pool = orderCandidatesByTier(rawPool, skipMastered, false);
       const out = [];
       for (const q of pool) {
         if (out.length >= count) break;
@@ -2140,9 +2191,9 @@
         paper.push(...window.VARIANT_ENGINE.generateBatch('english', [], 6));
       }
     }
-    // Backfill if any unit was short
+    // Backfill if any unit was short (still prioritizing unseen -> mistake -> mastered!)
     if (paper.length < 20) {
-      const rest = shuffle(bank.questions.filter((q) => !used.has(q.id)));
+      const rest = orderCandidatesByTier(bank.questions.filter((q) => !used.has(q.id)), skipMastered, false);
       rest.slice(0, 20 - paper.length).forEach((q) => paper.push({ ...q, subjectId: bank.id, subjectName: bank.name }));
     }
     return paper.slice(0, 20);
@@ -2156,16 +2207,10 @@
     const paper = [];
     const allPool = bank.questions.map((q) => ({ ...q, subjectId: bank.id, subjectName: bank.name }));
 
+    const skipMastered = isSkipMasteredOn();
     const takeMatching = (pred, limit, prioritizeHard) => {
-      let cands = allPool.filter((q) => !used.has(q.id) && pred(q));
-      if (prioritizeHard) {
-        cands = shuffle(cands.filter((q) => q.isTeacherChallenge)).concat(
-          shuffle(cands.filter((q) => !q.isTeacherChallenge && q.difficulty === 'hard')),
-          shuffle(cands.filter((q) => !q.isTeacherChallenge && q.difficulty !== 'hard'))
-        );
-      } else {
-        cands = shuffle(cands);
-      }
+      const raw = allPool.filter((q) => !used.has(q.id) && pred(q));
+      const cands = orderCandidatesByTier(raw, skipMastered, prioritizeHard);
       const out = [];
       for (const q of cands) {
         if (out.length >= limit) break;
@@ -2317,28 +2362,81 @@
     },
     startConfiguredQuiz() {
       const bank = window.EXAM_BANKS[state.config.subject];
-      let pool = shuffle(getFilteredPool());
+      const rawPool = getFilteredPool();
       const mixOn = document.getElementById('chk-mix-dynamic').checked;
+      const skipMastered = isSkipMasteredOn();
       const isAll = state.config.count === 999;
 
-      if (mixOn && window.VARIANT_ENGINE) {
-        const extraBatch = window.VARIANT_ENGINE.generateBatch(
-          state.config.subject,
-          state.config.units,
-          isAll ? (state.config.subject === 'math' ? 8 : 4) : Math.max(2, Math.floor(state.config.count * (state.config.subject === 'math' ? 0.35 : 0.25)))
-        );
+      let pool = [];
+      if (skipMastered) {
+        // v5.1 Smart 4-Tier Queue: ~75% Unseen + ~25% Active Mistakes + Dynamic, SKIPPING Mastered!
+        const unseen = shuffle(rawPool.filter((q) => classifyQuestionStatus(q) === 'unseen'));
+        const mistakes = orderCandidatesByTier(rawPool.filter((q) => classifyQuestionStatus(q) === 'mistake'), true, false);
+        const mastered = shuffle(rawPool.filter((q) => classifyQuestionStatus(q) === 'mastered'));
+
+        const dynBudget = (mixOn && window.VARIANT_ENGINE)
+          ? (isAll ? (state.config.subject === 'math' ? 8 : 4) : Math.max(1, Math.floor(state.config.count * 0.2)))
+          : 0;
+        const dynBatch = dynBudget > 0
+          ? window.VARIANT_ENGINE.generateBatch(state.config.subject, state.config.units, dynBudget)
+          : [];
+
         if (isAll) {
-          pool = shuffle(pool.concat(extraBatch));
+          const fresh = unseen.concat(mistakes);
+          pool = fresh.length > 0 ? shuffle(fresh.concat(dynBatch)) : shuffle(mastered.concat(dynBatch));
         } else {
-          const staticCount = Math.max(0, state.config.count - extraBatch.length);
-          pool = shuffle(pool.slice(0, staticCount).concat(extraBatch));
+          const staticBudget = Math.max(0, state.config.count - dynBatch.length);
+          const mistakeQuota = mistakes.length > 0 ? Math.min(mistakes.length, Math.max(1, Math.round(staticBudget * 0.25))) : 0;
+          const usedIds = new Set();
+          const pickedMistakes = [];
+          for (let i = 0; i < mistakeQuota; i++) {
+            const mq = mistakes[i];
+            usedIds.add(mq.id);
+            pickedMistakes.push(mq);
+          }
+          const unseenQuota = Math.max(0, staticBudget - pickedMistakes.length);
+          const pickedUnseen = unseen.slice(0, unseenQuota);
+          pickedUnseen.forEach((q) => usedIds.add(q.id));
+
+          let combined = pickedUnseen.concat(pickedMistakes);
+          // If unseen ran low, fill remaining slots with extra mistakes -> extra unseen -> extra dynamic -> mastered fallback
+          if (combined.length < staticBudget) {
+            mistakes.slice(mistakeQuota).forEach((q) => {
+              if (combined.length < staticBudget && !usedIds.has(q.id)) { usedIds.add(q.id); combined.push(q); }
+            });
+          }
+          if (combined.length < staticBudget && mixOn && window.VARIANT_ENGINE) {
+            const extraDyn = window.VARIANT_ENGINE.generateBatch(state.config.subject, state.config.units, staticBudget - combined.length);
+            combined = combined.concat(extraDyn);
+          }
+          if (combined.length < staticBudget) {
+            mastered.forEach((q) => {
+              if (combined.length < staticBudget && !usedIds.has(q.id)) { usedIds.add(q.id); combined.push(q); }
+            });
+          }
+          pool = shuffle(combined.concat(dynBatch)).slice(0, state.config.count);
         }
-      } else if (!isAll) {
-        pool = pool.slice(0, state.config.count);
+      } else {
+        pool = shuffle(rawPool);
+        if (mixOn && window.VARIANT_ENGINE) {
+          const extraBatch = window.VARIANT_ENGINE.generateBatch(
+            state.config.subject,
+            state.config.units,
+            isAll ? (state.config.subject === 'math' ? 8 : 4) : Math.max(2, Math.floor(state.config.count * (state.config.subject === 'math' ? 0.35 : 0.25)))
+          );
+          if (isAll) {
+            pool = shuffle(pool.concat(extraBatch));
+          } else {
+            const staticCount = Math.max(0, state.config.count - extraBatch.length);
+            pool = shuffle(pool.slice(0, staticCount).concat(extraBatch));
+          }
+        } else if (!isAll) {
+          pool = pool.slice(0, state.config.count);
+        }
       }
 
       const modeText = state.config.mode === 'instant' ? '即時練習' : '模擬考';
-      startSession(`${bank.name}・${modeText}`, pool, state.config.mode, bank.id);
+      startSession(`${bank.name}・${modeText}${skipMastered ? '（新題優先）' : ''}`, pool, state.config.mode, bank.id);
     },
     startBoosterPack(limitCount) {
       const { list, latest, hasHot } = getBoosterQuestionList();
@@ -2973,6 +3071,8 @@
     if (window.Scratchpad) Scratchpad.init();
     const chk = document.getElementById('chk-mix-dynamic');
     if (chk) chk.addEventListener('change', renderConfigPanel);
+    const chkSkip = document.getElementById('chk-skip-mastered');
+    if (chkSkip) chkSkip.addEventListener('change', renderConfigPanel);
     window.addEventListener('resize', syncTopbarHeight);
     renderHome();
     if (window.CloudSync) window.CloudSync.init();

@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.0</title>
-  <link rel="stylesheet" href="css/style.css?v=5.0" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.1</title>
+  <link rel="stylesheet" href="css/style.css?v=5.1" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -182,10 +182,14 @@
             </div>
 
             <div class="config-group">
-              <label class="group-label">防背答案與變形題設定（四科通用）</label>
+              <label class="group-label">智慧抽題與防背答案設定（五科通用）</label>
               <label class="toggle-box">
                 <input type="checkbox" id="chk-mix-dynamic" checked />
                 <span>🛡️ 自動洗牌選項 ＋ 混入動態變形題（杜絕背位置與死背）</span>
+              </label>
+              <label class="toggle-box" style="margin-top:8px;background:#ECFDF5;border-color:#A7F3D0;color:#065F46;">
+                <input type="checkbox" id="chk-skip-mastered" checked />
+                <span>🧹 自動跳過已做對題目（75% 優先補新題 ＋ 25% 穿插舊錯題）</span>
               </label>
             </div>
           </div>
@@ -530,24 +534,24 @@
     </div>
   </div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.0 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.0"></script>
-  <script src="data/chinese_extra.js?v=5.0"></script>
-  <script src="data/math.js?v=5.0"></script>
-  <script src="data/math_extra.js?v=5.0"></script>
-  <script src="data/science.js?v=5.0"></script>
-  <script src="data/science_extra.js?v=5.0"></script>
-  <script src="data/social.js?v=5.0"></script>
-  <script src="data/social_extra.js?v=5.0"></script>
-  <script src="data/english.js?v=5.0"></script>
-  <script src="data/cheatsheet.js?v=5.0"></script>
-  <script src="data/v4_teacher_pack.js?v=5.0"></script>
-  <script src="data/booster_packs.js?v=5.0"></script>
-  <script src="js/math-generator.js?v=5.0"></script>
-  <script src="js/variant-engine.js?v=5.0"></script>
-  <script src="js/hint-engine.js?v=5.0"></script>
-  <script src="js/scratchpad.js?v=5.0"></script>
-  <script src="js/sync.js?v=5.0"></script>
-  <script src="js/app.js?v=5.0"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.1 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.1"></script>
+  <script src="data/chinese_extra.js?v=5.1"></script>
+  <script src="data/math.js?v=5.1"></script>
+  <script src="data/math_extra.js?v=5.1"></script>
+  <script src="data/science.js?v=5.1"></script>
+  <script src="data/science_extra.js?v=5.1"></script>
+  <script src="data/social.js?v=5.1"></script>
+  <script src="data/social_extra.js?v=5.1"></script>
+  <script src="data/english.js?v=5.1"></script>
+  <script src="data/cheatsheet.js?v=5.1"></script>
+  <script src="data/v4_teacher_pack.js?v=5.1"></script>
+  <script src="data/booster_packs.js?v=5.1"></script>
+  <script src="js/math-generator.js?v=5.1"></script>
+  <script src="js/variant-engine.js?v=5.1"></script>
+  <script src="js/hint-engine.js?v=5.1"></script>
+  <script src="js/scratchpad.js?v=5.1"></script>
+  <script src="js/sync.js?v=5.1"></script>
+  <script src="js/app.js?v=5.1"></script>
 </body>
 </html>
