@@ -9,7 +9,13 @@
   const STORAGE_KEY_V3 = 'lucy_exam_1151_progress_v3';
   const STORAGE_KEY_V2 = 'lucy_exam_1151_progress_v2';
   const STORAGE_KEY_V1 = 'lucy_exam_1151_progress_v1';
+  const HOT_PACK_STORAGE_KEY = 'lucy_exam_1151_hotpack_v1';
+  const EXAM_DATE_STR = '2027-01-11';
   const SUBJECT_ORDER = ['chinese', 'math', 'science', 'social', 'english'];
+  const STATIC_CORE_IDS = new Set();
+  const BOOSTER_IDS = new Set();
+  let lastHotPackUpdatedAt = 0;
+  let hotPackMeta = null;
   const PAIR_COLORS = ['#2563EB', '#D97706', '#0D9488', '#DB2777', '#7C3AED', '#EA580C'];
   const PAIR_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const DAILY_TARGET = 20;
@@ -18,7 +24,49 @@
     (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0
   );
 
-  // === MERGE EXTRA BANKS + v4.0 TEACHER PACK ===
+  // === MERGE EXTRA BANKS + v4.0 TEACHER PACK + v5.0 BOOSTER PACKS + HOT PACK ===
+  function isValidQuestionObj(q) {
+    return Boolean(q && typeof q === 'object' && q.id && q.type && q.prompt && q.answer !== undefined);
+  }
+
+  function mergePackItems(packItems, packId, isHot) {
+    if (!packItems || typeof packItems !== 'object') return 0;
+    let addedOrUpdated = 0;
+    SUBJECT_ORDER.forEach((sid) => {
+      const bank = window.EXAM_BANKS && window.EXAM_BANKS[sid];
+      const list = packItems[sid];
+      if (!bank || !Array.isArray(list)) return;
+      list.forEach((rawQ) => {
+        if (!isValidQuestionObj(rawQ)) return;
+        const q = Object.assign({}, rawQ, { packId: packId || rawQ.packId || 'HOT', isHotPack: Boolean(isHot) });
+        if (isHot && STATIC_CORE_IDS.has(q.id)) return; // Lock static core IDs against hot overwrite!
+        const existingIdx = bank.questions.findIndex((x) => x.id === q.id);
+        if (existingIdx >= 0) {
+          if (isHot) {
+            bank.questions[existingIdx] = q; // Idempotent in-place correction for hot-pack Qs
+            BOOSTER_IDS.add(q.id);
+            addedOrUpdated += 1;
+          }
+        } else {
+          bank.questions.push(q);
+          BOOSTER_IDS.add(q.id);
+          addedOrUpdated += 1;
+        }
+      });
+    });
+    return addedOrUpdated;
+  }
+
+  function loadCachedHotPack() {
+    try {
+      const raw = localStorage.getItem(HOT_PACK_STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
   function mergeExtraBanks() {
     const extra = window.EXAM_EXTRA || {};
     const v4 = window.EXAM_V4_PACK || {};
@@ -26,16 +74,38 @@
       const bank = window.EXAM_BANKS && window.EXAM_BANKS[sid];
       if (!bank) return;
       const seen = new Set(bank.questions.map((q) => q.id));
+      bank.questions.forEach((q) => { if (q && q.id) STATIC_CORE_IDS.add(q.id); });
       [extra[sid], v4[sid]].forEach((list) => {
         if (!Array.isArray(list)) return;
         list.forEach((q) => {
-          if (q && q.id && !seen.has(q.id)) {
+          if (isValidQuestionObj(q) && !seen.has(q.id)) {
             seen.add(q.id);
+            STATIC_CORE_IDS.add(q.id);
             bank.questions.push(q);
           }
         });
       });
     });
+
+    // Merge static modular Booster Packs (data/booster_packs.js)
+    const packs = Array.isArray(window.EXAM_BOOSTER_PACKS) ? window.EXAM_BOOSTER_PACKS : [];
+    packs.forEach((p) => {
+      if (p && p.items) {
+        mergePackItems(p.items, p.packId || 'P01', false);
+        // Lock static booster IDs too
+        SUBJECT_ORDER.forEach((sid) => {
+          (p.items[sid] || []).forEach((q) => { if (q && q.id) STATIC_CORE_IDS.add(q.id); });
+        });
+      }
+    });
+
+    // Synchronously merge any cached Gist hot pack from localStorage (prevents cold-start race!)
+    const cachedHot = loadCachedHotPack();
+    if (cachedHot && cachedHot.items) {
+      mergePackItems(cachedHot.items, cachedHot.packId || 'HOT', true);
+      hotPackMeta = cachedHot;
+      lastHotPackUpdatedAt = Number(cachedHot.updatedAt) || 0;
+    }
   }
 
   function escapeHtml(str) {
@@ -442,7 +512,7 @@
     return { graduated: false, cooled: false, assisted: false };
   }
 
-  function recordAttempt(q, isCorrect, usedHint) {
+  function recordAttempt(q, isCorrect, usedHint, elapsedSec) {
     const key = getRecordKey(q);
     const rec = state.progress.records[key] || {
       subjectId: q.subjectId || state.config.subject,
@@ -463,11 +533,23 @@
       lastIndependentDateKey: '',
       hintUsedCount: 0,
       assistedCorrect: 0,
+      timeSamples: 0,
+      totalSec: 0,
+      avgSec: 0,
+      rushWrongs: 0,
       errorReasons: { careless: 0, misread: 0, concept: 0 }
     };
     rec.attempts += 1;
     rec.lastAt = Date.now();
     rec.hasVariantSupport = canHaveVariant(q);
+    const cleanSec = (typeof elapsedSec === 'number' && !isNaN(elapsedSec) && elapsedSec > 0)
+      ? Math.min(600, Math.max(1, Math.round(elapsedSec)))
+      : 0;
+    if (cleanSec > 0) {
+      rec.timeSamples = (Number(rec.timeSamples) || 0) + 1;
+      rec.totalSec = (Number(rec.totalSec) || 0) + cleanSec;
+      rec.avgSec = Math.round(rec.totalSec / rec.timeSamples);
+    }
     bumpDaily('answered');
 
     let outcome = { graduated: false, cooled: false, assisted: false };
@@ -482,6 +564,9 @@
       }
     } else {
       rec.wrongCount += 1;
+      if (cleanSec > 0 && cleanSec < 15) {
+        rec.rushWrongs = (Number(rec.rushWrongs) || 0) + 1;
+      }
       rec.streak = 0;
       rec.variantPassed = false;
       rec.activeMistake = true;
@@ -548,8 +633,38 @@
   }
 
   // === RENDER HOME ===
+  function getBoosterQuestionList() {
+    const out = [];
+    const seen = new Set();
+    // Hot pack questions come first, then latest static booster pack!
+    const allQs = getAllQuestionsFlat();
+    allQs.filter((q) => q.isHotPack).forEach((q) => { if (!seen.has(q.id)) { seen.add(q.id); out.push(q); } });
+    const packs = Array.isArray(window.EXAM_BOOSTER_PACKS) ? window.EXAM_BOOSTER_PACKS : [];
+    const latest = packs.length > 0 ? packs[packs.length - 1] : null;
+    if (latest) {
+      allQs.filter((q) => q.packId === latest.packId && !q.isHotPack).forEach((q) => {
+        if (!seen.has(q.id)) { seen.add(q.id); out.push(q); }
+      });
+    }
+    return { list: out, latest, hasHot: Boolean(hotPackMeta && hotPackMeta.items && allQs.some((q) => q.isHotPack)) };
+  }
+
+  function renderCountdownStamp() {
+    const el = document.getElementById('exam-countdown-badge');
+    if (!el) return;
+    const now = new Date();
+    const target = new Date(EXAM_DATE_STR + 'T00:00:00');
+    const diffDays = Math.max(0, Math.ceil((target.getTime() - now.getTime()) / (24 * 3600 * 1000)));
+    const activeDays = Object.entries(state.progress.daily || {}).filter(([, v]) => v && (v.answered || 0) > 0).length;
+    const stamps = Math.min(10, activeDays);
+    el.textContent = diffDays === 0
+      ? `🏁 期末考加油！集章 ${stamps}/10`
+      : `⏳ 倒數 ${diffDays} 天・集章 ${stamps}/10${stamps >= 3 ? ' ⭐' : ''}`;
+  }
+
   function renderHome() {
     applyPrefs();
+    renderCountdownStamp();
     const today = state.progress.daily[todayKey()] || { answered: 0, mastered: 0 };
     document.getElementById('daily-progress-text').textContent = `${today.answered} / ${DAILY_TARGET} 題`;
     document.getElementById('daily-progress-fill').style.width = `${Math.min(100, Math.round((today.answered / DAILY_TARGET) * 100))}%`;
@@ -576,6 +691,31 @@
         ? `今日有 ${dueCount} 題到期必驗證 ＋ ${weakCount} 題待攻克，一鍵開出今晚黃金 10 題處方！`
         : '自動組合弱點觀念 ＋ 未練單元補漏 ＋ 動態變形題（10 題防背答案）！';
     document.getElementById('rx-parent-tip').textContent = tip;
+
+    // v5.0 Modular Booster Pack Card
+    const bCard = document.getElementById('booster-card');
+    if (bCard) {
+      const { list: bList, latest, hasHot } = getBoosterQuestionList();
+      if (bList.length > 0) {
+        const doneCnt = bList.filter((q) => state.progress.records[q.id] && state.progress.records[q.id].attempts > 0).length;
+        const remainCnt = Math.max(0, bList.length - doneCnt);
+        const titleTxt = hasHot && hotPackMeta && hotPackMeta.title
+          ? `🎁 ${hotPackMeta.title}`
+          : (latest ? `🎁 新關卡 ${latest.shortTitle || latest.packId}` : '🎁 最新弱點補充包');
+        document.getElementById('booster-title').textContent = titleTxt;
+        document.getElementById('booster-count-pill').textContent = remainCnt > 0
+          ? `剩 ${remainCnt} 題未寫（已完成 ${doneCnt}/${bList.length}）`
+          : `🏆 全破！${bList.length}/${bList.length} 題`;
+        document.getElementById('booster-desc').textContent =
+          (hasHot && hotPackMeta && hotPackMeta.desc) || (latest && latest.desc) || '針對近期錯題量身打造，優先出零舊題！';
+        document.getElementById('booster-progress-fill').style.width = `${Math.round((doneCnt / bList.length) * 100)}%`;
+        const hotPill = document.getElementById('booster-hot-pill');
+        if (hotPill) hotPill.classList.toggle('hidden', !hasHot);
+        bCard.classList.remove('hidden');
+      } else {
+        bCard.classList.add('hidden');
+      }
+    }
 
     const totalMistakes = allMistakes.length;
     const navBadge = document.getElementById('nav-mistake-badge');
@@ -870,7 +1010,7 @@
   }
 
   // Highlight trap keywords ONLY in practice mode (fading out in exam mode!)
-  const PROMPT_TRAP_RE = /(錯誤|不包括|不屬於|不是|無關|最不恰當|無法回復|完全相同|帶分數|假分數|百個|周長|相差最多|相差最少|原來|一共便宜)/g;
+  const PROMPT_TRAP_RE = /(錯誤|不包括|不屬於|不是|無關|最不恰當|無法回復|完全相同|不相同|完全不同|帶分數|假分數|百個|百元|周長|相差最多|相差最少|原來|一共便宜|頂角|底角|重疊|只算)/g;
 
   function renderPromptWithTraps(promptStr, isExamMode) {
     const escaped = escapeHtml(promptStr);
@@ -923,12 +1063,12 @@
 
     renderExamNav();
 
-    // Hint button (Practice mode only, hidden in exam/mock!)
+    // Hint button (Practice mode only, hidden in exam/mock! TA v5.0: Hint 1 is free condition-check!)
     const hintBtn = document.getElementById('btn-hint');
     const curHintLvl = s.hintLevel[s.index] || 0;
     const showHintBtn = s.mode === 'instant' && !isLocked && Boolean(window.HINT_ENGINE);
     hintBtn.classList.toggle('hidden', !showHintBtn);
-    hintBtn.textContent = curHintLvl === 0 ? '💡 先想一下（提示 0/2）' : curHintLvl === 1 ? '🧩 再給一步提示（1/2）' : '💡 已顯示全部提示（2/2）';
+    hintBtn.textContent = curHintLvl === 0 ? '🔍 核對條件（不中斷連對）' : curHintLvl === 1 ? '🧩 再給進階提示（2/2）' : '💡 已顯示全部提示（2/2）';
     hintBtn.disabled = curHintLvl >= 2;
 
     const hintBox = document.getElementById('q-hint-box');
@@ -1348,8 +1488,9 @@
     s.questions.forEach((q, idx) => {
       if (!s.graded[idx]) {
         const isCorrect = evaluateAnswer(q, s.answers[idx]);
-        const usedHint = (s.hintLevel[idx] || 0) > 0;
-        const { key, outcome } = recordAttempt(q, isCorrect, usedHint);
+        const usedHint = (s.hintLevel[idx] || 0) >= 2;
+        const qSec = (s.questionTimes && s.questionTimes[idx]) || 0;
+        const { key, outcome } = recordAttempt(q, isCorrect, usedHint, qSec);
         s.graded[idx] = { isCorrect, expectedText: formatCorrectAnswerText(q), recKey: key, outcome };
       }
       const uKey = `${q.subjectId}::${q.unit}`;
@@ -2199,6 +2340,22 @@
       const modeText = state.config.mode === 'instant' ? '即時練習' : '模擬考';
       startSession(`${bank.name}・${modeText}`, pool, state.config.mode, bank.id);
     },
+    startBoosterPack(limitCount) {
+      const { list, latest, hasHot } = getBoosterQuestionList();
+      if (list.length === 0) {
+        alert('目前沒有最新補充包題目！');
+        return;
+      }
+      const unseen = list.filter((q) => !state.progress.records[q.id] || state.progress.records[q.id].attempts === 0);
+      const seen = list.filter((q) => state.progress.records[q.id] && state.progress.records[q.id].attempts > 0);
+      const ordered = shuffle(unseen).concat(shuffle(seen));
+      const maxN = Number(limitCount) || 10;
+      const picked = maxN >= 999 ? (unseen.length > 0 ? shuffle(unseen) : ordered) : ordered.slice(0, maxN);
+      const label = hasHot && hotPackMeta && hotPackMeta.shortTitle
+        ? hotPackMeta.shortTitle
+        : (latest ? (latest.shortTitle || latest.packId) : '最新補充包');
+      startSession(`🎁 ${label}（${unseen.length > 0 ? '零舊題優先' : '全破重刷'}）`, picked, 'instant', 'all', { forceShuffle: true });
+    },
     startMockFinalExam() {
       const sid = state.config.subject;
       const bank = window.EXAM_BANKS[sid];
@@ -2475,12 +2632,76 @@
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       flushCurrentQuestionTime();
       const isCorrect = evaluateAnswer(q, userAns);
-      const usedHint = (s.hintLevel[s.index] || 0) > 0;
-      const { key, outcome } = recordAttempt(q, isCorrect, usedHint);
+      // TA v5.0: Hint 1 is free condition-check; only Hint 2 counts as assisted!
+      const usedHint = (s.hintLevel[s.index] || 0) >= 2;
+      const qSec = (s.questionTimes && s.questionTimes[s.index]) || 0;
+      const { key, outcome } = recordAttempt(q, isCorrect, usedHint, qSec);
       s.graded[s.index] = { isCorrect, expectedText: formatCorrectAnswerText(q), recKey: key, outcome };
       s.combo = (isCorrect && !usedHint) ? s.combo + 1 : 0;
       SoundFX.play(isCorrect ? 'correct' : 'wrong');
       renderQuestion();
+    },
+    _collectBugHuntTargets() {
+      const s = state.session;
+      if (!s) return [];
+      const scored = [];
+      const TRAP_KEY = /(頂角|底角|重疊|假分數|帶分數|只算|不相同|完全不同|百元|百個|未滿|不含)/;
+      s.questions.forEach((q, idx) => {
+        const sec = Math.round((s.questionTimes && s.questionTimes[idx]) || 0);
+        const reasons = [];
+        let prio = 0;
+        if (s.flagged[idx]) { prio += 100; reasons.push('🚩 標記不確定'); }
+        if (sec > 0 && sec < 15 && (q.type === 'fill' || q.type === 'multi' || q.type === 'match')) {
+          prio += 60; reasons.push(`⚡ 僅花 ${sec} 秒手滑高風險`);
+        } else if (sec > 0 && sec < 8) {
+          prio += 45; reasons.push(`⚡ 僅花 ${sec} 秒超快答`);
+        }
+        if (TRAP_KEY.test(q.prompt || '')) { prio += 30; reasons.push('🎯 含審題陷阱詞'); }
+        if (q.type === 'multi') { prio += 20; reasons.push('☑️ 複選防漏勾'); }
+        if (prio > 0) scored.push({ idx, sec, prio, reason: reasons.slice(0, 2).join('・'), concept: q.concept || '重點題' });
+      });
+      scored.sort((a, b) => b.prio - a.prio);
+      return scored.slice(0, 3);
+    },
+    openBugHuntModal(targets, remainMin) {
+      const modal = document.getElementById('bughunt-modal');
+      const list = document.getElementById('bughunt-list');
+      const sub = document.getElementById('bughunt-sub');
+      if (!modal || !list) { finishQuizAndShowSummary(); return; }
+      state.session._bugHuntTargets = targets;
+      if (sub) sub.textContent = `還剩約 ${remainMin} 分鐘！系統幫你挑出最容易藏粗心蟲的 ${targets.length} 題，點題號就能秒跳回查！`;
+      list.innerHTML = '';
+      targets.forEach((t) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bughunt-chip';
+        btn.innerHTML = `<span>👉 第 ${t.idx + 1} 題｜${escapeHtml(t.concept)}</span><span class="timing-sec-badge">${escapeHtml(t.reason)}</span>`;
+        btn.onclick = () => {
+          modal.classList.add('hidden');
+          state.session.index = t.idx;
+          state.session.questionEnteredAt = Date.now();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        list.appendChild(btn);
+      });
+      modal.classList.remove('hidden');
+    },
+    jumpToFirstBugHunt() {
+      const s = state.session;
+      const modal = document.getElementById('bughunt-modal');
+      if (modal) modal.classList.add('hidden');
+      if (s && Array.isArray(s._bugHuntTargets) && s._bugHuntTargets.length > 0) {
+        s.index = s._bugHuntTargets[0].idx;
+        s.questionEnteredAt = Date.now();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    closeBugHunt(forceSubmit) {
+      const modal = document.getElementById('bughunt-modal');
+      if (modal) modal.classList.add('hidden');
+      if (forceSubmit) finishQuizAndShowSummary();
     },
     nextQuestion() {
       const s = state.session;
@@ -2500,6 +2721,17 @@
             if (!isAnswered(q, s.answers[idx])) unanswered.push(idx + 1);
             if (s.flagged[idx]) flagged.push(idx + 1);
           });
+          // v5.0 Gamified 30-sec Bug-Hunter modal if mock exam finished >= 10 min early (only once per session!)
+          if (s.isMockExam && !s.bugHuntShown && unanswered.length === 0) {
+            const elapsedSec = Math.floor((Date.now() - s.startedAt) / 1000);
+            const remainMin = Math.floor(Math.max(0, (s.timeLimitMin || 35) * 60 - elapsedSec) / 60);
+            const targets = this._collectBugHuntTargets();
+            if (remainMin >= 10 && targets.length > 0) {
+              s.bugHuntShown = true;
+              this.openBugHuntModal(targets, remainMin);
+              return;
+            }
+          }
           if (unanswered.length > 0 || flagged.length > 0) {
             const parts = [];
             if (unanswered.length > 0) parts.push(`尚未作答題號：第 ${unanswered.join('、')} 題`);
@@ -2612,6 +2844,26 @@
         }
       };
       reader.readAsText(file);
+    },
+    applyHotPack(hotObj, opts) {
+      if (!hotObj || typeof hotObj !== 'object' || !hotObj.items) return 0;
+      const updAt = Number(hotObj.updatedAt) || 0;
+      if (updAt > 0 && updAt === lastHotPackUpdatedAt) return 0; // Idempotent no-op when unchanged
+      const changed = mergePackItems(hotObj.items, hotObj.packId || 'HOT', true);
+      hotPackMeta = hotObj;
+      lastHotPackUpdatedAt = updAt || Date.now();
+      if (opts && opts.persist) {
+        try { localStorage.setItem(HOT_PACK_STORAGE_KEY, JSON.stringify(hotObj)); } catch (_) {}
+      }
+      // QA Safeguard: NEVER disturb an active quiz session; only refresh non-quiz views!
+      const activeEl = document.querySelector('.view.active');
+      const activeId = activeEl ? activeEl.id : 'view-home';
+      if (changed > 0 && activeId !== 'view-quiz') {
+        if (activeId === 'view-home') renderHome();
+        else if (activeId === 'view-mistakes') renderMistakes();
+        else if (activeId === 'view-stats') renderStats();
+      }
+      return changed;
     },
     getProgress() {
       return state.progress;

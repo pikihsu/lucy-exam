@@ -615,10 +615,125 @@
     };
   }
 
+  // 24. U9 動態：假分數／帶分數／整數大小比較（藏整除值＋相鄰分子）
+  function genU9FracCompare() {
+    const den = [4, 5, 6, 7, 8, 9][randInt(0, 5)];
+    const whole = randInt(2, 5);
+    const exactNum = whole * den; // e.g. 24/6 = 4
+    const smallNum = exactNum - 1;
+    const midNum = exactNum + 1;
+    const bigRem = randInt(2, Math.min(den - 1, 4));
+    const bigNum = exactNum + bigRem;
+    const askBiggest = Math.random() < 0.5;
+    const items = [
+      { label: `${whole}`, val: exactNum, note: `${whole}＝${exactNum}/${den}` },
+      { label: `${midNum}/${den}`, val: midNum, note: `${midNum}/${den}＝${whole}又1/${den}` },
+      { label: `${whole}又${bigRem}/${den}`, val: bigNum, note: `${whole}又${bigRem}/${den}＝${bigNum}/${den}` },
+      { label: `${smallNum}/${den}`, val: smallNum, note: `${smallNum}/${den}＝${whole - 1}又${den - 1}/${den}` }
+    ];
+    const target = askBiggest ? items[2] : items[3];
+    const opts = items.slice().sort(() => Math.random() - 0.5);
+    return {
+      id: uid('dyn-u9cmp'), unit: 'U9', difficulty: 'hard', type: 'single',
+      concept: '假分數、整數與帶分數大小比較（動態變形）', conceptGroup: 'math-u9-frac-type',
+      mathGeneratorKey: 'u9-frac-compare', isTeacherChallenge: true, teacherTag: '分數比較',
+      source: '🎲 P01 動態狙擊題', isDynamic: true, isVariant: true,
+      prompt: `下面四個數中，哪一個數的值「${askBiggest ? '最大' : '最小'}」？`,
+      options: opts.map((x) => x.label),
+      answer: opts.indexOf(target),
+      explanation: `全部換成分母 ${den} 的假分數再比最準：${items.map((x) => x.note).join('；')}。所以${askBiggest ? '最大' : '最小'}的是「${target.label}」！`
+    };
+  }
+
+  // 25. U9 動態：紙條重疊黏貼（隨機正算總長 OR 反推重疊長，保證跨整數借位！）
+  function genU9PaperOverlap() {
+    const den = [5, 6, 7, 8, 9, 10][randInt(0, 5)];
+    const w1 = randInt(2, 5), w2 = randInt(2, 4);
+    const r1 = randInt(1, Math.floor(den / 2) - 1);
+    const r2 = randInt(1, Math.floor(den / 2) - 1);
+    const sumW = w1 + w2;
+    const sumR = r1 + r2; // < den
+    const overlap = randInt(sumR + 1, den - 1); // Guaranteed borrow!
+    const totalW = sumW - 1;
+    const totalR = sumR + den - overlap;
+    const isReverse = Math.random() < 0.5;
+    if (isReverse) {
+      return {
+        id: uid('dyn-u9ov'), unit: 'U9', difficulty: 'hard', type: 'fill', inputMode: 'fraction',
+        concept: '紙條重疊反推重疊長度（動態借位）', conceptGroup: 'math-u9-frac-sub',
+        mathGeneratorKey: 'u9-paper-overlap', isTeacherChallenge: true, teacherTag: '反推重疊',
+        source: '🎲 P01 動態狙擊題', isDynamic: true, isVariant: true,
+        prompt: `把兩張分別長 ${w1}又${r1}/${den} 公分和 ${w2}又${r2}/${den} 公分的紙條重疊黏貼後，量出總長是 ${totalW}又${totalR}/${den} 公分。請問「重疊的部分」長幾公分？（請寫成分數）`,
+        placeholder: '輸入分數（分子/分母）',
+        answer: [`${overlap}/${den}`],
+        explanation: `兩張原本相加＝${sumW}又${sumR}/${den} 公分。借 1 減去黏好後的總長：${sumW - 1}又${sumR + den}/${den} － ${totalW}又${totalR}/${den} ＝ ${overlap}/${den}（公分）！`
+      };
+    }
+    return {
+      id: uid('dyn-u9ov'), unit: 'U9', difficulty: 'hard', type: 'fill', inputMode: 'fraction',
+      concept: '紙條重疊黏貼求總長（動態借位）', conceptGroup: 'math-u9-frac-sub',
+      mathGeneratorKey: 'u9-paper-overlap', isTeacherChallenge: true, teacherTag: '紙條重疊',
+      source: '🎲 P01 動態狙擊題', isDynamic: true, isVariant: true,
+      prompt: `把兩張分別長 ${w1}又${r1}/${den} 公分和 ${w2}又${r2}/${den} 公分的紙條，重疊 ${overlap}/${den} 公分黏貼在一起。請問黏好後的總長是幾公分？（請寫成帶分數）`,
+      placeholder: '輸入帶分數（整數又分子/分母）',
+      answer: [`${totalW}又${totalR}/${den}`, `${totalW} ${totalR}/${den}`],
+      explanation: `兩張相加＝${sumW}又${sumR}/${den} 公分，再借 1 減去重疊 1 次：${sumW - 1}又${sumR + den}/${den} － ${overlap}/${den} ＝ ${totalW}又${totalR}/${den}（公分）！`
+    };
+  }
+
+  // 26. U6 動態：等腰三角形頂角↔底角正反變形（含鈍角唯一解＋無比例示意圖 SVG）
+  function genU6IsoscelesJoin() {
+    const mode = randInt(0, 2); // 0: given vertex -> base, 1: given base -> vertex, 2: given obtuse (>90) -> base
+    let topAng, baseAng, prompt, exp, ansVal, svgTop, svgBase;
+    if (mode === 0) {
+      baseAng = randInt(48, 76);
+      topAng = 180 - 2 * baseAng;
+      ansVal = baseAng;
+      svgTop = `頂角 ${topAng}°`; svgBase = '？°';
+      prompt = `如圖（示意圖未依比例），一個等腰三角形的「頂角」是 ${topAng}°，請問它的一個「底角」是多少度？`;
+      exp = `給頂角求底角：(180° － ${topAng}°) ÷ 2 ＝ ${180 - topAng}° ÷ 2 ＝ ${baseAng}°！`;
+    } else if (mode === 1) {
+      baseAng = randInt(36, 78);
+      topAng = 180 - 2 * baseAng;
+      ansVal = topAng;
+      svgTop = '？°'; svgBase = `${baseAng}°`;
+      prompt = `如圖（示意圖未依比例），一個等腰三角形的一個「底角」是 ${baseAng}°，請問它的「頂角」是多少度？`;
+      exp = `給底角求頂角：兩個底角都是 ${baseAng}°，所以頂角＝180° － ${baseAng}° × 2 ＝ ${topAng}°！`;
+    } else {
+      baseAng = randInt(22, 42);
+      topAng = 180 - 2 * baseAng; // 96..136 obtuse!
+      ansVal = baseAng;
+      svgTop = `${topAng}°`; svgBase = '？°';
+      prompt = `有一個等腰三角形，其中一個內角是 ${topAng}°（想一想：鈍角能當底角嗎？）。請問另外兩個相等的角各是多少度？`;
+      exp = `因為 ${topAng}° 大於 90°，兩個鈍角會超過 180°，所以 ${topAng}° 只能是「頂角」！另外兩個底角各是 (180° － ${topAng}°) ÷ 2 ＝ ${baseAng}°！`;
+    }
+    const svg = `<svg viewBox="0 0 260 148" xmlns="http://www.w3.org/2000/svg" style="max-width:260px;width:100%;height:auto;display:block;margin:0 auto;">
+      <rect x="0" y="0" width="260" height="148" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <polygon points="130,22 65,124 195,124" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.4"/>
+      <line x1="92" y1="69" x2="103" y2="75" stroke="#DC2626" stroke-width="2.4"/>
+      <line x1="168" y1="69" x2="157" y2="75" stroke="#DC2626" stroke-width="2.4"/>
+      <text x="130" y="54" font-size="13" font-weight="bold" text-anchor="middle" fill="#1E3A8A">${svgTop}</text>
+      <text x="86" y="116" font-size="13" font-weight="bold" fill="#DC2626">${svgBase}</text>
+      <text x="163" y="116" font-size="13" font-weight="bold" fill="#DC2626">${svgBase}</text>
+      <text x="130" y="141" font-size="10.5" text-anchor="middle" fill="#64748B">等腰三角形示意圖（紅線代表兩腰等長）</text>
+    </svg>`;
+    return {
+      id: uid('dyn-u6ij'), unit: 'U6', difficulty: 'hard', type: 'fill', inputMode: 'numeric',
+      concept: '等腰三角形頂角與底角反轉推理（動態變形）', conceptGroup: 'math-u6-isosceles',
+      mathGeneratorKey: 'u6-isosceles-join', isTeacherChallenge: true, teacherTag: '頂底角反轉',
+      source: '🎲 P01 動態狙擊題', isDynamic: true, isVariant: true, svg,
+      prompt,
+      placeholder: '輸入度數',
+      answer: [String(ansVal), `${ansVal}度`, `${ansVal}°`],
+      explanation: exp
+    };
+  }
+
   const GENERATORS = {
     'u6-congruent': genU6Congruent,
     'u6-triangle-type': genU6TriangleType,
     'u6-isosceles-angle': genU6IsoscelesAngle,
+    'u6-isosceles-join': genU6IsoscelesJoin,
     'u6-isosceles-perim': genU6IsoscelesPerim,
     'u7-decimal-unit': genU7DecimalUnit,
     'u7-decimal-compose': genU7DecimalCompose,
@@ -632,6 +747,8 @@
     'u8-word-save': genU8WordSave,
     'u9-fraction-borrow': genU9FractionBorrow,
     'u9-mul-borrow': genU9MulBorrow,
+    'u9-paper-overlap': genU9PaperOverlap,
+    'u9-frac-compare': genU9FracCompare,
     'u9-fraction-mul': genU9FractionMul,
     'u9-frac-range': genU9FracRange,
     'u9-frac-convert': genU9FracConvert,
@@ -642,10 +759,10 @@
   };
 
   const UNIT_TO_KEYS = {
-    U6: ['u6-congruent', 'u6-triangle-type', 'u6-isosceles-angle', 'u6-isosceles-perim'],
+    U6: ['u6-congruent', 'u6-triangle-type', 'u6-isosceles-angle', 'u6-isosceles-join', 'u6-isosceles-perim'],
     U7: ['u7-decimal-unit', 'u7-decimal-compose', 'u7-decimal-sub', 'u7-decimal-compare-chain', 'u7-decimal-blank', 'u7-decimal-word'],
     U8: ['u8-order-ops', 'u8-equiv-rule', 'u8-word-bracket', 'u8-word-save'],
-    U9: ['u9-fraction-borrow', 'u9-mul-borrow', 'u9-fraction-mul', 'u9-frac-range', 'u9-frac-convert', 'u9-frac-reverse'],
+    U9: ['u9-fraction-borrow', 'u9-mul-borrow', 'u9-paper-overlap', 'u9-frac-compare', 'u9-fraction-mul', 'u9-frac-range', 'u9-frac-convert', 'u9-frac-reverse'],
     U10: ['u10-chart-svg', 'u10-line-svg', 'u10-omitted-dual-line']
   };
 

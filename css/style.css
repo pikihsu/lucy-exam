@@ -988,6 +988,118 @@ body[data-theme="eyecare"] .q-audio-box {
 }
 .audio-box-btns .btn { min-height: 46px; }
 
+/* === v5.0 5-Column iPad Subject Grid, 10-Day Stamp Badge, Booster Card & Bug-Hunter Modal === */
+@media (min-width: 900px) {
+  .subject-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .subject-card { padding: 14px 12px !important; }
+  .subj-name { font-size: 1.06rem !important; }
+}
+
+.countdown-pill {
+  background: linear-gradient(135deg, #EEF2FF, #F5F3FF);
+  color: #4F46E5;
+  border: 1.5px solid #C7D2FE;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.booster-card {
+  background: linear-gradient(135deg, #F5F3FF 0%, #EFF6FF 100%);
+  border: 2px solid #A78BFA;
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+body[data-theme="eyecare"] .booster-card {
+  background: linear-gradient(135deg, #F4ECDC 0%, #EFE8D5 100%);
+  border-color: #B496E6;
+}
+.booster-main { flex: 1; min-width: 240px; }
+.booster-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.booster-num {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #5B21B6;
+  background: #EDE9FE;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.hot-pill {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #9A3412;
+  background: #FFEDD5;
+  border: 1px solid #FDBA74;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.booster-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bughunt-card { max-width: 540px; }
+.bughunt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.bughunt-chip {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #FDE68A;
+  background: #FFFBEB;
+  color: #78350F;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.1s, border-color 0.15s;
+}
+.bughunt-chip:hover { border-color: #F59E0B; transform: translateY(-1px); }
+.bughunt-checklist {
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  color: #1E3A8A;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.bughunt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   :root, body[data-theme="eyecare"] { --bg: #FFFFFF !important; --card: #FFFFFF !important; }

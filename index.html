@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v4.5</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.0</title>
+  <link rel="stylesheet" href="css/style.css?v=5.0" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -50,6 +50,7 @@
       <div class="brand" onclick="App.safeNav('home')">
         <span class="brand-badge">115上 期末考</span>
         <h1>Lucy 互動測驗小幫手</h1>
+        <span id="exam-countdown-badge" class="countdown-pill">⏳ 倒數 10 天</span>
       </div>
 
       <div class="top-tools">
@@ -94,6 +95,23 @@
           </div>
         </div>
 
+        <!-- v5.0 Modular Booster Pack Card (Zero-old-question priority + Hot-Push badge!) -->
+        <div id="booster-card" class="booster-card hidden">
+          <div class="booster-main">
+            <div class="booster-head">
+              <strong id="booster-title">🎁 新關卡 P01：弱點狙擊包</strong>
+              <span id="booster-hot-pill" class="hot-pill hidden">⚡ 雲端熱推新題</span>
+              <span id="booster-count-pill" class="booster-num">已解鎖 0 / 40 題</span>
+            </div>
+            <div id="booster-desc" class="muted">專為近期錯題量身設計的新題，優先出零舊題！</div>
+            <div class="progress-bar" style="margin-top:8px;"><div id="booster-progress-fill" class="progress-fill" style="background:linear-gradient(90deg,#7C3AED,#2563EB)"></div></div>
+          </div>
+          <div class="booster-btns">
+            <button type="button" class="btn btn-primary" onclick="App.startBoosterPack(10)">⚡ 先破 10 題（零舊題）</button>
+            <button type="button" class="btn btn-outline" onclick="App.startBoosterPack(999)">🏆 全部未寫完</button>
+          </div>
+        </div>
+
         <div id="mistake-banner" class="mistake-banner hidden">
           <div class="banner-text">
             <strong id="banner-mistake-title">🔥 有 0 題待加強錯題！</strong>
@@ -101,8 +119,7 @@
           </div>
           <div class="banner-btns">
             <button class="btn btn-accent" onclick="App.startExtendedMistakeDrill('all')">🧬 錯題延伸變形特訓</button>
-            <button class="btn btn-danger" onclick="App.startMistakeQuiz('all', true)">🛡️ 變形重考錯題</button>
-            <button class="btn btn-outline" onclick="App.startMistakeQuiz('all', false)">原題重考</button>
+            <button class="btn btn-outline" onclick="App.safeNav('mistakes')">🔥 進錯題本</button>
           </div>
         </div>
 
@@ -407,6 +424,27 @@
     </main>
   </div>
 
+  <!-- v5.0 Pre-Submit 30-Sec Bug-Hunter Modal (Gamified anti-careless review for fast finishers!) -->
+  <div id="bughunt-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="bughunt-title">
+    <div class="sync-card bughunt-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="bughunt-title">🐞 提早完賽！送你 30 秒「抓粗心蟲任務」</h3>
+          <p id="bughunt-sub" class="muted" style="margin:4px 0 0;">時間還很充裕，系統幫你挑出最容易藏粗心蟲的 3 題，點題號就能秒跳回查！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="App.closeBugHunt(false)">✕</button>
+      </div>
+      <div id="bughunt-list" class="bughunt-list"></div>
+      <div class="bughunt-checklist">
+        <span>✅ 抓蟲口訣：看清<strong>單位／干擾數字</strong>・檢查<strong>頂角 vs 底角</strong>・確認<strong>帶／假分數格式</strong>・多選不漏勾！</span>
+      </div>
+      <div class="bughunt-actions">
+        <button id="btn-bughunt-go" type="button" class="btn btn-primary btn-lg" onclick="App.jumpToFirstBugHunt()">🔍 立刻跳去抓蟲！</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="App.closeBugHunt(true)">確認直接交卷</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Tablet Scratchpad 2.0++ Modal / Dock / 田字格 -->
   <div id="scratchpad-modal" class="scratchpad-modal mode-overlay hidden no-print">
     <div class="scratchpad-box">
@@ -492,23 +530,24 @@
     </div>
   </div>
 
-  <!-- Load All Banks & Engines (100% offline compatible via file:// or start_server.py) -->
-  <script src="data/chinese.js"></script>
-  <script src="data/chinese_extra.js"></script>
-  <script src="data/math.js"></script>
-  <script src="data/math_extra.js"></script>
-  <script src="data/science.js"></script>
-  <script src="data/science_extra.js"></script>
-  <script src="data/social.js"></script>
-  <script src="data/social_extra.js"></script>
-  <script src="data/english.js"></script>
-  <script src="data/cheatsheet.js"></script>
-  <script src="data/v4_teacher_pack.js"></script>
-  <script src="js/math-generator.js"></script>
-  <script src="js/variant-engine.js"></script>
-  <script src="js/hint-engine.js"></script>
-  <script src="js/scratchpad.js"></script>
-  <script src="js/sync.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.0 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.0"></script>
+  <script src="data/chinese_extra.js?v=5.0"></script>
+  <script src="data/math.js?v=5.0"></script>
+  <script src="data/math_extra.js?v=5.0"></script>
+  <script src="data/science.js?v=5.0"></script>
+  <script src="data/science_extra.js?v=5.0"></script>
+  <script src="data/social.js?v=5.0"></script>
+  <script src="data/social_extra.js?v=5.0"></script>
+  <script src="data/english.js?v=5.0"></script>
+  <script src="data/cheatsheet.js?v=5.0"></script>
+  <script src="data/v4_teacher_pack.js?v=5.0"></script>
+  <script src="data/booster_packs.js?v=5.0"></script>
+  <script src="js/math-generator.js?v=5.0"></script>
+  <script src="js/variant-engine.js?v=5.0"></script>
+  <script src="js/hint-engine.js?v=5.0"></script>
+  <script src="js/scratchpad.js?v=5.0"></script>
+  <script src="js/sync.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 (function () {
   const SYNC_CONFIG_KEY = 'lucy_exam_1151_sync_v1';
   const GIST_FILENAME = 'lucy_exam_progress.json';
+  const HOT_PACK_FILENAME = 'lucy_hot_pack.json';
   const AUTO_SYNC_DEBOUNCE_MS = 2500;
 
   let syncInFlight = false;
@@ -110,9 +111,23 @@
     const merged = Object.assign({}, cloneJson(older, {}), cloneJson(newer, {}));
 
     // Monotonic counters use max to avoid double-counting or losing progress
-    ['attempts', 'wrongCount', 'hintUsedCount', 'assistedCorrect'].forEach((k) => {
-      merged[k] = Math.max(Number(localRec[k]) || 0, Number(remoteRec[k]) || 0);
+    ['attempts', 'wrongCount', 'hintUsedCount', 'assistedCorrect', 'rushWrongs'].forEach((k) => {
+      const v = Math.max(Number(localRec[k]) || 0, Number(remoteRec[k]) || 0);
+      if (v > 0 || k !== 'rushWrongs') merged[k] = v;
     });
+
+    // Atomic (timeSamples, totalSec) merge -> prevents cross-device distortion & preserves v3 compatibility
+    const lSamples = Number(localRec.timeSamples) || 0;
+    const rSamples = Number(remoteRec.timeSamples) || 0;
+    if (lSamples > 0 || rSamples > 0) {
+      const pickRemoteTime = rSamples > lSamples || (rSamples === lSamples && remoteNewer);
+      const tSrc = pickRemoteTime ? remoteRec : localRec;
+      const samples = Number(tSrc.timeSamples) || 0;
+      const totalSec = Number(tSrc.totalSec) || 0;
+      merged.timeSamples = samples;
+      merged.totalSec = totalSec;
+      merged.avgSec = samples > 0 ? Math.round(totalSec / samples) : 0;
+    }
 
     // Union error reason counts with per-key max
     const lReasons = (localRec.errorReasons && typeof localRec.errorReasons === 'object') ? localRec.errorReasons : {};
@@ -277,9 +292,28 @@
       const files = (gist && gist.files) || {};
       let targetFile = files[GIST_FILENAME];
       if (!targetFile) {
-        const names = Object.keys(files);
+        // Guard: NEVER fall back to lucy_hot_pack.json as the progress file!
+        const names = Object.keys(files).filter((n) => n !== HOT_PACK_FILENAME);
         const jsonName = names.find((n) => n.toLowerCase().endsWith('.json')) || names[0];
         if (jsonName) targetFile = files[jsonName];
+      }
+
+      // v5.0 Dual-channel: isolated hot-pack pull from lucy_hot_pack.json (bad JSON never breaks progress sync!)
+      const hotFile = files[HOT_PACK_FILENAME];
+      if (hotFile && window.App && typeof window.App.applyHotPack === 'function') {
+        try {
+          let hotRaw = hotFile.content || '';
+          if (hotFile.truncated && hotFile.raw_url) {
+            const hRes = await fetch(hotFile.raw_url, { cache: 'no-store' });
+            if (hRes.ok) hotRaw = await hRes.text();
+          }
+          if (hotRaw && hotRaw.trim()) {
+            const hotObj = JSON.parse(hotRaw);
+            window.App.applyHotPack(hotObj, { persist: true });
+          }
+        } catch (hotErr) {
+          console.warn('Hot pack load skipped:', hotErr);
+        }
       }
 
       let remoteData = {};
