@@ -142,13 +142,15 @@
   function normalizeProgressSchema(raw) {
     const base = defaultProgress();
     if (!raw || typeof raw !== 'object') return base;
-    return {
+    const out = {
       version: 3,
       records: (raw.records && typeof raw.records === 'object' && !Array.isArray(raw.records)) ? raw.records : {},
       history: Array.isArray(raw.history) ? raw.history.slice(-60) : [],
       daily: (raw.daily && typeof raw.daily === 'object' && !Array.isArray(raw.daily)) ? raw.daily : {},
       prefs: { ...base.prefs, ...(raw.prefs && typeof raw.prefs === 'object' ? raw.prefs : {}) }
     };
+    if (raw.rpg && typeof raw.rpg === 'object') out.rpg = raw.rpg;
+    return out;
   }
 
   function loadProgress() {
@@ -708,6 +710,7 @@
   function renderHome() {
     applyPrefs();
     renderCountdownStamp();
+    if (window.LucyRPG) LucyRPG.renderHomeBar(state.progress);
     const today = state.progress.daily[todayKey()] || { answered: 0, mastered: 0 };
     document.getElementById('daily-progress-text').textContent = `${today.answered} / ${DAILY_TARGET} 題`;
     document.getElementById('daily-progress-fill').style.width = `${Math.min(100, Math.round((today.answered / DAILY_TARGET) * 100))}%`;
@@ -1212,6 +1215,11 @@
       document.getElementById('q-feedback-header').textContent = headerMsg;
       document.getElementById('q-feedback-answer').textContent = `正確答案：${graded.expectedText}`;
       document.getElementById('q-feedback-explain').textContent = `解析：${q.explanation}`;
+      const rpgBan = document.getElementById('q-rpg-banner');
+      if (rpgBan) {
+        rpgBan.classList.toggle('hidden', !graded.rpgText);
+        if (graded.rpgText) rpgBan.textContent = graded.rpgText;
+      }
 
       if (!graded.isCorrect) {
         reasonBox.classList.remove('hidden');
@@ -1534,19 +1542,29 @@
     const wrongQuestions = [];
     const unitMap = {};
 
+    let examXpSum = 0;
+    let examCoinSum = 0;
+    let sessionRushWrongs = 0;
     s.questions.forEach((q, idx) => {
+      const qSec = (s.questionTimes && s.questionTimes[idx]) || 0;
       if (!s.graded[idx]) {
         const isCorrect = evaluateAnswer(q, s.answers[idx]);
         const usedHint = (s.hintLevel[idx] || 0) >= 2;
-        const qSec = (s.questionTimes && s.questionTimes[idx]) || 0;
         const { key, outcome } = recordAttempt(q, isCorrect, usedHint, qSec);
+        if (window.LucyRPG) {
+          const rRes = LucyRPG.awardQuestion(state.progress, { isCorrect, combo: 0, graduated: outcome.graduated, isTeacherChallenge: Boolean(q.isTeacherChallenge) });
+          if (rRes) { examXpSum += rRes.xpGain; examCoinSum += rRes.coinGain; }
+        }
         s.graded[idx] = { isCorrect, expectedText: formatCorrectAnswerText(q), recKey: key, outcome };
       }
       const uKey = `${q.subjectId}::${q.unit}`;
       if (!unitMap[uKey]) unitMap[uKey] = { subjectId: q.subjectId, unit: q.unit, ok: 0, total: 0 };
       unitMap[uKey].total += 1;
       if (s.graded[idx].isCorrect) { correctCount += 1; unitMap[uKey].ok += 1; }
-      else wrongQuestions.push(q);
+      else {
+        wrongQuestions.push(q);
+        if (qSec > 0 && qSec < 15) sessionRushWrongs += 1;
+      }
     });
 
     const total = s.questions.length;
@@ -1555,6 +1573,12 @@
     const durStr = `${Math.floor(durSec / 60)} 分 ${durSec % 60} 秒`;
     if (score >= 90) SoundFX.play('fanfare');
 
+    let sessLoot = null;
+    if (window.LucyRPG) {
+      sessLoot = LucyRPG.awardSessionBonus(state.progress, { score, total, isMockExam: s.isMockExam, rushWrongs: sessionRushWrongs });
+      if (sessLoot && sessLoot.leveledUp) SoundFX.play('fanfare');
+    }
+
     state.progress.history.push({
       at: Date.now(), dateKey: todayKey(), subject: s.subjectTag,
       title: s.title, mode: s.mode, isMockExam: s.isMockExam,
@@ -1562,6 +1586,34 @@
     });
     if (state.progress.history.length > 60) state.progress.history = state.progress.history.slice(-60);
     saveProgress(state.progress);
+    if (window.LucyRPG) LucyRPG.renderHomeBar(state.progress);
+
+    const lootEl = document.getElementById('sum-rpg-loot');
+    if (lootEl && sessLoot) {
+      const totalXpGain = examXpSum + sessLoot.xpGain;
+      const totalCoinGain = examCoinSum + sessLoot.coinGain;
+      const tkNow = (state.progress.rpg && state.progress.rpg.tickets) || 0;
+      const ticketHtml = sessLoot.ticketGain > 0
+        ? ` <span class="det-ticket-pill">🔎 +${sessLoot.ticketGain} 張破案券！</span>`
+        : '';
+      const noteHtml = sessLoot.specialNote
+        ? `<div style="margin-top:4px;font-weight:800;color:#0F766E;">${escapeHtml(sessLoot.specialNote)}</div>`
+        : '';
+      lootEl.classList.remove('hidden');
+      lootEl.innerHTML = `
+        <div>
+          <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${ticketHtml}</strong>
+          ${noteHtml}
+          <div class="muted" style="margin-top:3px;">Lv.${sessLoot.levelInfo.level} ${escapeHtml(sessLoot.levelInfo.title)} ｜ 🪙 ${(state.progress.rpg && state.progress.rpg.coins) || 0} 金幣 ｜ 🔎 ${tkNow} 張破案券</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x${tkNow}）</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 換裝商店</button>
+        </div>
+      `;
+    } else if (lootEl) {
+      lootEl.classList.add('hidden');
+    }
 
     document.getElementById('sum-score-ring').textContent = score;
     document.getElementById('sum-headline').textContent =
@@ -2734,8 +2786,22 @@
       const usedHint = (s.hintLevel[s.index] || 0) >= 2;
       const qSec = (s.questionTimes && s.questionTimes[s.index]) || 0;
       const { key, outcome } = recordAttempt(q, isCorrect, usedHint, qSec);
-      s.graded[s.index] = { isCorrect, expectedText: formatCorrectAnswerText(q), recKey: key, outcome };
       s.combo = (isCorrect && !usedHint) ? s.combo + 1 : 0;
+      let rpgText = '';
+      if (window.LucyRPG) {
+        const rRes = LucyRPG.awardQuestion(state.progress, {
+          isCorrect,
+          combo: s.combo,
+          graduated: outcome.graduated,
+          isTeacherChallenge: Boolean(q.isTeacherChallenge)
+        });
+        if (rRes) {
+          rpgText = rRes.bannerText;
+          saveProgress(state.progress);
+          if (rRes.leveledUp) SoundFX.play('fanfare');
+        }
+      }
+      s.graded[s.index] = { isCorrect, expectedText: formatCorrectAnswerText(q), recKey: key, outcome, rpgText };
       SoundFX.play(isCorrect ? 'correct' : 'wrong');
       renderQuestion();
     },
@@ -2963,13 +3029,22 @@
       }
       return changed;
     },
+    saveAndRefreshRpg() {
+      saveProgress(state.progress);
+      if (window.LucyRPG) LucyRPG.renderHomeBar(state.progress);
+    },
+    playFanfare() {
+      SoundFX.play('fanfare');
+    },
     getProgress() {
       return state.progress;
     },
     applyExternalProgress(merged) {
       state.progress = normalizeProgressSchema(merged);
+      if (window.LucyRPG) LucyRPG.ensureRpgState(state.progress);
       saveProgress(state.progress, true);
       applyPrefs();
+      if (window.LucyRPG) LucyRPG.renderHomeBar(state.progress);
       const activeEl = document.querySelector('.view.active');
       const activeId = activeEl ? activeEl.id : 'view-home';
       if (activeId === 'view-home') renderHome();
@@ -3069,6 +3144,12 @@
     PinGate.init();
     Speaker.init();
     if (window.Scratchpad) Scratchpad.init();
+    if (window.LucyRPG) {
+      const hadRpg = Boolean(state.progress.rpg);
+      LucyRPG.ensureRpgState(state.progress);
+      if (!hadRpg) saveProgress(state.progress, true);
+      LucyRPG.init();
+    }
     const chk = document.getElementById('chk-mix-dynamic');
     if (chk) chk.addEventListener('change', renderConfigPanel);
     const chkSkip = document.getElementById('chk-skip-mastered');

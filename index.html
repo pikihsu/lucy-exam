@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.1</title>
-  <link rel="stylesheet" href="css/style.css?v=5.1" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.2</title>
+  <link rel="stylesheet" href="css/style.css?v=5.2" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -54,6 +54,8 @@
       </div>
 
       <div class="top-tools">
+        <button id="btn-detective" class="sync-pill det-pill" title="🕵️‍♀️ 科學偵探事務所（破案拿徽章與隱藏裝備）" onclick="LucyRPG.openDetective()">🔎 偵探</button>
+        <button id="btn-rpg-shop" class="sync-pill rpg-pill" title="冒險者換裝與小神獸商店" onclick="LucyRPG.openShop()">🎒 商店</button>
         <button id="btn-sync" class="sync-pill" title="雲端同步／一鍵上傳" onclick="CloudSync.openModal()">☁️ 雲端同步</button>
         <button id="btn-sound" class="icon-btn" title="音效開關" onclick="App.toggleSound()">🔔</button>
         <button id="btn-eyecare" class="icon-btn" title="護眼米黃模式" onclick="App.toggleEyecare()">👁️</button>
@@ -74,6 +76,27 @@
     <main id="main-content" class="main-content">
       <!-- VIEW 1: HOME / CONFIG -->
       <section id="view-home" class="view active">
+        <!-- v5.2 Lucy RPG Adventure Hero Bar -->
+        <div id="rpg-hero-card" class="rpg-hero-card">
+          <div id="rpg-avatar-home" class="rpg-avatar-wrap" onclick="LucyRPG.openShop()" title="點我換衣服或領養神獸"></div>
+          <div class="rpg-hero-info">
+            <div class="rpg-hero-top">
+              <span id="rpg-level-badge" class="rpg-lv-pill">Lv.1 🌱 見習小勇者</span>
+              <span id="rpg-coins-num" class="rpg-coin-pill">🪙 0 金幣</span>
+              <span id="rpg-tickets-num" class="det-ticket-pill">🔎 0 張破案券</span>
+            </div>
+            <div class="progress-bar" style="margin:6px 0;"><div id="rpg-exp-fill" class="progress-fill" style="background:linear-gradient(90deg,#F59E0B,#EC4899)"></div></div>
+            <div class="rpg-hero-sub">
+              <span id="rpg-exp-text" class="muted">EXP 0 / 120</span>
+              <span id="rpg-pet-label" class="rpg-pet-tip"></span>
+            </div>
+          </div>
+          <div class="rpg-hero-actions">
+            <button id="btn-home-detective" type="button" class="btn btn-primary" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/10）</button>
+            <button type="button" class="btn btn-gold" onclick="LucyRPG.openShop()">🛍️ 換裝・領養神獸</button>
+          </div>
+        </div>
+
         <!-- Daily Goal + Tonight's 15-min Prescription -->
         <div class="hero-strip">
           <div class="daily-card">
@@ -276,6 +299,7 @@
               <!-- Instant Feedback Box -->
               <div id="q-feedback" class="q-feedback hidden">
                 <div id="q-feedback-header" class="feedback-header"></div>
+                <div id="q-rpg-banner" class="q-rpg-banner hidden"></div>
                 <div id="q-feedback-answer" class="feedback-answer"></div>
                 <div id="q-feedback-explain" class="feedback-explain"></div>
 
@@ -322,6 +346,9 @@
               <p id="sum-sub" class="muted">答對 10 / 10 題</p>
             </div>
           </div>
+
+          <!-- v5.2 RPG Battle Loot Card -->
+          <div id="sum-rpg-loot" class="rpg-loot-box hidden"></div>
 
           <!-- Unit Score Breakdown (especially for 100-pt Mock Final Exam!) -->
           <div id="sum-unit-breakdown" class="unit-breakdown hidden"></div>
@@ -534,24 +561,69 @@
     </div>
   </div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.1 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.1"></script>
-  <script src="data/chinese_extra.js?v=5.1"></script>
-  <script src="data/math.js?v=5.1"></script>
-  <script src="data/math_extra.js?v=5.1"></script>
-  <script src="data/science.js?v=5.1"></script>
-  <script src="data/science_extra.js?v=5.1"></script>
-  <script src="data/social.js?v=5.1"></script>
-  <script src="data/social_extra.js?v=5.1"></script>
-  <script src="data/english.js?v=5.1"></script>
-  <script src="data/cheatsheet.js?v=5.1"></script>
-  <script src="data/v4_teacher_pack.js?v=5.1"></script>
-  <script src="data/booster_packs.js?v=5.1"></script>
-  <script src="js/math-generator.js?v=5.1"></script>
-  <script src="js/variant-engine.js?v=5.1"></script>
-  <script src="js/hint-engine.js?v=5.1"></script>
-  <script src="js/scratchpad.js?v=5.1"></script>
-  <script src="js/sync.js?v=5.1"></script>
-  <script src="js/app.js?v=5.1"></script>
+  <!-- v5.2 RPG Dress-Up, Gear & Pet Shop Modal -->
+  <div id="rpg-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="rpg-shop-title">
+    <div class="sync-card rpg-shop-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="rpg-shop-title">🛍️ Lucy 的冒險者裝備＆神獸商店</h3>
+          <p class="muted" style="margin:2px 0 0;">打怪答題賺金幣，換上最酷衣服、裝備並領養你的伴行小神獸！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="LucyRPG.closeShop()">✕</button>
+      </div>
+      <div class="rpg-shop-head">
+        <div id="rpg-shop-preview" class="rpg-shop-preview"></div>
+        <div id="rpg-shop-meta" class="rpg-shop-meta"></div>
+      </div>
+      <div id="rpg-shop-tabs" class="seg-group" style="margin:12px 0;">
+        <button type="button" class="seg-btn active" data-cat="pet" onclick="LucyRPG.setShopTab('pet')">🐾 小神獸（含小靈蛇）</button>
+        <button type="button" class="seg-btn" data-cat="outfit" onclick="LucyRPG.setShopTab('outfit')">👗 衣服披風</button>
+        <button type="button" class="seg-btn" data-cat="hat" onclick="LucyRPG.setShopTab('hat')">👑 頭飾帽子</button>
+        <button type="button" class="seg-btn" data-cat="weapon" onclick="LucyRPG.setShopTab('weapon')">🪄 冒險裝備</button>
+      </div>
+      <div id="rpg-shop-grid" class="rpg-shop-grid"></div>
+    </div>
+  </div>
+
+  <!-- v5.2 Science Detective Agency Modal -->
+  <div id="detective-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="detective-title">
+    <div class="sync-card det-modal-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="detective-title">🕵️‍♀️ Lucy 科學偵探事務所</h3>
+          <p class="muted" style="margin:2px 0 0;">用破案券或金幣接案 → 點開 3 張現場證物 → 用科學原理推理破案，收集徽章與隱藏神探裝備！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="LucyRPG.closeDetective()">✕</button>
+      </div>
+      <div id="detective-status-bar" class="det-status-bar"></div>
+      <div id="detective-list-view"></div>
+      <div id="detective-play-view" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- RPG Level-Up / Purchase Floating Toast -->
+  <div id="rpg-toast" class="rpg-toast no-print"></div>
+
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.2 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.2"></script>
+  <script src="data/chinese_extra.js?v=5.2"></script>
+  <script src="data/math.js?v=5.2"></script>
+  <script src="data/math_extra.js?v=5.2"></script>
+  <script src="data/science.js?v=5.2"></script>
+  <script src="data/science_extra.js?v=5.2"></script>
+  <script src="data/social.js?v=5.2"></script>
+  <script src="data/social_extra.js?v=5.2"></script>
+  <script src="data/english.js?v=5.2"></script>
+  <script src="data/cheatsheet.js?v=5.2"></script>
+  <script src="data/v4_teacher_pack.js?v=5.2"></script>
+  <script src="data/booster_packs.js?v=5.2"></script>
+  <script src="data/detective_cases.js?v=5.2"></script>
+  <script src="js/math-generator.js?v=5.2"></script>
+  <script src="js/variant-engine.js?v=5.2"></script>
+  <script src="js/hint-engine.js?v=5.2"></script>
+  <script src="js/scratchpad.js?v=5.2"></script>
+  <script src="js/sync.js?v=5.2"></script>
+  <script src="js/rpg.js?v=5.2"></script>
+  <script src="js/app.js?v=5.2"></script>
 </body>
 </html>

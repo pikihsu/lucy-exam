@@ -209,7 +209,46 @@
     // Preserve local device preferences (font size / eyecare / sound / speech rate)
     const prefs = cloneJson(l.prefs || r.prefs, { fontSize: 'md', eyecare: false, sound: true, speechRate: 1.0 });
 
-    return {
+    // v5.2 RPG + Science Detective state merge:
+    // union owned/unlockedCases/solvedCases, OR casesBonusAwarded, max XP/monsters, newer timestamp wins coins/tickets/equipped!
+    let rpg;
+    if ((l.rpg && typeof l.rpg === 'object') || (r.rpg && typeof r.rpg === 'object')) {
+      const lr = (l.rpg && typeof l.rpg === 'object') ? l.rpg : null;
+      const rr = (r.rpg && typeof r.rpg === 'object') ? r.rpg : null;
+      if (lr && !rr) rpg = cloneJson(lr, undefined);
+      else if (rr && !lr) rpg = cloneJson(rr, undefined);
+      else {
+        const rNewer = (Number(rr.updatedAt) || 0) > (Number(lr.updatedAt) || 0);
+        const newerR = rNewer ? rr : lr;
+        const ownedSet = new Set([
+          ...(Array.isArray(lr.owned) ? lr.owned : []),
+          ...(Array.isArray(rr.owned) ? rr.owned : [])
+        ]);
+        const unlockedSet = new Set([
+          ...(Array.isArray(lr.unlockedCases) ? lr.unlockedCases : []),
+          ...(Array.isArray(rr.unlockedCases) ? rr.unlockedCases : [])
+        ]);
+        const solvedSet = new Set([
+          ...(Array.isArray(lr.solvedCases) ? lr.solvedCases : []),
+          ...(Array.isArray(rr.solvedCases) ? rr.solvedCases : [])
+        ]);
+        rpg = {
+          xp: Math.max(Number(lr.xp) || 0, Number(rr.xp) || 0),
+          coins: Math.max(0, Number(newerR.coins) || 0),
+          owned: Array.from(ownedSet),
+          equipped: cloneJson(newerR.equipped || lr.equipped || rr.equipped, {}),
+          monstersDefeated: Math.max(Number(lr.monstersDefeated) || 0, Number(rr.monstersDefeated) || 0),
+          tickets: Math.max(0, Number(newerR.tickets) || 0),
+          unlockedCases: Array.from(unlockedSet),
+          solvedCases: Array.from(solvedSet),
+          casesBonusAwarded: Boolean(lr.casesBonusAwarded || rr.casesBonusAwarded),
+          graduatedProgress: Math.max(0, Math.min(2, Number(newerR.graduatedProgress) || 0)),
+          updatedAt: Math.max(Number(lr.updatedAt) || 0, Number(rr.updatedAt) || 0)
+        };
+      }
+    }
+
+    const out = {
       version: 3,
       records,
       history,
@@ -217,6 +256,8 @@
       prefs,
       updatedAt: Math.max(Number(l.updatedAt) || 0, Number(r.updatedAt) || 0)
     };
+    if (rpg) out.rpg = rpg;
+    return out;
   }
 
   function setStatus(msg, tone) {

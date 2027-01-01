@@ -1100,6 +1100,291 @@ body[data-theme="eyecare"] .booster-card {
   flex-wrap: wrap;
 }
 
+/* === v5.2 Lucy RPG Hero Bar, Battle Banner & Dress-Up Shop === */
+.rpg-pill {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+.rpg-pill:hover { background: #FEF3C7; border-color: #F59E0B; }
+
+.rpg-hero-card {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FDF2F8 55%, #EEF2FF 100%);
+  border: 2px solid #FCD34D;
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+body[data-theme="eyecare"] .rpg-hero-card {
+  background: linear-gradient(135deg, #F5EEDB 0%, #F4E9E1 100%);
+  border-color: #DFC070;
+}
+.rpg-avatar-wrap {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
+  padding: 4px 6px;
+  border: 1.5px solid #FDE68A;
+  transition: transform 0.15s;
+}
+.rpg-avatar-wrap:hover { transform: scale(1.04); }
+.rpg-hero-info { flex: 1; min-width: 220px; }
+.rpg-hero-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rpg-lv-pill {
+  background: linear-gradient(135deg, #7C3AED, #2563EB);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.rpg-coin-pill {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1.5px solid #F59E0B;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+.rpg-hero-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+.rpg-pet-tip { color: #047857; font-weight: 800; font-size: 0.84rem; }
+
+.q-rpg-banner {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.rpg-loot-box {
+  background: linear-gradient(135deg, #FFFBEB, #F5F3FF);
+  border: 2px solid #F59E0B;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rpg-loot-box strong { color: #92400E; font-size: 1rem; }
+
+.rpg-shop-card { max-width: 680px; }
+.rpg-shop-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #FFFBEB, #EEF2FF);
+  border: 1.5px solid #FDE68A;
+  border-radius: 16px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+.rpg-shop-preview {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 6px;
+  border: 1.5px solid #E2E8F0;
+}
+.rpg-shop-meta { flex: 1; min-width: 180px; }
+.rpg-shop-coins {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #B45309;
+  margin: 4px 0;
+}
+.rpg-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+}
+.rpg-item-card {
+  background: #F8FAFC;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rpg-item-card.owned { background: #F0FDF4; border-color: #86EFAC; }
+.rpg-item-card.equipped { background: #FFFBEB; border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18); }
+.rpg-item-card.locked-secret { background: linear-gradient(135deg, #F5F3FF, #EEF2FF); border-style: dashed; border-color: #A78BFA; }
+.rpg-item-name { font-weight: 900; font-size: 0.96rem; }
+
+.det-pill { background: #EEF2FF; border-color: #818CF8; color: #3730A3; }
+.det-ticket-pill {
+  background: #EDE9FE;
+  color: #5B21B6;
+  border: 1.5px solid #C4B5FD;
+  font-weight: 900;
+  font-size: 0.84rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.rpg-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.rpg-hero-actions .btn { white-space: nowrap; }
+
+.det-modal-card { max-width: 760px; }
+.det-status-bar {
+  background: linear-gradient(135deg, #EEF2FF, #FDF2F8);
+  border: 1.5px solid #C7D2FE;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.det-stat-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.det-badge-shelf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.det-shelf-label { font-weight: 900; color: #92400E; font-size: 0.88rem; }
+.det-badge-chip {
+  background: #FFFFFF;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.det-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.det-case-card {
+  background: #F8FAFC;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.det-case-card.is-solved { background: #F0FDF4; border-color: #86EFAC; }
+.det-case-card.is-open { background: #EEF2FF; border-color: #818CF8; }
+.det-case-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+.det-stars { color: #D97706; font-size: 0.88rem; letter-spacing: 1px; }
+.det-case-title { font-weight: 900; font-size: 1rem; color: #0F172A; }
+
+.det-play-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.det-play-title { margin: 4px 0 10px; font-size: 1.2rem; color: #1E1B4B; }
+.det-story-box {
+  background: #FFFBEB;
+  border-left: 4px solid #F59E0B;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+.det-section-label { font-weight: 900; font-size: 0.92rem; color: #3730A3; margin: 12px 0 8px; }
+.det-clues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 720px) { .det-clues-grid { grid-template-columns: 1fr; } }
+.det-clue-card {
+  text-align: left;
+  background: #F1F5F9;
+  border: 2px dashed #94A3B8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  font-family: inherit;
+}
+.det-clue-card:hover { border-color: #6366F1; background: #EEF2FF; }
+.det-clue-card.is-open {
+  background: #FFFFFF;
+  border: 2px solid #4F46E5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+}
+.det-clue-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: 900; font-size: 0.86rem; color: #1E293B; margin-bottom: 6px; }
+.det-clue-state { font-size: 0.76rem; color: #4F46E5; white-space: nowrap; }
+.det-clue-body { font-size: 0.86rem; line-height: 1.5; color: #334155; }
+.det-question-text { font-weight: 900; font-size: 1rem; margin-bottom: 10px; color: #0F172A; }
+.det-opt-btn:disabled { opacity: 0.62; cursor: not-allowed; }
+.det-hint-box {
+  background: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.det-solved-box {
+  background: linear-gradient(135deg, #ECFDF5, #FFFBEB);
+  border: 2px solid #16A34A;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.det-solved-title { font-weight: 900; font-size: 1rem; color: #166534; margin-bottom: 8px; line-height: 1.55; }
+.det-science-note { background: #FFFFFF; border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; color: #1E293B; border: 1px solid #BBF7D0; line-height: 1.55; }
+
+.rpg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 140%);
+  z-index: 200;
+  background: linear-gradient(135deg, #7C3AED, #2563EB);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.96rem;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(30, 41, 59, 0.3);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 92vw;
+  text-align: center;
+}
+.rpg-toast.show { transform: translate(-50%, 0); opacity: 1; }
+.rpg-toast.levelup { background: linear-gradient(135deg, #D97706, #EC4899); }
+
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   :root, body[data-theme="eyecare"] { --bg: #FFFFFF !important; --card: #FFFFFF !important; }
