@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.2</title>
-  <link rel="stylesheet" href="css/style.css?v=5.2" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.3</title>
+  <link rel="stylesheet" href="css/style.css?v=5.3" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
   <div id="pin-gate" class="pin-gate hidden no-print">
     <div class="pin-card">
-      <div class="pin-badge">🔒 家庭專屬測驗空間</div>
-      <h2>Lucy 115上 期末考小幫手</h2>
-      <p class="muted">請輸入 4 位數家庭通關碼（平板輸入一次就會記住，下次不用重打！）</p>
+      <div id="pin-badge-label" class="pin-badge">🔒 家庭專屬測驗空間</div>
+      <h2 id="pin-title">Lucy 115上 期末考小幫手</h2>
+      <p id="pin-desc" class="muted">請輸入 4 位數家庭通關碼（平板輸入一次就會記住，下次不用重打！）</p>
       <div id="pin-dots" class="pin-dots">
         <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
       </div>
@@ -36,6 +36,7 @@
         <button type="button" class="pin-key" onclick="PinGate.press('0')">0</button>
         <button type="button" class="pin-key pin-fn" onclick="PinGate.back()">⌫</button>
       </div>
+      <button id="pin-cancel-btn" type="button" class="btn btn-ghost btn-sm hidden" style="margin-top:12px;" onclick="PinGate.cancel()">取消返回專心模式</button>
     </div>
   </div>
 
@@ -54,6 +55,8 @@
       </div>
 
       <div class="top-tools">
+        <button id="btn-focus-mode" class="sync-pill focus-pill" title="一鍵開啟專心考試模式（隱藏娛樂入口，解除需輸入家庭通關碼）" onclick="LucyRPG.toggleFocusMode()">🎯 專心模式</button>
+        <button id="btn-boss-arena" class="sync-pill arena-pill" title="⚔️ 魔王討伐競技場（限券進場・裝備神獸實戰！）" onclick="LucyRPG.openArena()">⚔️ 討伐</button>
         <button id="btn-detective" class="sync-pill det-pill" title="🕵️‍♀️ 科學偵探事務所（破案拿徽章與隱藏裝備）" onclick="LucyRPG.openDetective()">🔎 偵探</button>
         <button id="btn-rpg-shop" class="sync-pill rpg-pill" title="冒險者換裝與小神獸商店" onclick="LucyRPG.openShop()">🎒 商店</button>
         <button id="btn-sync" class="sync-pill" title="雲端同步／一鍵上傳" onclick="CloudSync.openModal()">☁️ 雲端同步</button>
@@ -83,7 +86,8 @@
             <div class="rpg-hero-top">
               <span id="rpg-level-badge" class="rpg-lv-pill">Lv.1 🌱 見習小勇者</span>
               <span id="rpg-coins-num" class="rpg-coin-pill">🪙 0 金幣</span>
-              <span id="rpg-tickets-num" class="det-ticket-pill">🔎 0 張破案券</span>
+              <span id="rpg-bosstk-num" class="arena-tk-pill">⚔️ 0 討伐券</span>
+              <span id="rpg-tickets-num" class="det-ticket-pill">🔎 0 破案券</span>
             </div>
             <div class="progress-bar" style="margin:6px 0;"><div id="rpg-exp-fill" class="progress-fill" style="background:linear-gradient(90deg,#F59E0B,#EC4899)"></div></div>
             <div class="rpg-hero-sub">
@@ -92,8 +96,9 @@
             </div>
           </div>
           <div class="rpg-hero-actions">
-            <button id="btn-home-detective" type="button" class="btn btn-primary" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/10）</button>
-            <button type="button" class="btn btn-gold" onclick="LucyRPG.openShop()">🛍️ 換裝・領養神獸</button>
+            <button id="btn-home-arena" type="button" class="btn btn-danger btn-sm" onclick="LucyRPG.openArena()">⚔️ 魔王競技場（x0）</button>
+            <button id="btn-home-detective" type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/16）</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 商店・⭐升星</button>
           </div>
         </div>
 
@@ -160,6 +165,7 @@
               </div>
             </div>
             <div class="cfg-quick-actions">
+              <button id="btn-boss-literacy" class="btn btn-danger" onclick="App.startBossLiteracyDrill()">👹 素養魔王專攻（雙倍討伐券）</button>
               <button id="btn-full-mock" class="btn btn-gold" onclick="App.startFullMockExam()">🏆 40題・60分擬真大考</button>
               <button id="btn-quick-mock" class="btn btn-outline" onclick="App.startMockFinalExam()">⏱️ 20題・35分速戰模擬</button>
               <button class="btn btn-accent" onclick="App.startSubjectDynamicChallenge()">🎲 動態變形特訓</button>
@@ -601,29 +607,45 @@
     </div>
   </div>
 
+  <!-- v5.3 Boss Battle Arena Modal (Strictly ticket-gated, 20-30s tactical fights!) -->
+  <div id="arena-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="arena-title">
+    <div class="sync-card arena-modal-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="arena-title">⚔️ Lucy 魔王討伐競技場</h3>
+          <p class="muted" style="margin:2px 0 0;">考打完全分離！寫完考卷存討伐券，再用你的等級、神裝與神獸看準紅字大招舉盾反擊！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="LucyRPG.closeArena()">✕</button>
+      </div>
+      <div id="arena-status-bar" class="det-status-bar"></div>
+      <div id="arena-list-view"></div>
+      <div id="arena-fight-view" class="hidden"></div>
+    </div>
+  </div>
+
   <!-- RPG Level-Up / Purchase Floating Toast -->
   <div id="rpg-toast" class="rpg-toast no-print"></div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.2 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.2"></script>
-  <script src="data/chinese_extra.js?v=5.2"></script>
-  <script src="data/math.js?v=5.2"></script>
-  <script src="data/math_extra.js?v=5.2"></script>
-  <script src="data/science.js?v=5.2"></script>
-  <script src="data/science_extra.js?v=5.2"></script>
-  <script src="data/social.js?v=5.2"></script>
-  <script src="data/social_extra.js?v=5.2"></script>
-  <script src="data/english.js?v=5.2"></script>
-  <script src="data/cheatsheet.js?v=5.2"></script>
-  <script src="data/v4_teacher_pack.js?v=5.2"></script>
-  <script src="data/booster_packs.js?v=5.2"></script>
-  <script src="data/detective_cases.js?v=5.2"></script>
-  <script src="js/math-generator.js?v=5.2"></script>
-  <script src="js/variant-engine.js?v=5.2"></script>
-  <script src="js/hint-engine.js?v=5.2"></script>
-  <script src="js/scratchpad.js?v=5.2"></script>
-  <script src="js/sync.js?v=5.2"></script>
-  <script src="js/rpg.js?v=5.2"></script>
-  <script src="js/app.js?v=5.2"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.3 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.3"></script>
+  <script src="data/chinese_extra.js?v=5.3"></script>
+  <script src="data/math.js?v=5.3"></script>
+  <script src="data/math_extra.js?v=5.3"></script>
+  <script src="data/science.js?v=5.3"></script>
+  <script src="data/science_extra.js?v=5.3"></script>
+  <script src="data/social.js?v=5.3"></script>
+  <script src="data/social_extra.js?v=5.3"></script>
+  <script src="data/english.js?v=5.3"></script>
+  <script src="data/cheatsheet.js?v=5.3"></script>
+  <script src="data/v4_teacher_pack.js?v=5.3"></script>
+  <script src="data/booster_packs.js?v=5.3"></script>
+  <script src="data/detective_cases.js?v=5.3"></script>
+  <script src="js/math-generator.js?v=5.3"></script>
+  <script src="js/variant-engine.js?v=5.3"></script>
+  <script src="js/hint-engine.js?v=5.3"></script>
+  <script src="js/scratchpad.js?v=5.3"></script>
+  <script src="js/sync.js?v=5.3"></script>
+  <script src="js/rpg.js?v=5.3"></script>
+  <script src="js/app.js?v=5.3"></script>
 </body>
 </html>

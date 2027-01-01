@@ -948,6 +948,7 @@
       mode,
       isMockExam: Boolean(o.isMockExam),
       timeLimitMin: o.timeLimitMin || 35,
+      isTeacherMode: Boolean(o.isTeacherMode),
       timerHidden: false,
       timeoutNotified: false,
       startedAt: Date.now(),
@@ -1575,7 +1576,10 @@
 
     let sessLoot = null;
     if (window.LucyRPG) {
-      sessLoot = LucyRPG.awardSessionBonus(state.progress, { score, total, isMockExam: s.isMockExam, rushWrongs: sessionRushWrongs });
+      sessLoot = LucyRPG.awardSessionBonus(state.progress, {
+        score, total, isMockExam: s.isMockExam, rushWrongs: sessionRushWrongs,
+        isTeacherMode: Boolean(s.isTeacherMode)
+      });
       if (sessLoot && sessLoot.leveledUp) SoundFX.play('fanfare');
     }
 
@@ -1593,22 +1597,28 @@
       const totalXpGain = examXpSum + sessLoot.xpGain;
       const totalCoinGain = examCoinSum + sessLoot.coinGain;
       const tkNow = (state.progress.rpg && state.progress.rpg.tickets) || 0;
+      const btkNow = (state.progress.rpg && state.progress.rpg.bossTickets) || 0;
+      const bossTkHtml = sessLoot.bossTicketGain > 0
+        ? ` <span class="arena-tk-pill">⚔️ +${sessLoot.bossTicketGain} 張討伐券！</span>` : '';
       const ticketHtml = sessLoot.ticketGain > 0
         ? ` <span class="det-ticket-pill">🔎 +${sessLoot.ticketGain} 張破案券！</span>`
         : '';
       const noteHtml = sessLoot.specialNote
         ? `<div style="margin-top:4px;font-weight:800;color:#0F766E;">${escapeHtml(sessLoot.specialNote)}</div>`
         : '';
+      const focusTip = window.LucyRPG && LucyRPG.isFocusMode()
+        ? '<div class="muted" style="margin-top:4px;">🎯 專心考試模式中：獎勵與票券已安全存進背包，解除專心模式即可使用！</div>' : '';
       lootEl.classList.remove('hidden');
       lootEl.innerHTML = `
         <div>
-          <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${ticketHtml}</strong>
-          ${noteHtml}
-          <div class="muted" style="margin-top:3px;">Lv.${sessLoot.levelInfo.level} ${escapeHtml(sessLoot.levelInfo.title)} ｜ 🪙 ${(state.progress.rpg && state.progress.rpg.coins) || 0} 金幣 ｜ 🔎 ${tkNow} 張破案券</div>
+          <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${bossTkHtml}${ticketHtml}</strong>
+          ${noteHtml}${focusTip}
+          <div class="muted" style="margin-top:3px;">Lv.${sessLoot.levelInfo.level} ${escapeHtml(sessLoot.levelInfo.title)} ｜ 🪙 ${(state.progress.rpg && state.progress.rpg.coins) || 0} 金幣 ｜ ⚔️ ${btkNow} 討伐券 ｜ 🔎 ${tkNow} 破案券</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x${tkNow}）</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 換裝商店</button>
+        <div class="rpg-loot-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="LucyRPG.openArena()">⚔️ 魔王競技場（x${btkNow}）</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（x${tkNow}）</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 商店</button>
         </div>
       `;
     } else if (lootEl) {
@@ -2506,6 +2516,25 @@
         : (latest ? (latest.shortTitle || latest.packId) : '最新補充包');
       startSession(`🎁 ${label}（${unseen.length > 0 ? '零舊題優先' : '全破重刷'}）`, picked, 'instant', 'all', { forceShuffle: true });
     },
+    startBossLiteracyDrill() {
+      const sid = state.config.subject;
+      const bank = window.EXAM_BANKS[sid];
+      if (!bank) return;
+      const allHard = bank.questions
+        .filter((q) => q.isTeacherChallenge || q.difficulty === 'hard')
+        .map((q) => ({ ...q, subjectId: sid, subjectName: bank.name }));
+      const unseenTeacher = shuffle(allHard.filter((q) => q.isTeacherChallenge && (!state.progress.records[q.id] || state.progress.records[q.id].attempts === 0)));
+      const unseenHard = shuffle(allHard.filter((q) => !q.isTeacherChallenge && (!state.progress.records[q.id] || state.progress.records[q.id].attempts === 0)));
+      const seenTeacher = shuffle(allHard.filter((q) => q.isTeacherChallenge && state.progress.records[q.id] && state.progress.records[q.id].attempts > 0));
+      const seenHard = shuffle(allHard.filter((q) => !q.isTeacherChallenge && state.progress.records[q.id] && state.progress.records[q.id].attempts > 0));
+      const ordered = unseenTeacher.concat(unseenHard, seenTeacher, seenHard);
+      const picked = ordered.slice(0, 10);
+      if (picked.length === 0) {
+        alert('本科目前沒有困難素養題可出！');
+        return;
+      }
+      startSession(`👹 ${bank.name}・素養魔王專攻（雙倍討伐券）`, picked, 'instant', sid, { forceShuffle: true, isTeacherMode: true });
+    },
     startMockFinalExam() {
       const sid = state.config.subject;
       const bank = window.EXAM_BANKS[sid];
@@ -3086,8 +3115,35 @@
 
   const PinGate = {
     buf: '',
+    pendingCallback: null,
     isUnlocked() {
       try { return localStorage.getItem(PIN_STORE_KEY) === EXPECTED_PIN_HASH; } catch (_) { return false; }
+    },
+    setPromptCopy(title, desc, showCancel) {
+      const t = document.getElementById('pin-title');
+      const d = document.getElementById('pin-desc');
+      const c = document.getElementById('pin-cancel-btn');
+      if (t) t.textContent = title || 'Lucy 115上 期末考小幫手';
+      if (d) d.textContent = desc || '請輸入 4 位數家庭通關碼（平板輸入一次就會記住，下次不用重打！）';
+      if (c) c.classList.toggle('hidden', !showCancel);
+    },
+    verifyFor(onSuccess, title, desc) {
+      const gate = document.getElementById('pin-gate');
+      if (!gate) return;
+      this.pendingCallback = typeof onSuccess === 'function' ? onSuccess : null;
+      this.buf = '';
+      this.setPromptCopy(title || '🔓 家長通關碼驗證', desc || '請輸入 4 位數家庭通關碼確認操作', true);
+      document.getElementById('pin-error').classList.add('hidden');
+      this.renderDots();
+      gate.classList.remove('hidden');
+      document.body.classList.add('pin-locked');
+    },
+    cancel() {
+      if (!this.pendingCallback) return;
+      this.pendingCallback = null;
+      this.buf = '';
+      document.getElementById('pin-gate').classList.add('hidden');
+      document.body.classList.remove('pin-locked');
     },
     init() {
       const gate = document.getElementById('pin-gate');
@@ -3096,6 +3152,7 @@
         gate.classList.add('hidden');
         document.body.classList.remove('pin-locked');
       } else {
+        this.setPromptCopy(null, null, false);
         gate.classList.remove('hidden');
         document.body.classList.add('pin-locked');
         this.renderDots();
@@ -3104,7 +3161,10 @@
         if (!document.body.classList.contains('pin-locked')) return;
         if (/^[0-9]$/.test(e.key)) this.press(e.key);
         else if (e.key === 'Backspace') this.back();
-        else if (e.key === 'Escape') this.clear();
+        else if (e.key === 'Escape') {
+          if (this.pendingCallback) this.cancel();
+          else this.clear();
+        }
       });
     },
     renderDots() {
@@ -3118,11 +3178,17 @@
       this.renderDots();
       if (this.buf.length === 4) {
         if (pinHash(this.buf) === EXPECTED_PIN_HASH) {
-          try { localStorage.setItem(PIN_STORE_KEY, EXPECTED_PIN_HASH); } catch (_) {}
+          const cb = this.pendingCallback;
+          this.pendingCallback = null;
+          this.buf = '';
+          if (!cb) {
+            try { localStorage.setItem(PIN_STORE_KEY, EXPECTED_PIN_HASH); } catch (_) {}
+          }
           document.getElementById('pin-gate').classList.add('hidden');
           document.body.classList.remove('pin-locked');
           SoundFX.play('correct');
           syncTopbarHeight();
+          if (cb) cb();
         } else {
           SoundFX.play('wrong');
           const dotsEl = document.getElementById('pin-dots');

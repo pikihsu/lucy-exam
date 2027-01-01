@@ -220,6 +220,7 @@
       else {
         const rNewer = (Number(rr.updatedAt) || 0) > (Number(lr.updatedAt) || 0);
         const newerR = rNewer ? rr : lr;
+        const olderR = rNewer ? lr : rr;
         const ownedSet = new Set([
           ...(Array.isArray(lr.owned) ? lr.owned : []),
           ...(Array.isArray(rr.owned) ? rr.owned : [])
@@ -232,6 +233,20 @@
           ...(Array.isArray(lr.solvedCases) ? lr.solvedCases : []),
           ...(Array.isArray(rr.solvedCases) ? rr.solvedCases : [])
         ]);
+        const bossClearedSet = new Set([
+          ...(Array.isArray(lr.bossCleared) ? lr.bossCleared : []),
+          ...(Array.isArray(rr.bossCleared) ? rr.bossCleared : [])
+        ]);
+        const lStars = (lr.starLevels && typeof lr.starLevels === 'object' && !Array.isArray(lr.starLevels)) ? lr.starLevels : {};
+        const rStars = (rr.starLevels && typeof rr.starLevels === 'object' && !Array.isArray(rr.starLevels)) ? rr.starLevels : {};
+        const starLevels = {};
+        new Set([...Object.keys(lStars), ...Object.keys(rStars)]).forEach((id) => {
+          const lv = Math.max(1, Math.min(5, Math.max(Number(lStars[id]) || 1, Number(rStars[id]) || 1)));
+          if (lv > 1) starLevels[id] = lv;
+        });
+        const bossTickets = Math.max(0, Number(
+          newerR.bossTickets != null ? newerR.bossTickets : (olderR.bossTickets != null ? olderR.bossTickets : 0)
+        ) || 0);
         rpg = {
           xp: Math.max(Number(lr.xp) || 0, Number(rr.xp) || 0),
           coins: Math.max(0, Number(newerR.coins) || 0),
@@ -243,6 +258,10 @@
           solvedCases: Array.from(solvedSet),
           casesBonusAwarded: Boolean(lr.casesBonusAwarded || rr.casesBonusAwarded),
           graduatedProgress: Math.max(0, Math.min(2, Number(newerR.graduatedProgress) || 0)),
+          bossTickets,
+          bossCleared: Array.from(bossClearedSet),
+          starLevels,
+          arenaBonusAwarded: Boolean(lr.arenaBonusAwarded || rr.arenaBonusAwarded),
           updatedAt: Math.max(Number(lr.updatedAt) || 0, Number(rr.updatedAt) || 0)
         };
       }
