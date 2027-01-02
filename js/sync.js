@@ -209,15 +209,52 @@
     // Preserve local device preferences (font size / eyecare / sound / speech rate)
     const prefs = cloneJson(l.prefs || r.prefs, { fontSize: 'md', eyecare: false, sound: true, speechRate: 1.0 });
 
-    // v5.2 RPG + Science Detective state merge:
-    // union owned/unlockedCases/solvedCases, OR casesBonusAwarded, max XP/monsters, newer timestamp wins coins/tickets/equipped!
+    const mergeDailyClaims = (lClaims, rClaims) => {
+      const lc = (lClaims && typeof lClaims === 'object' && !Array.isArray(lClaims)) ? lClaims : {};
+      const rc = (rClaims && typeof rClaims === 'object' && !Array.isArray(rClaims)) ? rClaims : {};
+      const validDays = Array.from(new Set([...Object.keys(lc), ...Object.keys(rc)]))
+        .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k))
+        .sort()
+        .slice(-14);
+      const outClaims = {};
+      validDays.forEach((day) => {
+        const union = new Set([
+          ...(Array.isArray(lc[day]) ? lc[day] : []),
+          ...(Array.isArray(rc[day]) ? rc[day] : [])
+        ].filter((id) => typeof id === 'string' && id));
+        if (union.size > 0) outClaims[day] = Array.from(union);
+      });
+      return outClaims;
+    };
+
+    const mergeEquipped = (newerEq, olderEq) => {
+      const nEq = (newerEq && typeof newerEq === 'object' && !Array.isArray(newerEq)) ? newerEq : {};
+      const oEq = (olderEq && typeof olderEq === 'object' && !Array.isArray(olderEq)) ? olderEq : {};
+      const resEq = Object.assign(
+        { outfit: 'outfit_novice', hat: 'hat_none', weapon: 'wp_pencil', pet: 'pet_none', bg: 'bg_meadow' },
+        cloneJson(oEq, {}),
+        cloneJson(nEq, {})
+      );
+      if (typeof resEq.bg !== 'string' || !resEq.bg) {
+        resEq.bg = (typeof oEq.bg === 'string' && oEq.bg) ? oEq.bg : 'bg_meadow';
+      }
+      return resEq;
+    };
+
+    // v5.5 RPG + Science Detective + Boss Arena + Scene BG + Daily Quests lossless merge
     let rpg;
     if ((l.rpg && typeof l.rpg === 'object') || (r.rpg && typeof r.rpg === 'object')) {
       const lr = (l.rpg && typeof l.rpg === 'object') ? l.rpg : null;
       const rr = (r.rpg && typeof r.rpg === 'object') ? r.rpg : null;
-      if (lr && !rr) rpg = cloneJson(lr, undefined);
-      else if (rr && !lr) rpg = cloneJson(rr, undefined);
-      else {
+      if (lr && !rr) {
+        rpg = cloneJson(lr, {});
+        rpg.equipped = mergeEquipped(lr.equipped, null);
+        rpg.dailyClaims = mergeDailyClaims(lr.dailyClaims, null);
+      } else if (rr && !lr) {
+        rpg = cloneJson(rr, {});
+        rpg.equipped = mergeEquipped(rr.equipped, null);
+        rpg.dailyClaims = mergeDailyClaims(null, rr.dailyClaims);
+      } else {
         const rNewer = (Number(rr.updatedAt) || 0) > (Number(lr.updatedAt) || 0);
         const newerR = rNewer ? rr : lr;
         const olderR = rNewer ? lr : rr;
@@ -251,7 +288,7 @@
           xp: Math.max(Number(lr.xp) || 0, Number(rr.xp) || 0),
           coins: Math.max(0, Number(newerR.coins) || 0),
           owned: Array.from(ownedSet),
-          equipped: cloneJson(newerR.equipped || lr.equipped || rr.equipped, {}),
+          equipped: mergeEquipped(newerR.equipped, olderR.equipped),
           monstersDefeated: Math.max(Number(lr.monstersDefeated) || 0, Number(rr.monstersDefeated) || 0),
           tickets: Math.max(0, Number(newerR.tickets) || 0),
           unlockedCases: Array.from(unlockedSet),
@@ -262,6 +299,7 @@
           bossCleared: Array.from(bossClearedSet),
           starLevels,
           arenaBonusAwarded: Boolean(lr.arenaBonusAwarded || rr.arenaBonusAwarded),
+          dailyClaims: mergeDailyClaims(lr.dailyClaims, rr.dailyClaims),
           updatedAt: Math.max(Number(lr.updatedAt) || 0, Number(rr.updatedAt) || 0)
         };
       }

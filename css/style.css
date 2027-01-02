@@ -1480,6 +1480,36 @@ body.focus-mode .rpg-loot-actions {
   overflow-y: auto;
 }
 
+/* v5.5 Daily Study Quests Strip + Trophy Codex */
+.dq-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+@media (max-width: 560px) { .dq-strip { grid-template-columns: 1fr; } }
+.dq-pill {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: 5px 8px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: #F8FAFC; font-size: 0.75rem; line-height: 1.25; text-align: left; font-family: inherit;
+}
+.dq-title { font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.dq-meta { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+.dq-pill.is-ready {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-color: #F59E0B; cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+}
+.dq-pill.is-ready .dq-meta { color: #B45309; }
+.dq-pill.is-claimed { background: #ECFDF5; border-color: #86EFAC; }
+.dq-pill.is-claimed .dq-title, .dq-pill.is-claimed .dq-meta { color: #15803D; }
+.dq-pill.is-focus.is-done { background: #F0FDF4; border-color: #BBF7D0; }
+.dq-pill.is-focus.is-done .dq-title { color: #15803D; }
+body.focus-mode .dq-reward { display: none !important; }
+
+.trophy-codex { margin-top: 8px; background: #FFFFFF; border: 1.5px solid #DDD6FE; border-radius: 10px; padding: 6px 10px; }
+.trophy-summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 800; font-size: 0.82rem; color: #4C1D95; }
+.trophy-kpis { font-size: 0.78rem; color: #475569; }
+.trophy-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E2E8F0; display: flex; flex-direction: column; gap: 6px; }
+.trophy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.76rem; }
+.trophy-lbl { font-weight: 800; color: #334155; }
+.trophy-chip { padding: 2px 7px; border-radius: 999px; font-weight: 700; border: 1px solid #CBD5E1; background: #F8FAFC; color: #94A3B8; }
+.trophy-chip.is-earned { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+
 .rpg-toast {
   position: fixed;
   left: 50%;

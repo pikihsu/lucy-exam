@@ -8,27 +8,40 @@
   const TICKET_PRICE = 80;
   const MAX_STAR = 5;
   const STAR_COSTS = [250, 500, 900, 1500];
-  const NON_UPGRADABLE_IDS = new Set(['hat_none', 'pet_none']);
+  const NON_UPGRADABLE_IDS = new Set(['hat_none', 'pet_none', 'bg_meadow']);
   const FOCUS_STORAGE_KEY = 'lucy_exam_1151_focus_v1';
+  const DAILY_CLAIM_KEEP_DAYS = 14;
+
+  const DAILY_QUESTS = [
+    { id: 'dq_15', title: '暖身 15 題', shortLabel: '今日作答 15 題', coins: 150, bossTickets: 1, tickets: 0, rewardText: '🪙150＋⚔️1' },
+    { id: 'dq_high', title: '90分高分卷', shortLabel: '今日 ≥90分 1 場', coins: 200, bossTickets: 0, tickets: 1, rewardText: '🪙200＋🔎1' },
+    { id: 'dq_master', title: '攻克錯題/35題', shortLabel: '錯題2畢業或35題', coins: 250, bossTickets: 0, tickets: 1, rewardText: '🪙250＋🔎1' }
+  ];
 
   const CATALOG = {
     outfit: [
       { id: 'outfit_novice', name: '見習勇者服', price: 0, def: 8, hp: 20, desc: '乾淨清爽的藍白冒險服', color: '#3B82F6', trim: '#93C5FD', cape: '' },
       { id: 'outfit_star', name: '星空法師袍', price: 120, def: 15, hp: 40, desc: '點綴金星的深藍魔法袍', color: '#4338CA', trim: '#FDE047', cape: '#312E81' },
       { id: 'outfit_sakura', name: '粉紅櫻花洋裝', price: 200, def: 20, hp: 55, desc: '夢幻粉色荷葉邊冒險裝', color: '#EC4899', trim: '#FBCFE8', cape: '#F472B6' },
+      { id: 'outfit_sailor', name: '🌸 蝴蝶結水手服', price: 280, def: 24, hp: 65, desc: '青春學院風海軍藍水手服＋粉紅大蝴蝶結', color: '#1D4ED8', trim: '#F472B6', cape: '#DBEAFE' },
       { id: 'outfit_knight', name: '黃金聖騎士甲', price: 350, def: 28, hp: 75, desc: '閃亮金甲＋紅披風，專剋數學魔王', color: '#D97706', trim: '#FEF08A', cape: '#DC2626' },
       { id: 'outfit_nebula', name: '彩虹星雲斗篷', price: 500, def: 35, hp: 95, desc: '紫藍漸層星雲斗篷，智慧＋100', color: '#7C3AED', trim: '#38BDF8', cape: '#6D28D9' },
+      { id: 'outfit_labcoat', name: '🧪 小小科學家白袍', price: 620, def: 40, hp: 110, desc: '專業潔白實驗袍＋口袋彩光試管，自然滿分必備！', color: '#F8FAFC', trim: '#06B6D4', cape: '#E0F2FE' },
       { id: 'outfit_phoenix', name: '傳說鳳凰戰袍', price: 800, def: 46, hp: 125, desc: '炙熱紅金傳說戰袍，滿分必勝！', color: '#DC2626', trim: '#FACC15', cape: '#EA580C' },
+      { id: 'outfit_mermaid', name: '🧜‍♀️ 海洋人魚禮服', price: 1350, def: 56, hp: 160, desc: '閃耀貝殼與人魚光澤的夢幻深海星光禮服！', color: '#0D9488', trim: '#67E8F9', cape: '#A78BFA' },
       { id: 'outfit_detective', name: '🕵️‍♀️ 科學偵探斗篷', price: 0, def: 42, hp: 115, achievementCases: 6, desc: '【隱藏限定】偵探所破滿 6 案免費解鎖！格紋神探披風！', color: '#92400E', trim: '#FDE68A', cape: '#78350F' },
       { id: 'outfit_celestial', name: '🌌 蒼穹星神聖衣', price: 2200, mythic: true, def: 68, hp: 200, desc: '【傳說神裝】星辰織就的神聖戰衣，超高防禦與生命加成！', color: '#1D4ED8', trim: '#FDE047', cape: '#4338CA' }
     ],
     hat: [
       { id: 'hat_none', name: '俐落原髮型', price: 0, crit: 0, hp: 0, desc: '清爽好心情！' },
       { id: 'hat_ribbon', name: '粉紅蝴蝶結', price: 80, crit: 6, hp: 15, desc: '可愛活力滿分蝴蝶結' },
+      { id: 'hat_beret', name: '🎨 畫家貝雷帽', price: 140, crit: 8, hp: 20, desc: '法式莓紅貝雷帽配金星別針，文藝氣質滿分' },
       { id: 'hat_wizard', name: '星月魔法帽', price: 180, crit: 10, hp: 25, desc: '戴上它腦筋轉超快！' },
+      { id: 'hat_starclip', name: '🎀 星空雙星髮夾', price: 260, crit: 12, hp: 32, desc: '金星與天藍星雙色閃亮髮夾，點亮解題靈感！' },
       { id: 'hat_crown', name: '閃亮小皇冠', price: 320, crit: 14, hp: 40, desc: '學霸專屬黃金小皇冠' },
       { id: 'hat_cat', name: '夢幻貓耳耳機', price: 420, crit: 17, hp: 50, desc: '聽 ESL 英文聽力超清晰！' },
       { id: 'hat_halo', name: '守護天使光環', price: 650, crit: 22, hp: 70, desc: '專防粗心手滑的黃金光環' },
+      { id: 'hat_butterfly', name: '🦋 精靈羽翼頭飾', price: 920, crit: 27, hp: 92, desc: '幻彩蝴蝶雙翼與星鑽髮冠，輕盈優雅又高暴擊！' },
       { id: 'hat_detective', name: '🎩 傳說神探帽', price: 0, crit: 25, hp: 85, achievementCases: 10, desc: '【隱藏限定】偵探所破滿 10 案免費解鎖！終極神探榮耀！' },
       { id: 'hat_valkyrie', name: '👑 輝耀女武神冠', price: 1600, mythic: true, crit: 32, hp: 120, desc: '【傳說神裝】金羽冠冕，大幅提升暴擊率與生命上限！' }
     ],
@@ -38,7 +51,9 @@
       { id: 'wp_book', name: '水晶百科魔典', price: 260, atk: 34, def: 4, desc: '自然社會全部收進書裡' },
       { id: 'wp_sword', name: '雷電勇者光劍', price: 400, atk: 48, crit: 5, desc: '專斬分數借位大魔王！' },
       { id: 'wp_shield', name: '黃金滿分聖盾', price: 550, atk: 44, def: 18, desc: '彈開一切審題陷阱！' },
+      { id: 'wp_telescope', name: '🔭 星空望遠鏡魔杖', price: 680, atk: 58, crit: 7, def: 6, desc: '觀星魔法望遠鏡，一眼看穿考卷裡所有細節陷阱！' },
       { id: 'wp_rainbow', name: '傳說彩虹羽翼杖', price: 850, atk: 68, crit: 8, desc: '五科制霸終極神器！' },
+      { id: 'wp_twinblade', name: '⚡ 雷霆光之雙刃', price: 1450, atk: 86, crit: 9, def: 6, desc: '天藍與雷金交織的雙重光刃，連擊爆發力驚人！' },
       { id: 'wp_magnifier', name: '🔍 神探放大鏡', price: 0, atk: 52, crit: 12, achievementCases: 3, desc: '【隱藏限定】偵探所破滿 3 案免費解鎖！專照出題目陷阱！' },
       { id: 'wp_excalibur', name: '⚔️ 創世極光聖劍', price: 2800, mythic: true, atk: 105, crit: 10, def: 10, desc: '【傳說神裝】斬斷一切考卷難題的極光聖劍，全能神級火力！' }
     ],
@@ -60,18 +75,42 @@
         petSkill: { id: 'jade_fang', name: '🐍 翠玉毒牙連擊', mult: 1.70, hits: 2, poisonBase: 45, poisonTurns: 2, healPct: 0.14, shieldPct: 0.25, desc: '2 段翠玉毒牙連擊＋2 回合劇毒＋回血 14%＋展開 25% 鱗盾！' }
       },
       {
+        id: 'pet_bunny', name: '🐰 月光玉兔', price: 360, atk: 21, def: 14, hp: 62, crit: 4, desc: '額頭鑲著小金月的軟萌玉兔，月光跳斬＋回血護盾超安心！',
+        petSkill: { id: 'moon_hop', name: '🐰 月光療癒跳斬', mult: 1.65, hits: 2, healPct: 0.22, shieldPct: 0.20, desc: '2 段月光跳斬＋回復 22% 生命＋20% 月光護盾！' }
+      },
+      {
         id: 'pet_fox', name: '🦊 九尾火狐', price: 480, atk: 26, def: 8, hp: 45, desc: '靈巧火狐，熾炎爆擊火力全開！',
         petSkill: { id: 'fox_flare', name: '🦊 九尾熾炎爆', mult: 1.95, hits: 1, bonusCrit: 25, desc: '召喚九尾熾炎轟炸，暴擊率額外 +25%！' }
+      },
+      {
+        id: 'pet_owl', name: '🦉 貓頭鷹博士', price: 600, atk: 30, def: 15, hp: 68, crit: 6, desc: '戴著圓眼鏡與學士帽的學霸貓頭鷹，一眼識破魔王弱點！',
+        petSkill: { id: 'owl_insight', name: '🦉 智慧星陣破防', mult: 1.85, hits: 1, breakTurns: 2, bonusCrit: 20, desc: '智慧星陣重擊（暴擊 +20%）＋令魔王破防 2 回合！' }
       },
       {
         id: 'pet_dragon', name: '🐉 彩虹小飛龍', price: 750, atk: 34, def: 16, hp: 75, desc: '傳說級學霸守護神龍，七彩龍息破防！',
         petSkill: { id: 'rainbow_breath', name: '🐉 七彩龍息破防', mult: 1.80, hits: 1, breakTurns: 2, desc: '七彩龍息＋令魔王破防 2 回合（受傷 +25%）！' }
       },
       {
+        id: 'pet_butterfly', name: '🦋 夢幻精靈蝶', price: 950, atk: 38, def: 18, hp: 85, crit: 8, desc: '灑落七彩星塵的夢幻精靈蝶，三段鱗粉連舞華麗制敵！',
+        petSkill: { id: 'fairy_flutter', name: '🦋 幻彩鱗粉三連舞', mult: 2.00, hits: 3, healPct: 0.16, bonusCrit: 18, desc: '3 段幻彩鱗粉連擊（暴擊 +18%）＋回復 16% 生命！' }
+      },
+      {
+        id: 'pet_unicorn', name: '🦄 彩虹獨角獸', price: 1900, atk: 46, def: 24, hp: 110, crit: 10, desc: '夢幻彩虹鬃毛的聖光獨角獸，全能攻防加成守護你的每一戰！',
+        petSkill: { id: 'unicorn_prism', name: '🦄 虹光聖角衝鋒', mult: 2.15, hits: 2, healPct: 0.20, atkBuffTurns: 2, atkBuffPct: 0.25, shieldPct: 0.25, desc: '2 段虹光衝鋒＋回血 20%＋攻擊 +25%（2回合）＋25% 虹盾！' }
+      },
+      {
         id: 'pet_celestial_serpent', name: '🌟 聖域翡翠神龍蛇', price: 3600, mythic: true, atk: 55, def: 28, hp: 130,
         desc: '【傳說神獸】翡翠小靈蛇的終極覺醒型態！三連聖光毒牙＋雙重守護！',
         petSkill: { id: 'celestial_fang', name: '🌟 蒼穹翠玉三連斬', mult: 2.25, hits: 3, poisonBase: 70, poisonTurns: 2, healPct: 0.18, shieldPct: 0.30, desc: '3 段極光毒牙斬＋強力劇毒＋回血 18%＋30% 聖域減傷！' }
       }
+    ],
+    bg: [
+      { id: 'bg_meadow', name: '🌿 陽光青草地', price: 0, def: 0, hp: 0, desc: '暖陽微風與小花點綴的清爽青草地' },
+      { id: 'bg_starry_tower', name: '🌃 星空魔法塔', price: 380, hp: 35, crit: 3, desc: '彎月高掛、點點星光環繞的深藍魔法高塔' },
+      { id: 'bg_sakura_garden', name: '🌸 粉紅櫻花庭院', price: 520, hp: 50, def: 6, desc: '花瓣輕舞的夢幻春日粉櫻庭院' },
+      { id: 'bg_coral_palace', name: '🐚 深海珊瑚宮殿', price: 780, hp: 70, def: 10, desc: '波光粼粼、珊瑚與泡泡漂浮的夢幻海底宮殿' },
+      { id: 'bg_aurora_snow', name: '❄️ 極光魔法雪原', price: 1100, hp: 95, atk: 10, crit: 5, desc: '綠藍紫極光閃耀夜空的夢幻奇蹟雪原！' },
+      { id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部', price: 0, hp: 120, atk: 15, crit: 8, achievementCases: 12, desc: '【隱藏限定】偵探所破滿 12 案免費解鎖！藏書與線索牆滿載的頂級總部！' }
     ]
   };
 
@@ -110,17 +149,32 @@
       hp: 2850, def: 72, atk: 248, ultAtk: 620, ultEvery: 2, ultName: '終焉滿分審判焰',
       rewardCoins: 1200, rewardTickets: 3, firstClearCoins: 800,
       firstClearDrop: { type: 'title', id: 'title_dragon', label: '👑 期末考屠龍至尊' }
+    },
+    {
+      id: 'boss_twins', lv: 42, name: '🌌 星界雙子試煉王', subtitle: '星辰引力與幾何雙星的隱藏守護者',
+      color: '#312E81', accent: '#38BDF8',
+      hp: 3650, def: 86, atk: 295, ultAtk: 740, ultEvery: 2, ultName: '雙星引力崩壞',
+      rewardCoins: 1600, rewardTickets: 3, firstClearCoins: 1000,
+      firstClearDrop: { type: 'title', id: 'title_twins', label: '🌌 星界征服者' }
+    },
+    {
+      id: 'boss_genesis', lv: 50, name: '👑 滿分無雙創世神龍', subtitle: '凌駕五科之巔的終極創世聖龍',
+      color: '#F59E0B', accent: '#7C3AED',
+      hp: 4600, def: 102, atk: 345, ultAtk: 880, ultEvery: 2, ultName: '創世滿分星河裁決',
+      rewardCoins: 2200, rewardTickets: 4, firstClearCoins: 1500,
+      firstClearDrop: { type: 'title', id: 'title_genesis', label: '👑 滿分創世神話' }
     }
   ];
 
   const ACHIEVEMENT_GEAR = [
     { cases: 3, cat: 'weapon', id: 'wp_magnifier', name: '🔍 神探放大鏡' },
     { cases: 6, cat: 'outfit', id: 'outfit_detective', name: '🕵️‍♀️ 科學偵探斗篷' },
-    { cases: 10, cat: 'hat', id: 'hat_detective', name: '🎩 傳說神探帽' }
+    { cases: 10, cat: 'hat', id: 'hat_detective', name: '🎩 傳說神探帽' },
+    { cases: 12, cat: 'bg', id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部' }
   ];
 
-  const DEFAULT_OWNED = ['outfit_novice', 'hat_none', 'wp_pencil', 'pet_none'];
-  const DEFAULT_EQUIPPED = { outfit: 'outfit_novice', hat: 'hat_none', weapon: 'wp_pencil', pet: 'pet_none' };
+  const DEFAULT_OWNED = ['outfit_novice', 'hat_none', 'wp_pencil', 'pet_none', 'bg_meadow'];
+  const DEFAULT_EQUIPPED = { outfit: 'outfit_novice', hat: 'hat_none', weapon: 'wp_pencil', pet: 'pet_none', bg: 'bg_meadow' };
 
   const TITLES = [
     { minLv: 19, title: '👑 期末考無雙勇者王' },
@@ -231,33 +285,60 @@
     const hat = findItem('hat', eq.hat);
     const weapon = findItem('weapon', eq.weapon);
     const pet = findItem('pet', eq.pet);
+    const bg = findItem('bg', eq.bg);
 
     const sOut = getStarMult(getStarLevel(rpg, outfit.id));
     const sHat = getStarMult(getStarLevel(rpg, hat.id));
     const sWp = getStarMult(getStarLevel(rpg, weapon.id));
     const petStar = getStarLevel(rpg, pet.id);
     const sPet = getStarMult(petStar);
+    const sBg = getStarMult(getStarLevel(rpg, bg.id));
 
     const maxHp = (100 + lv * 14)
       + Math.round((outfit.hp || 0) * sOut)
       + Math.round((hat.hp || 0) * sHat)
-      + Math.round((pet.hp || 0) * sPet);
+      + Math.round((pet.hp || 0) * sPet)
+      + Math.round((bg.hp || 0) * sBg);
 
     const atk = (18 + lv * 3)
       + Math.round((weapon.atk || 0) * sWp)
-      + Math.round((pet.atk || 0) * sPet);
+      + Math.round((pet.atk || 0) * sPet)
+      + Math.round((bg.atk || 0) * sBg);
 
     const def = (6 + Math.floor(lv * 1.5))
       + Math.round((outfit.def || 0) * sOut)
       + Math.round((weapon.def || 0) * sWp)
-      + Math.round((pet.def || 0) * sPet);
+      + Math.round((pet.def || 0) * sPet)
+      + Math.round((bg.def || 0) * sBg);
 
     const crit = Math.min(85, 8
       + Math.round((hat.crit || 0) * sHat)
       + Math.round((weapon.crit || 0) * sWp)
-      + Math.round((pet.crit || 0) * sPet));
+      + Math.round((pet.crit || 0) * sPet)
+      + Math.round((bg.crit || 0) * sBg));
 
     return { level: lv, maxHp, atk, def, crit, pet, petStar, petSkillScale: getPetSkillMult(petStar) };
+  }
+
+  function formatDateKey(tsOrDate) {
+    const d = tsOrDate instanceof Date ? tsOrDate : new Date(tsOrDate);
+    if (isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function getTodayKey() {
+    return formatDateKey(new Date());
+  }
+
+  function pruneDailyClaims(claims) {
+    const out = {};
+    if (!claims || typeof claims !== 'object' || Array.isArray(claims)) return out;
+    const keys = Object.keys(claims).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-DAILY_CLAIM_KEEP_DAYS);
+    keys.forEach((k) => {
+      const arr = Array.isArray(claims[k]) ? Array.from(new Set(claims[k].filter((x) => typeof x === 'string' && x))) : [];
+      if (arr.length > 0) out[k] = arr;
+    });
+    return out;
   }
 
   // ================= 🎯 FOCUS EXAM MODE =================
@@ -356,6 +437,7 @@
         bossCleared: [],
         starLevels: {},
         arenaBonusAwarded: true,
+        dailyClaims: {},
         updatedAt: Date.now()
       };
     } else {
@@ -382,6 +464,7 @@
       } else {
         r.bossTickets = Math.max(0, Number(r.bossTickets) || 0);
       }
+      r.dailyClaims = pruneDailyClaims(r.dailyClaims);
       syncAchievementGear(r);
       r.updatedAt = Number(r.updatedAt) || Date.now();
     }
@@ -389,6 +472,137 @@
   }
 
   // ================= SVG AVATAR & BOSS ART =================
+  function renderBgSvg(bgId) {
+    if (bgId === 'bg_starry_tower') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#1E1B4B"/>
+        <ellipse cx="68" cy="62" rx="46" ry="38" fill="#4338CA" opacity="0.42"/>
+        <circle cx="132" cy="24" r="10" fill="#FEF08A"/>
+        <circle cx="136" cy="21" r="8.5" fill="#1E1B4B"/>
+        <rect x="126" y="62" width="22" height="52" fill="#312E81" stroke="#6366F1" stroke-width="1.2"/>
+        <polygon points="122,62 137,38 152,62" fill="#4F46E5" stroke="#818CF8" stroke-width="1.2"/>
+        <rect x="134" y="72" width="6" height="10" rx="3" fill="#FDE047"/>
+        <rect x="12" y="74" width="16" height="38" fill="#312E81" stroke="#6366F1" stroke-width="1.2"/>
+        <polygon points="9,74 20,56 31,74" fill="#4F46E5" stroke="#818CF8" stroke-width="1.2"/>
+        <rect x="17.5" y="82" width="5" height="8" rx="2.5" fill="#FDE047"/>
+        <path d="M0 106 Q80 98 160 106 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#312E81"/>
+        <path d="M6 108 Q80 101 154 108" fill="none" stroke="#818CF8" stroke-width="1.6"/>
+        <circle cx="24" cy="22" r="1.6" fill="#FEF08A"/><circle cx="48" cy="16" r="1.2" fill="#E0E7FF"/>
+        <circle cx="98" cy="18" r="1.8" fill="#FDE047"/><circle cx="114" cy="42" r="1.3" fill="#C7D2FE"/>
+        <circle cx="36" cy="42" r="1.2" fill="#FDE047"/><circle cx="146" cy="42" r="1.4" fill="#FEF08A"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#6366F1" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (bgId === 'bg_sakura_garden') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#FFF1F2"/>
+        <ellipse cx="80" cy="28" rx="72" ry="24" fill="#FFE4E6" opacity="0.7"/>
+        <path d="M0 24 Q24 22 42 12" fill="none" stroke="#9D174D" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M160 28 Q134 26 116 14" fill="none" stroke="#9D174D" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="18" r="9" fill="#FBCFE8"/><circle cx="28" cy="15" r="8" fill="#F9A8D4"/><circle cx="38" cy="22" r="6.5" fill="#FBCFE8"/>
+        <circle cx="144" cy="20" r="9" fill="#FBCFE8"/><circle cx="130" cy="18" r="8" fill="#F9A8D4"/><circle cx="120" cy="25" r="6.5" fill="#FBCFE8"/>
+        <path d="M0 102 Q50 92 104 102 Q134 108 160 98 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#DCFCE7"/>
+        <path d="M0 112 Q80 102 160 112 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#FECDD3"/>
+        <ellipse cx="24" cy="54" rx="3.2" ry="1.8" fill="#F472B6" transform="rotate(-24 24 54)"/>
+        <ellipse cx="142" cy="56" rx="3.2" ry="1.8" fill="#F9A8D4" transform="rotate(28 142 56)"/>
+        <ellipse cx="114" cy="44" rx="2.6" ry="1.5" fill="#F472B6" transform="rotate(-18 114 44)"/>
+        <ellipse cx="32" cy="84" rx="2.8" ry="1.5" fill="#F9A8D4" transform="rotate(22 32 84)"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#FBCFE8" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (bgId === 'bg_coral_palace') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#CFFAFE"/>
+        <polygon points="18,0 44,0 28,96 6,96" fill="#FFFFFF" opacity="0.32"/>
+        <polygon points="114,0 138,0 150,96 124,96" fill="#FFFFFF" opacity="0.28"/>
+        <path d="M26 106 L26 68 Q38 54 50 68 L50 106 Z" fill="#A5F3FC" opacity="0.85"/>
+        <path d="M110 106 L110 64 Q124 48 138 64 L138 106 Z" fill="#A5F3FC" opacity="0.85"/>
+        <path d="M0 104 Q80 96 160 104 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#FEF3C7"/>
+        <path d="M16 112 Q12 96 18 86 M16 102 Q24 94 24 88" fill="none" stroke="#FB7185" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M144 112 Q148 96 140 84 M144 102 Q136 95 135 90" fill="none" stroke="#C084FC" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="44" r="3.5" fill="#FFFFFF" opacity="0.7"/><circle cx="30" cy="30" r="2.2" fill="#FFFFFF" opacity="0.75"/>
+        <circle cx="136" cy="40" r="3.8" fill="#FFFFFF" opacity="0.7"/><circle cx="128" cy="24" r="2.2" fill="#FFFFFF" opacity="0.75"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#67E8F9" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (bgId === 'bg_aurora_snow') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#0F172A"/>
+        <path d="M4 42 Q44 14 86 30 Q124 44 156 18" fill="none" stroke="#34D399" stroke-width="10" stroke-linecap="round" opacity="0.42"/>
+        <path d="M6 52 Q52 24 98 40 Q130 50 156 28" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+        <path d="M10 34 Q60 12 110 26 Q136 34 154 16" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+        <ellipse cx="68" cy="62" rx="42" ry="36" fill="#38BDF8" opacity="0.22"/>
+        <polygon points="0,104 30,68 62,104" fill="#BAE6FD" opacity="0.55"/>
+        <polygon points="104,104 134,64 160,104" fill="#BAE6FD" opacity="0.55"/>
+        <path d="M0 104 Q48 94 104 104 Q134 110 160 100 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#E0F2FE"/>
+        <path d="M0 112 Q80 104 160 112 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#F0F9FF"/>
+        <circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="140" cy="20" r="1.6" fill="#FFFFFF"/>
+        <circle cx="120" cy="48" r="1.4" fill="#E0F2FE"/><circle cx="32" cy="56" r="1.5" fill="#FFFFFF"/>
+        <circle cx="146" cy="66" r="1.8" fill="#FFFFFF"/><circle cx="16" cy="74" r="1.4" fill="#E0F2FE"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (bgId === 'bg_detective_hq') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#FEF3C7"/>
+        <path d="M38 100 L38 42 Q68 12 98 42 L98 100 Z" fill="#DBEAFE" stroke="#B45309" stroke-width="2.2"/>
+        <line x1="68" y1="26" x2="68" y2="100" stroke="#D97706" stroke-width="1.4" opacity="0.6"/>
+        <line x1="38" y1="56" x2="98" y2="56" stroke="#D97706" stroke-width="1.4" opacity="0.6"/>
+        <rect x="8" y="26" width="24" height="72" rx="3" fill="#B45309" stroke="#78350F" stroke-width="1.4"/>
+        <rect x="11" y="31" width="5" height="14" fill="#EF4444"/><rect x="17" y="33" width="5" height="12" fill="#3B82F6"/><rect x="23" y="30" width="5" height="15" fill="#10B981"/>
+        <rect x="11" y="51" width="6" height="14" fill="#8B5CF6"/><rect x="18" y="53" width="5" height="12" fill="#F59E0B"/><rect x="24" y="50" width="5" height="15" fill="#EC4899"/>
+        <rect x="116" y="24" width="34" height="44" rx="3" fill="#D97706" stroke="#78350F" stroke-width="1.4"/>
+        <rect x="119" y="27" width="28" height="38" rx="2" fill="#FFFBEB"/>
+        <rect x="122" y="31" width="9" height="9" fill="#FEF08A"/><rect x="135" y="34" width="9" height="9" fill="#BAE6FD"/>
+        <rect x="126" y="49" width="10" height="9" fill="#FECDD3"/>
+        <line x1="126" y1="35" x2="139" y2="38" stroke="#EF4444" stroke-width="1.2"/>
+        <line x1="139" y1="38" x2="131" y2="53" stroke="#EF4444" stroke-width="1.2"/>
+        <path d="M0 100 L160 100 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#FDE68A"/>
+        <line x1="0" y1="100" x2="160" y2="100" stroke="#B45309" stroke-width="2"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#D97706" stroke-width="1.8"/>
+      </g>`;
+    }
+    return `<g>
+      <rect x="0" y="0" width="160" height="132" rx="14" fill="#E0F2FE"/>
+      <circle cx="134" cy="24" r="17" fill="#FEF08A" opacity="0.45"/>
+      <circle cx="134" cy="24" r="10" fill="#FDE047"/>
+      <g fill="#FFFFFF" opacity="0.92">
+        <ellipse cx="28" cy="26" rx="13" ry="7"/><ellipse cx="38" cy="28" rx="10" ry="6"/><ellipse cx="20" cy="29" rx="8" ry="5"/>
+        <ellipse cx="104" cy="34" rx="11" ry="5.5"/><ellipse cx="113" cy="36" rx="8" ry="4.5"/>
+      </g>
+      <path d="M0 98 Q42 82 88 94 Q128 104 160 88 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#BBF7D0"/>
+      <path d="M0 108 Q50 96 105 108 Q138 114 160 104 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#86EFAC"/>
+      <circle cx="22" cy="116" r="2.5" fill="#FFFFFF"/><circle cx="22" cy="116" r="1.1" fill="#FACC15"/>
+      <circle cx="142" cy="114" r="2.5" fill="#FBCFE8"/><circle cx="142" cy="114" r="1.1" fill="#FACC15"/>
+      <circle cx="118" cy="120" r="2" fill="#FEF08A"/>
+      <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#BAE6FD" stroke-width="1.5"/>
+    </g>`;
+  }
+
+  function renderOutfitDetailSvg(outfitId) {
+    if (outfitId === 'outfit_sailor') {
+      return `<g>
+        <polygon points="56,82 68,87 56,92" fill="#F472B6" stroke="#BE185D" stroke-width="1.2"/>
+        <polygon points="80,82 68,87 80,92" fill="#F472B6" stroke="#BE185D" stroke-width="1.2"/>
+        <circle cx="68" cy="87" r="3" fill="#EC4899" stroke="#BE185D" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_labcoat') {
+      return `<g>
+        <rect x="74" y="94" width="10" height="10" rx="2" fill="#E0F2FE" stroke="#06B6D4" stroke-width="1.2"/>
+        <rect x="76" y="89" width="2.5" height="7" rx="1" fill="#22D3EE"/>
+        <rect x="80" y="90" width="2.5" height="6" rx="1" fill="#F472B6"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_mermaid') {
+      return `<g>
+        <path d="M54 88 Q61 80 68 88 Q75 80 82 88" fill="none" stroke="#A5F3FC" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="60" cy="106" r="2" fill="#FEF08A"/><circle cx="76" cy="108" r="2" fill="#A5F3FC"/>
+      </g>`;
+    }
+    return '';
+  }
+
   function renderPetSvg(petId) {
     if (petId === 'pet_snake') {
       return `<g transform="translate(110,82)">
@@ -459,6 +673,70 @@
         <circle cx="19" cy="25" r="2.2" fill="#0F172A"/><circle cx="27" cy="25" r="2.2" fill="#0F172A"/>
       </g>`;
     }
+    if (petId === 'pet_bunny') {
+      return `<g transform="translate(110,76)">
+        <ellipse cx="22" cy="46" rx="15" ry="4.5" fill="rgba(15,23,42,0.12)"/>
+        <ellipse cx="15" cy="14" rx="4.5" ry="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" transform="rotate(-8 15 14)"/>
+        <ellipse cx="15" cy="15" rx="2.2" ry="8" fill="#FBCFE8" transform="rotate(-8 15 15)"/>
+        <ellipse cx="29" cy="14" rx="4.5" ry="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" transform="rotate(8 29 14)"/>
+        <ellipse cx="29" cy="15" rx="2.2" ry="8" fill="#FBCFE8" transform="rotate(8 29 15)"/>
+        <circle cx="35" cy="38" r="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <ellipse cx="22" cy="34" rx="13" ry="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+        <path d="M20 25 A3 3 0 1 0 24 28 A2.3 2.3 0 1 1 20 25 Z" fill="#FACC15"/>
+        <circle cx="17" cy="32" r="2.2" fill="#1E293B"/><circle cx="27" cy="32" r="2.2" fill="#1E293B"/>
+        <circle cx="16.4" cy="31.2" r="0.8" fill="#FFFFFF"/><circle cx="26.4" cy="31.2" r="0.8" fill="#FFFFFF"/>
+        <circle cx="13" cy="36" r="2" fill="#FDA4AF" opacity="0.8"/><circle cx="31" cy="36" r="2" fill="#FDA4AF" opacity="0.8"/>
+        <path d="M20 36 Q22 38 24 36" stroke="#F472B6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>`;
+    }
+    if (petId === 'pet_owl') {
+      return `<g transform="translate(110,76)">
+        <ellipse cx="22" cy="46" rx="15" ry="4.5" fill="rgba(15,23,42,0.12)"/>
+        <ellipse cx="22" cy="31" rx="14" ry="15" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+        <ellipse cx="22" cy="35" rx="9" ry="10" fill="#FEF3C7"/>
+        <polygon points="11,20 9,12 17,17" fill="#B45309" stroke="#78350F" stroke-width="1.6"/>
+        <polygon points="33,20 35,12 27,17" fill="#B45309" stroke="#78350F" stroke-width="1.6"/>
+        <polygon points="11,13 22,8 33,13 22,18" fill="#1E293B" stroke="#0F172A" stroke-width="1.2"/>
+        <line x1="31" y1="13" x2="34" y2="21" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="16.5" cy="27" r="4.5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+        <circle cx="27.5" cy="27" r="4.5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+        <line x1="21" y1="27" x2="23" y2="27" stroke="#F59E0B" stroke-width="1.6"/>
+        <circle cx="16.5" cy="27" r="2" fill="#0F172A"/><circle cx="27.5" cy="27" r="2" fill="#0F172A"/>
+        <polygon points="20,31 24,31 22,35" fill="#F59E0B"/>
+      </g>`;
+    }
+    if (petId === 'pet_butterfly') {
+      return `<g transform="translate(106,72)">
+        <ellipse cx="26" cy="50" rx="14" ry="4" fill="rgba(15,23,42,0.10)"/>
+        <ellipse cx="13" cy="22" rx="12" ry="9" fill="#F472B6" stroke="#BE185D" stroke-width="1.6" transform="rotate(-22 13 22)"/>
+        <ellipse cx="39" cy="22" rx="12" ry="9" fill="#F472B6" stroke="#BE185D" stroke-width="1.6" transform="rotate(22 39 22)"/>
+        <ellipse cx="16" cy="34" rx="9" ry="7" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" transform="rotate(18 16 34)"/>
+        <ellipse cx="36" cy="34" rx="9" ry="7" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5" transform="rotate(-18 36 34)"/>
+        <circle cx="11" cy="20" r="3" fill="#FEF08A"/><circle cx="41" cy="20" r="3" fill="#FEF08A"/>
+        <circle cx="16" cy="35" r="2.2" fill="#E0F2FE"/><circle cx="36" cy="35" r="2.2" fill="#E0F2FE"/>
+        <ellipse cx="26" cy="29" rx="5.5" ry="11" fill="#A855F7" stroke="#6B21A8" stroke-width="1.6"/>
+        <circle cx="26" cy="20" r="6" fill="#F5D0FE" stroke="#7E22CE" stroke-width="1.6"/>
+        <circle cx="24" cy="19.5" r="1.4" fill="#1E293B"/><circle cx="28" cy="19.5" r="1.4" fill="#1E293B"/>
+        <path d="M23 14 Q19 7 16 8 M29 14 Q33 7 36 8" fill="none" stroke="#7E22CE" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="16" cy="8" r="1.8" fill="#FDE047"/><circle cx="36" cy="8" r="1.8" fill="#FDE047"/>
+      </g>`;
+    }
+    if (petId === 'pet_unicorn') {
+      return `<g transform="translate(106,74)">
+        <ellipse cx="25" cy="48" rx="17" ry="4.5" fill="rgba(15,23,42,0.12)"/>
+        <path d="M35 32 Q46 28 43 38 Q46 44 36 42" fill="#C084FC" stroke="#7E22CE" stroke-width="1.4"/>
+        <path d="M36 35 Q43 33 41 40" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="25" cy="35" rx="13" ry="9.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+        <rect x="16" y="40" width="4" height="8" rx="1.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+        <rect x="29" y="40" width="4" height="8" rx="1.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+        <circle cx="18" cy="23" r="9.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+        <path d="M21 15 Q29 14 28 24 Q24 20 22 26" fill="#F472B6" stroke="#DB2777" stroke-width="1.3"/>
+        <path d="M23 19 Q29 20 27 28" fill="none" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="15,15 11,3 20,13" fill="#FACC15" stroke="#D97706" stroke-width="1.4"/>
+        <circle cx="14.5" cy="22.5" r="2.1" fill="#1E293B"/><circle cx="14" cy="21.8" r="0.7" fill="#FFFFFF"/>
+        <circle cx="11.5" cy="26" r="1.8" fill="#FDA4AF" opacity="0.85"/>
+      </g>`;
+    }
     return '';
   }
 
@@ -512,6 +790,31 @@
         <path d="M18 22 L34 8 L24 22 L30 18 L18 25 Z" fill="#FEF08A" stroke="#D97706" stroke-width="1.6"/>
         <polygon points="-18,24 -14,6 0,2 14,6 18,24" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
         <circle cx="0" cy="14" r="3.6" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (hatId === 'hat_beret') {
+      return `<g transform="translate(68,12)">
+        <path d="M-24 20 Q-26 4 0 4 Q26 4 24 20 Q0 24 -24 20 Z" fill="#E11D48" stroke="#881337" stroke-width="2"/>
+        <path d="M-21 19 Q0 23 21 19" fill="none" stroke="#881337" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M0 4 Q2 -2 5 0" fill="none" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="11,10 12.5,13.5 16,13.5 13.2,15.5 14.2,19 11,17 7.8,19 8.8,15.5 6,13.5 9.5,13.5" fill="#FDE047"/>
+      </g>`;
+    }
+    if (hatId === 'hat_starclip') {
+      return `<g transform="translate(68,26)">
+        <polygon points="-18,0 -16,5 -11,5 -15,8 -13.5,13 -18,10 -22.5,13 -21,8 -25,5 -20,5" fill="#FDE047" stroke="#D97706" stroke-width="1.3"/>
+        <polygon points="18,0 20,5 25,5 21,8 22.5,13 18,10 13.5,13 15,8 11,5 16,5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.3"/>
+        <circle cx="-18" cy="6.5" r="1.8" fill="#FFFFFF"/><circle cx="18" cy="6.5" r="1.8" fill="#FFFFFF"/>
+      </g>`;
+    }
+    if (hatId === 'hat_butterfly') {
+      return `<g transform="translate(68,8)">
+        <path d="M-22 24 A22 18 0 0 1 22 24" fill="none" stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="-20" cy="14" rx="10" ry="6.5" fill="#F472B6" stroke="#BE185D" stroke-width="1.4" transform="rotate(-28 -20 14)"/>
+        <ellipse cx="20" cy="14" rx="10" ry="6.5" fill="#F472B6" stroke="#BE185D" stroke-width="1.4" transform="rotate(28 20 14)"/>
+        <ellipse cx="-14" cy="22" rx="7" ry="4.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.3" transform="rotate(16 -14 22)"/>
+        <ellipse cx="14" cy="22" rx="7" ry="4.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.3" transform="rotate(-16 14 22)"/>
+        <polygon points="0,6 4,13 0,18 -4,13" fill="#FEF08A" stroke="#D97706" stroke-width="1.3"/>
       </g>`;
     }
     return '';
@@ -578,6 +881,31 @@
         <circle cx="9" cy="69" r="3.2" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
       </g>`;
     }
+    if (wpId === 'wp_telescope') {
+      return `<g transform="translate(14,42) rotate(-18)">
+        <line x1="10" y1="26" x2="10" y2="68" stroke="#4338CA" stroke-width="4.2" stroke-linecap="round"/>
+        <rect x="4" y="6" width="12" height="22" rx="3" fill="#312E81" stroke="#FACC15" stroke-width="1.8"/>
+        <rect x="3" y="4" width="14" height="5" rx="2" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
+        <ellipse cx="10" cy="4" rx="5.5" ry="2" fill="#38BDF8"/>
+        <circle cx="10" cy="-3" r="2.2" fill="#FDE047"/><circle cx="3" cy="0" r="1.4" fill="#FEF08A"/><circle cx="17" cy="0" r="1.4" fill="#38BDF8"/>
+      </g>`;
+    }
+    if (wpId === 'wp_twinblade') {
+      return `<g transform="translate(12,42)">
+        <g transform="rotate(-22 14 34)">
+          <polygon points="14,0 18,12 16,46 12,46 10,12" fill="#38BDF8" stroke="#0369A1" stroke-width="1.6"/>
+          <line x1="14" y1="6" x2="14" y2="42" stroke="#FEF08A" stroke-width="1.8"/>
+          <rect x="8" y="45" width="12" height="4" rx="1.5" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
+          <rect x="12.5" y="49" width="3" height="10" rx="1" fill="#1E293B"/>
+        </g>
+        <g transform="rotate(16 14 34)">
+          <polygon points="14,2 18,14 16,46 12,46 10,14" fill="#FDE047" stroke="#D97706" stroke-width="1.6"/>
+          <line x1="14" y1="8" x2="14" y2="42" stroke="#FFFFFF" stroke-width="1.6"/>
+          <rect x="8" y="45" width="12" height="4" rx="1.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2"/>
+          <rect x="12.5" y="49" width="3" height="10" rx="1" fill="#1E293B"/>
+        </g>
+      </g>`;
+    }
     return '';
   }
 
@@ -589,12 +917,14 @@
       ? `<path d="M42 78 L28 118 Q68 126 108 118 L94 78 Z" fill="${outfit.cape}" opacity="0.9"/>`
       : '';
     return `<svg viewBox="0 0 160 132" width="${sz}" height="${Math.round(sz * 132 / 160)}" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
-      <ellipse cx="68" cy="122" rx="34" ry="7" fill="rgba(15,23,42,0.12)"/>
+      ${renderBgSvg(eq.bg)}
+      <ellipse cx="68" cy="122" rx="34" ry="7" fill="rgba(15,23,42,0.16)"/>
       ${capeSvg}
       <ellipse cx="68" cy="56" rx="28" ry="26" fill="#451A03"/>
       <path d="M46 76 Q68 70 90 76 L96 116 Q68 122 40 116 Z" fill="${outfit.color}" stroke="#1E293B" stroke-width="2.2"/>
       <path d="M56 76 L68 92 L80 76" fill="none" stroke="${outfit.trim}" stroke-width="3.2" stroke-linecap="round"/>
       <circle cx="68" cy="96" r="4" fill="${outfit.trim}"/>
+      ${renderOutfitDetailSvg(outfit.id)}
       <circle cx="68" cy="52" r="23" fill="#FFEDD5" stroke="#1E293B" stroke-width="2.2"/>
       <path d="M45 48 Q52 28 68 30 Q84 28 91 48 Q82 39 74 44 Q68 37 62 44 Q54 39 45 48 Z" fill="#451A03"/>
       <circle cx="59" cy="54" r="3" fill="#1E293B"/><circle cx="77" cy="54" r="3" fill="#1E293B"/>
@@ -636,7 +966,7 @@
         <circle cx="46" cy="50" r="6" fill="#FEF08A"/><circle cx="74" cy="50" r="6" fill="#FEF08A"/>
         <circle cx="46" cy="50" r="2.5" fill="#0F172A"/><circle cx="74" cy="50" r="2.5" fill="#0F172A"/>
         <text x="60" y="72" font-size="14" font-weight="bold" text-anchor="middle" fill="#FFFFFF">?!?</text>`;
-    } else {
+    } else if (boss.id === 'boss_blackdragon') {
       body = `<polygon points="24,60 4,24 38,44" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.2"/>
         <polygon points="96,60 116,24 82,44" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.2"/>
         <circle cx="60" cy="58" r="30" fill="${c}" stroke="#FACC15" stroke-width="3"/>
@@ -644,6 +974,28 @@
         <polygon points="80,34 88,14 68,30" fill="#FACC15" stroke="#B45309" stroke-width="1.8"/>
         <polygon points="42,52 54,56 44,60" fill="#EF4444"/><polygon points="78,52 66,56 76,60" fill="#EF4444"/>
         <path d="M46 72 L52 68 L60 74 L68 68 L74 72" fill="none" stroke="#FACC15" stroke-width="2.6"/>`;
+    } else if (boss.id === 'boss_twins') {
+      body = `<ellipse cx="60" cy="56" rx="48" ry="16" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,3" opacity="0.8"/>
+        <circle cx="36" cy="54" r="21" fill="#312E81" stroke="#FACC15" stroke-width="2.6"/>
+        <polygon points="24,35 30,22 36,31 42,22 48,35" fill="#FACC15" stroke="#B45309" stroke-width="1.4"/>
+        <circle cx="30" cy="52" r="3.5" fill="#FDE047"/><circle cx="42" cy="52" r="3.5" fill="#FDE047"/>
+        <circle cx="84" cy="54" r="21" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2.6"/>
+        <path d="M78 24 A9 9 0 1 0 90 34 A7 7 0 1 1 78 24 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2"/>
+        <circle cx="78" cy="52" r="3.5" fill="#38BDF8"/><circle cx="90" cy="52" r="3.5" fill="#38BDF8"/>
+        <polygon points="60,42 65,54 60,66 55,54" fill="#FEF08A" stroke="#D97706" stroke-width="1.5"/>`;
+    } else {
+      body = `<circle cx="60" cy="54" r="38" fill="#FEF08A" opacity="0.25"/>
+        <polygon points="26,56 4,18 38,38 14,54 34,64" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+        <polygon points="94,56 116,18 82,38 106,54 86,64" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+        <polygon points="26,58 10,34 36,48" fill="#8B5CF6" opacity="0.85"/>
+        <polygon points="94,58 110,34 84,48" fill="#38BDF8" opacity="0.85"/>
+        <circle cx="60" cy="56" r="28" fill="#F59E0B" stroke="#7C3AED" stroke-width="3"/>
+        <polygon points="42,32 46,14 55,26 60,10 65,26 74,14 78,32" fill="#FEF08A" stroke="#B45309" stroke-width="1.8"/>
+        <circle cx="60" cy="24" r="3.2" fill="#38BDF8"/>
+        <polygon points="43,50 55,54 45,58" fill="#7C3AED"/><polygon points="77,50 65,54 75,58" fill="#7C3AED"/>
+        <circle cx="48" cy="54" r="1.8" fill="#FEF08A"/><circle cx="72" cy="54" r="1.8" fill="#FEF08A"/>
+        <rect x="45" y="66" width="30" height="14" rx="5" fill="#FEF9C3" stroke="#B45309" stroke-width="1.5"/>
+        <text x="60" y="77" font-size="11" font-weight="bold" text-anchor="middle" fill="#7C3AED">100</text>`;
     }
     return `<svg viewBox="0 0 120 104" width="112" height="98" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
       <ellipse cx="60" cy="95" rx="36" ry="6" fill="rgba(15,23,42,0.16)"/>
@@ -832,6 +1184,161 @@
     if (homeDetBtn) homeDetBtn.textContent = `🕵️‍♀️ 偵探所（🔎x${rpg.tickets}・${solvedCount}/${totalCases}）`;
     const homeArenaBtn = document.getElementById('btn-home-arena');
     if (homeArenaBtn) homeArenaBtn.textContent = `⚔️ 魔王競技場（x${rpg.bossTickets}）`;
+    renderDailyQuests(progress);
+  }
+
+  // ================= 📋 DAILY STUDY QUESTS & 🏆 TROPHY CODEX =================
+  function getDailyQuestStatus(progress) {
+    const tKey = getTodayKey();
+    const rpg = ensureRpgState(progress);
+    const today = (progress && progress.daily && progress.daily[tKey]) || { answered: 0, mastered: 0 };
+    const answered = Math.max(0, Number(today.answered) || 0);
+    const mastered = Math.max(0, Number(today.mastered) || 0);
+    const hist = (progress && Array.isArray(progress.history)) ? progress.history : [];
+    const highExams = hist.filter((h) => {
+      if (!h || typeof h !== 'object') return false;
+      const hKey = h.dateKey || formatDateKey(h.at);
+      return hKey === tKey && (Number(h.total) || 0) >= 5 && (Number(h.score) || 0) >= 90;
+    }).length;
+    const claimedSet = new Set((rpg && rpg.dailyClaims && rpg.dailyClaims[tKey]) || []);
+
+    const quests = DAILY_QUESTS.map((q) => {
+      let done = false;
+      let progressText = '';
+      if (q.id === 'dq_15') {
+        done = answered >= 15;
+        progressText = `${Math.min(15, answered)}/15題`;
+      } else if (q.id === 'dq_high') {
+        done = highExams >= 1;
+        progressText = `${Math.min(1, highExams)}/1場`;
+      } else if (q.id === 'dq_master') {
+        done = mastered >= 2 || answered >= 35;
+        if (mastered >= 2) progressText = '2/2錯題';
+        else if (answered >= 35) progressText = '35/35題';
+        else progressText = mastered > 0 ? `錯題${mastered}/2` : `${Math.min(35, answered)}/35題`;
+      }
+      const claimed = claimedSet.has(q.id);
+      return Object.assign({}, q, { done, claimed, claimable: done && !claimed, progressText });
+    });
+
+    return {
+      dateKey: tKey,
+      answered,
+      mastered,
+      highExams,
+      quests,
+      claimableCount: quests.filter((x) => x.claimable).length,
+      claimedCount: quests.filter((x) => x.claimed).length,
+      doneCount: quests.filter((x) => x.done).length
+    };
+  }
+
+  function claimDailyQuest(qId) {
+    if (isFocusMode()) return false;
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    if (!progress) return false;
+    const rpg = ensureRpgState(progress);
+    const st = getDailyQuestStatus(progress);
+    const q = st.quests.find((x) => x.id === qId);
+    if (!q || !q.claimable) return false;
+
+    const list = Array.isArray(rpg.dailyClaims[st.dateKey]) ? rpg.dailyClaims[st.dateKey] : [];
+    if (!list.includes(q.id)) list.push(q.id);
+    rpg.dailyClaims[st.dateKey] = list;
+    rpg.dailyClaims = pruneDailyClaims(rpg.dailyClaims);
+
+    rpg.coins += q.coins;
+    if (q.bossTickets) rpg.bossTickets = (Number(rpg.bossTickets) || 0) + q.bossTickets;
+    if (q.tickets) rpg.tickets = (Number(rpg.tickets) || 0) + q.tickets;
+    rpg.updatedAt = Date.now();
+
+    if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
+    if (window.App && typeof window.App.playFanfare === 'function') window.App.playFanfare();
+    showToast(`📋 每日任務【${q.title}】達標！領取 ${q.rewardText}！`, 'levelup');
+    return true;
+  }
+
+  function renderDailyQuests(progress) {
+    const host = document.getElementById('daily-quest-strip');
+    if (!host || !progress) return;
+    const st = getDailyQuestStatus(progress);
+    const focus = isFocusMode();
+
+    host.innerHTML = st.quests.map((q) => {
+      if (focus) {
+        return `<div class="dq-pill is-focus ${q.done ? 'is-done' : ''}" title="${escapeHtml(q.shortLabel)}">
+          <span class="dq-title">${q.done ? '✓' : '○'} ${escapeHtml(q.title)}</span>
+          <span class="dq-meta">${escapeHtml(q.progressText)}</span>
+        </div>`;
+      }
+      if (q.claimed) {
+        return `<div class="dq-pill is-claimed" title="${escapeHtml(q.shortLabel)}（今日已領獎）">
+          <span class="dq-title">✅ ${escapeHtml(q.title)}</span>
+          <span class="dq-meta">已領 ${escapeHtml(q.rewardText)}</span>
+        </div>`;
+      }
+      if (q.claimable) {
+        return `<button type="button" class="dq-pill is-ready" onclick="LucyRPG.claimDailyQuest('${q.id}')" title="點我領取 ${escapeHtml(q.rewardText)}">
+          <span class="dq-title">🎁 ${escapeHtml(q.title)}</span>
+          <span class="dq-meta dq-reward">點領 ${escapeHtml(q.rewardText)}</span>
+        </button>`;
+      }
+      return `<div class="dq-pill is-pending" title="${escapeHtml(q.shortLabel)} → 獎 ${escapeHtml(q.rewardText)}">
+        <span class="dq-title">${escapeHtml(q.title)}・${escapeHtml(q.progressText)}</span>
+        <span class="dq-meta dq-reward">${escapeHtml(q.rewardText)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function getTrophyCodexSummary(rpg) {
+    const allGearIds = Object.values(CATALOG).reduce((acc, list) => acc.concat(list.map((x) => x.id)), []);
+    const ownedSet = new Set(rpg.owned || []);
+    const ownedCount = allGearIds.filter((id) => ownedSet.has(id)).length;
+    const totalGear = allGearIds.length;
+    const totalCases = getAllCases().length || 16;
+    const solvedCount = (rpg.solvedCases || []).length;
+    const clearedSet = new Set(rpg.bossCleared || []);
+    const bossBadges = BOSS_ROSTER.map((b) => ({
+      id: b.id, name: b.name, label: b.firstClearDrop.label, cleared: clearedSet.has(b.id)
+    }));
+    const milestones = ACHIEVEMENT_GEAR.slice().sort((a, b) => a.cases - b.cases).map((g) => ({
+      cases: g.cases, id: g.id, name: g.name,
+      unlocked: solvedCount >= g.cases || ownedSet.has(g.id),
+      remain: Math.max(0, g.cases - solvedCount)
+    }));
+    const nextMilestone = milestones.find((m) => !m.unlocked) || null;
+    return {
+      ownedCount, totalGear, solvedCount, totalCases,
+      bossClearedCount: bossBadges.filter((b) => b.cleared).length,
+      bossTotal: bossBadges.length,
+      bossBadges, milestones, nextMilestone
+    };
+  }
+
+  function renderTrophyCodexHtml(rpg) {
+    const c = getTrophyCodexSummary(rpg);
+    const bossWall = c.bossBadges.map((b) =>
+      `<span class="trophy-chip ${b.cleared ? 'is-earned' : 'is-locked'}">${b.cleared ? escapeHtml(b.label) : '🔒 ' + escapeHtml(b.label)}</span>`
+    ).join('');
+    const gearTrack = c.milestones.map((m) =>
+      `<span class="trophy-chip ${m.unlocked ? 'is-earned' : 'is-locked'}">${m.unlocked ? '✅' : `🔒破${m.cases}案`} ${escapeHtml(m.name)}</span>`
+    ).join('');
+    const nextHint = c.nextMilestone
+      ? `距離下件隱藏限定裝【${escapeHtml(c.nextMilestone.name)}】還差 <strong>${c.nextMilestone.remain} 案</strong>（目前 ${c.solvedCount}/${c.nextMilestone.cases}）`
+      : '👑 全部隱藏限定裝（3/6/10/12案）已全數收集達成！';
+
+    return `
+      <details class="trophy-codex">
+        <summary class="trophy-summary">
+          <span>🏆 榮譽勳章＆魔王圖鑑</span>
+          <span class="trophy-kpis">🎒 裝備 ${c.ownedCount}/${c.totalGear} ｜ 🔎 破案 ${c.solvedCount}/${c.totalCases} ｜ ⚔️ 首殺稱號 ${c.bossClearedCount}/${c.bossTotal}</span>
+        </summary>
+        <div class="trophy-body">
+          <div class="trophy-row"><span class="trophy-lbl">👑 魔王首殺稱號牆：</span>${bossWall}</div>
+          <div class="trophy-row"><span class="trophy-lbl">🎁 隱藏限定裝進度：</span>${gearTrack}</div>
+          <div class="muted" style="font-size:0.78rem;margin-top:4px;">${nextHint}</div>
+        </div>
+      </details>`;
   }
 
   // ================= SHOP + ⭐ STAR UPGRADES =================
@@ -1027,6 +1534,7 @@
           <span class="pill pill-unit">已擊破 ${rpg.bossCleared.length} / ${BOSS_ROSTER.length} 階魔王</span>
         </div>
         <div class="muted" style="margin-top:6px;">考打分離規則：每完成 1 份 ≥80 分考卷（5題以上）自動存 +1 張討伐券（「👹 素養魔王專攻」或 40 題大考存 +2 張）！討伐券無法用金幣購買。</div>
+        ${renderTrophyCodexHtml(rpg)}
       `;
     }
 
@@ -1349,7 +1857,7 @@
       const nextGear = ACHIEVEMENT_GEAR.find((g) => solvedCount < g.cases);
       const nextTip = nextGear
         ? `🎯 再破 <strong>${nextGear.cases - solvedCount} 案</strong>免費領限定裝備「${escapeHtml(nextGear.name)}」！`
-        : '👑 隱藏神探三件套全數解鎖！快挑戰 2~3 張券的高難度密室重案！';
+        : '👑 隱藏神探四件套（含皇家偵探總部背景）全數解鎖！快挑戰高難度密室重案！';
       statusEl.innerHTML = `
         <div class="det-stat-top">
           <span class="rpg-lv-pill">${escapeHtml(rankTitle)}</span>
@@ -1649,6 +2157,7 @@
     CATALOG,
     BOSS_ROSTER,
     ACHIEVEMENT_GEAR,
+    DAILY_QUESTS,
     STAR_COSTS,
     TICKET_PRICE,
     init,
@@ -1661,7 +2170,13 @@
     getDetectiveRank,
     getStarLevel,
     computeHeroStats,
+    getDailyQuestStatus,
+    claimDailyQuest,
+    renderDailyQuests,
+    getTrophyCodexSummary,
+    renderTrophyCodexHtml,
     renderAvatarSvg,
+    renderBossSvg,
     renderHomeBar,
     awardQuestion,
     awardSessionBonus,
