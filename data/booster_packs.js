@@ -2408,3 +2408,1298 @@ window.EXAM_BOOSTER_PACKS.push({
     ]
   }
 });
+
+window.EXAM_BOOSTER_PACKS.push({
+  packId: 'P04',
+  title: '考前聽力拼字＋國語閱讀＋五科視覺圖表大強化包（40 題）',
+  shortTitle: 'P04 聽力圖表強化包',
+  date: '2027-01-02',
+  desc: '考前 9 天壓軸補強包！直擊 ESL 40 分鐘聽力大考（6 題純聽力迷你對話公告＋7 題高危未測拼字聽寫＋5 題全新閱讀與長母音）、國語 L8/L12 跨課對讀與標點修辭改錯（10 題）、以及數學／社會／自然 12 題全自包含視覺圖解 SVG！',
+  items: {
+english: [
+      {
+        id: 'p04-eng-001',
+        unit: 'U5_FR_GR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力公告',
+        concept: '聽力短文公告理解（Friday / planet vs plane / flight）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Good morning, everyone. Our school science club will meet on Friday afternoon to watch a video about a new planet. Please note that the plane model contest is next week, not this Friday.',
+        prompt: '🎧 Listening Announcement: Listen carefully to the school announcement. What will the science club do on Friday afternoon?',
+        options: [
+          'Take a flight to visit a museum',
+          'Join a plane model contest',
+          'Watch a video about a new planet',
+          'Ride a train to the playground'
+        ],
+        answer: 2,
+        explanation: '廣播說明本週五（Friday）下午科學社要看新行星的影片（Watch a video about a new planet），不是搭航班（flight），也不是這週五辦飛機模型賽（plane model contest 在下週）！注意辨別 planet（行星）與 plane（飛機）的尾音！'
+      },
+      {
+        id: 'p04-eng-002',
+        unit: 'U6_PR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力對話',
+        concept: '聽力情境對話理解（price vs prize / present / pretty）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Girl: Wow, look at this pretty backpack! What is the price? Boy: It costs five hundred dollars, and if you win our school art game, you can get one as your first prize!',
+        prompt: '🎧 Listening Dialogue: Listen to the two students talking. How can the girl get the backpack without paying the price?',
+        options: [
+          'By asking the boy to print a free ticket',
+          'By winning first prize in the school art game',
+          'By bringing a birthday present to class',
+          'By pressing a button on the wall'
+        ],
+        answer: 1,
+        explanation: '對話中男生說背包價格（price）是五百元，但如果贏得學校美術比賽，就能把它當作頭獎帶回家（winning first prize in the school art game）！小心區分 price（價格，字尾 /s/）與 prize（獎品，字尾 /z/）！'
+      },
+      {
+        id: 'p04-eng-003',
+        unit: 'U4_BR_CR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力對話',
+        concept: '聽力情境對話理解（crowd vs crown / dress / clap）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Boy: Can you see the queen on the stage? Girl: Yes! She is wearing a bright yellow dress and a gold crown. A huge crowd is standing near the stage to clap for her.',
+        prompt: '🎧 Listening Dialogue: Listen carefully to the dialogue. What is the queen wearing on her head?',
+        options: [
+          'A white blouse',
+          'A huge crowd',
+          'A crazy cloud',
+          'A gold crown'
+        ],
+        answer: 3,
+        explanation: '女生說皇后穿著亮黃色洋裝（yellow dress）、頭戴金色皇冠（a gold crown），而一大群人（a huge crowd）站在舞臺旁為她鼓掌（clap）！聽力要聽清楚尾音 /n/（crown 皇冠）與 /d/（crowd 人群）！'
+      },
+      {
+        id: 'p04-eng-004',
+        unit: 'U2_FL_GL',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力公告',
+        concept: '聽力露營廣播理解（breeze vs freeze / slippers / flashlight）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Attention, campers! A cool breeze is blowing now, but tonight the mountain air will get so cold that the lake might freeze. Please keep your warm slippers inside your tent and bring a flashlight before dark.',
+        prompt: '🎧 Listening Announcement: Listen carefully to the camp leader. What two things should the campers have ready for tonight?',
+        options: [
+          'Warm slippers inside the tent and a flashlight',
+          'A glass of cold water and a wooden block',
+          'A broom and a paper plate',
+          'A yellow slide and a big drum'
+        ],
+        answer: 0,
+        explanation: '營隊廣播提醒：現在雖只吹涼爽微風（cool breeze），但今晚會冷到湖水可能結冰（freeze），因此要在帳篷內放好保暖拖鞋（warm slippers）並準備手電筒（flashlight）！注意辨別 breeze（br-）與 freeze（fr-）！'
+      },
+      {
+        id: 'p04-eng-005',
+        unit: 'U7_DR_TR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力公告',
+        concept: '聽力比賽公告理解（track / Friday / trip 多義）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Teacher: Good afternoon, class! Our running race on the school track will start at nine o\'clock on Friday. Remember to drink plenty of water and tie your shoes so you do not trip!',
+        prompt: '🎧 Listening Announcement: Listen to the teacher. Where will the running race take place, and why should students tie their shoes?',
+        options: [
+          'On a fast train, so they can go on a field trip',
+          'Under a tall tree, so their socks stay dry',
+          'On the school track, so they do not trip',
+          'On a snowy slope, so they can slide faster'
+        ],
+        answer: 2,
+        explanation: '老師宣布週五（Friday）九點的跑步比賽在學校跑道（on the school track）舉行，並提醒大家綁緊鞋帶以免絆倒（so they do not trip）！同時考驗 track（跑道）vs train（火車）以及 trip 的動詞義「絆倒」！'
+      },
+      {
+        id: 'p04-eng-006',
+        unit: 'U2_FL_GL',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '聽力對話',
+        concept: '聽力情境對話理解（flight vs flat / climb / close / cloud）',
+        conceptGroup: 'eng-listen',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'Mom: Hurry up, Mia! Our flight to Japan leaves at eight o\'clock, and our plane will climb high above the white clouds. Mia: Okay, Mom! Let me close the bedroom window and grab my small bag.',
+        prompt: '🎧 Listening Dialogue: Listen carefully to Mom and Mia. What are they getting ready to do?',
+        options: [
+          'Fix a flat bike tire before going to the park',
+          'Catch their eight o\'clock flight to Japan',
+          'Climb a tall tree behind their house',
+          'Clean the classroom windows together'
+        ],
+        answer: 1,
+        explanation: '媽媽說去日本的航班（flight to Japan）八點出發，飛機（plane）會爬升（climb）到白雲上方，所以兩人正準備去趕八點的班機（Catch their eight o\'clock flight to Japan）！別把 flight（航班）誤聽成 flat（漏氣的／平坦的）！'
+      },
+      {
+        id: 'p04-eng-007',
+        unit: 'U4_BR_CR',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（crowd 人群）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'crowd. A huge crowd gathered to cheer at the concert. crowd.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nA huge ___ gathered to cheer at the concert.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['crowd'],
+        explanation: '正確拼法是 c-r-o-w-d（crowd，人群），由 cr- 開頭、字尾是 /d/ 音！小心不要拼成字尾 /n/ 的 crown（皇冠）！'
+      },
+      {
+        id: 'p04-eng-008',
+        unit: 'U4_BR_CR',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（crown 皇冠）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'crown. The princess wore a shiny gold crown on her head. crown.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nThe princess wore a shiny gold ___ on her head.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['crown'],
+        explanation: '正確拼法是 c-r-o-w-n（crown，皇冠），字尾是 n（/n/ 音），與 frown（皺眉）押韻！注意別和字尾 d 的 crowd（人群）混淆！'
+      },
+      {
+        id: 'p04-eng-009',
+        unit: 'U6_PR',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（price 價格）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'price. Please check the price tag before you buy the book. price.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nPlease check the ___ tag before you buy the book.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['price'],
+        explanation: '正確拼法是 p-r-i-c-e（price，價格），字尾 -ce 發無聲 /s/ 音！千萬別誤拼成字尾發 /z/ 音的 prize（獎品）！'
+      },
+      {
+        id: 'p04-eng-010',
+        unit: 'U3_PL_SL',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（slice 薄片）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'slice. May I have a slice of warm pizza for lunch? slice.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nMay I have a ___ of warm pizza for lunch?',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['slice'],
+        explanation: '正確拼法是 s-l-i-c-e（slice，薄片／一片），字尾是 -ce 發 /s/ 音，跟 price 押韻！小心別跟字尾 -de 的 slide（溜滑梯）拼混！'
+      },
+      {
+        id: 'p04-eng-011',
+        unit: 'U3_PL_SL',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（planet 行星）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'planet. Mars is a red planet far out in space. planet.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nMars is a red ___ far out in space.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['planet'],
+        explanation: '正確拼法是 p-l-a-n-e-t（planet，行星），共六個字母、兩個音節！注意不要漏寫字尾 t 拼成 plane（飛機），也別寫成 plant（植物）！'
+      },
+      {
+        id: 'p04-eng-012',
+        unit: 'U5_FR_GR',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（freeze 結冰）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'freeze. When winter nights get super cold, pond water will freeze into ice. freeze.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nWhen winter nights get super cold, pond water will ___ into ice.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['freeze'],
+        explanation: '正確拼法是 f-r-e-e-z-e（freeze，結冰／冷凍），雙寫 ee 後接 ze（字尾 e 不發音），與 breeze（微風）完美押韻！'
+      },
+      {
+        id: 'p04-eng-013',
+        unit: 'U5_FR_GR',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '聽寫高危字',
+        concept: '聽力聽寫拼字（frown 皺眉）',
+        conceptGroup: 'eng-spell',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        audioText: 'frown. Ben had a frown on his face when he dropped his ice cream. frown.',
+        prompt: '🎧✍️ Listening Dictation: Listen carefully to the audio and spell the missing word.\nBen had a ___ on his face when he dropped his ice cream.',
+        inputMode: 'english',
+        placeholder: 'Type the English word',
+        answer: ['frown'],
+        explanation: '正確拼法是 f-r-o-w-n（frown，皺眉），由 fr- 開頭接 -own（/aʊn/ 音），和 crown（皇冠）押韻！'
+      },
+      {
+        id: 'p04-eng-014',
+        unit: 'U6_PR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '英文閱讀素養',
+        concept: '英文短文細節理解（校園藝展・pr / br / cr 詞彙）',
+        conceptGroup: 'eng-reading',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        passage: '【The School Art Fair】\nAfter a quick breakfast, Leo packed his paint brush and went to the school art fair. He and his class crew set up a table in the cool morning breeze. Leo wanted to draw a brave king wearing a gold crown, and his sister Mia helped him print pretty paper signs.\n\nSoon, a big crowd came to look at their paintings. One visitor asked for the price of Leo\'s picture, because she wanted to buy it as a birthday present for her son. Leo gave a big grin and said the painting was free! At the end of the day, the judges gave Leo\'s crew first prize for kindness and teamwork. Their parents felt very proud of them.',
+        prompt: 'Read "The School Art Fair". Why did a visitor ask Leo for the price of his painting?',
+        options: [
+          'She wanted to win a gold crown from the judges.',
+          'She needed to buy a paint brush and breakfast.',
+          'She wanted to buy the painting as a birthday present for her son.',
+          'She wanted Leo to print pretty signs for her shop.'
+        ],
+        answer: 2,
+        explanation: '短文第二段明寫："One visitor asked for the price of Leo\'s picture, because she wanted to buy it as a birthday present for her son."（訪客詢問價格 price，是想買下這幅畫當成兒子的生日禮物 birthday present）！'
+      },
+      {
+        id: 'p04-eng-015',
+        unit: 'U4_BR_CR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '英文閱讀查證',
+        concept: '英文短文是非查證（校園藝展・br / cr / pr 詞彙）',
+        conceptGroup: 'eng-reading',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        passage: '【The School Art Fair】\nAfter a quick breakfast, Leo packed his paint brush and went to the school art fair. He and his class crew set up a table in the cool morning breeze. Leo wanted to draw a brave king wearing a gold crown, and his sister Mia helped him print pretty paper signs.\n\nSoon, a big crowd came to look at their paintings. One visitor asked for the price of Leo\'s picture, because she wanted to buy it as a birthday present for her son. Leo gave a big grin and said the painting was free! At the end of the day, the judges gave Leo\'s crew first prize for kindness and teamwork. Their parents felt very proud of them.',
+        prompt: 'Read "The School Art Fair". Which statement about the story is TRUE?',
+        options: [
+          'Leo had a big frown because nobody in the crowd looked at his painting.',
+          'Leo gave the painting away for free, and his crew won first prize for kindness and teamwork.',
+          'Leo drew a crazy clown sweeping the floor with a broom.',
+          'The visitor refused to cross the playground because the breeze was too cold.'
+        ],
+        answer: 1,
+        explanation: '短文寫到一大群人（a big crowd）來欣賞畫作，Leo 露齒大笑（gave a big grin）並免費（free）贈送畫作，最後評審頒給 Leo 的團隊（crew）善良與合作頭獎（first prize），父母也感到非常自豪（proud）！'
+      },
+      {
+        id: 'p04-eng-016',
+        unit: 'U7_DR_TR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '英文閱讀素養',
+        concept: '英文短文時間對比推理（公園鼓隊遊行・dr / tr 詞彙）',
+        conceptGroup: 'eng-reading',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        passage: '【Drum Parade on the Park Track】\nEvery autumn, Hana\'s uncle used to drive her family to the city park, but this year they took the fast train to beat the traffic. Hana wore her bright red dress and carried a small drum for the school parade on the park track.\n\nBefore the parade began, Hana sat under a tall shade tree to drink cold water. She was careful not to drop water on her dress, and she used a towel to dry her hands. When the leader told the brave musicians to cross the starting line, the crowd began to clap and cheer. Hana did not trip even once! Playing her drum in front of so many people made her biggest dream come true, and she felt proud of herself.',
+        prompt: 'Read "Drum Parade on the Park Track". How did Hana\'s family travel to the city park THIS year?',
+        options: [
+          'Her uncle drove them in his car.',
+          'They took a flight on a silver plane.',
+          'They walked slowly down a snowy slope.',
+          'They took the fast train to avoid traffic.'
+        ],
+        answer: 3,
+        explanation: '小心時間陷阱！第一段寫著："Hana\'s uncle used to drive her family... but this year they took the fast train to beat the traffic."（以前叔叔會開車 drive，但「今年」他們改搭快速火車 fast train 避開塞車！）'
+      },
+      {
+        id: 'p04-eng-017',
+        unit: 'U7_DR_TR',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '英文閱讀查證',
+        concept: '英文短文行動細節推論（公園鼓隊遊行・dr / tr 詞彙）',
+        conceptGroup: 'eng-reading',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        passage: '【Drum Parade on the Park Track】\nEvery autumn, Hana\'s uncle used to drive her family to the city park, but this year they took the fast train to beat the traffic. Hana wore her bright red dress and carried a small drum for the school parade on the park track.\n\nBefore the parade began, Hana sat under a tall shade tree to drink cold water. She was careful not to drop water on her dress, and she used a towel to dry her hands. When the leader told the brave musicians to cross the starting line, the crowd began to clap and cheer. Hana did not trip even once! Playing her drum in front of so many people made her biggest dream come true, and she felt proud of herself.',
+        prompt: 'Read "Drum Parade on the Park Track". What did Hana do under the tall shade tree before the parade started?',
+        options: [
+          'She drank cold water and used a towel to dry her hands.',
+          'She dropped her drum and broke it on the running track.',
+          'She tripped over a tree root and got her red dress wet.',
+          'She pressed a red button to stop the parade music.'
+        ],
+        answer: 0,
+        explanation: '第二段清楚交代："Hana sat under a tall shade tree to drink cold water... and she used a towel to dry her hands."（她在樹蔭下喝冷水、用毛巾擦乾雙手，小心沒滴水 drop 到洋裝上，遊行中也完全沒有絆倒 trip）！'
+      },
+      {
+        id: 'p04-eng-018',
+        unit: 'U1_BL_CL',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '長母音辨音',
+        concept: '長母音 o（/oʊ/：ow / oa / o_e）vs /aʊ/ 辨音多選',
+        conceptGroup: 'eng-blend',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: 'Phonics Challenge: Which words below have the LONG "o" vowel sound (/oʊ/, like in "go")?（複選）',
+        options: [
+          'crowd',
+          'blow',
+          'float',
+          'frown',
+          'slope',
+          'globe'
+        ],
+        answer: [1, 2, 4, 5],
+        explanation: '發長母音 /oʊ/（像 go）的單字是：blow（ow 發 /oʊ/）、float（oa 發 /oʊ/）、slope（o_e 發 /oʊ/）、globe（o_e 發 /oʊ/）！陷阱字是 crowd（/kraʊd/）和 frown（/fraʊn/），這兩個字的 ow 發 /aʊ/（像 cow），不是長母音 /oʊ/！'
+      }
+    ],
+    chinese: [
+      {
+        id: 'p04-ch-001',
+        unit: 'L7',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '短文改三錯',
+        concept: 'L7–L8 語境短文改錯字（嘗／溼／惱）',
+        conceptGroup: 'ch-typo',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '請找出下方短文中的「三個錯別字」，並依序輸入【三個正確的國字】（中間不需空格）：\n「烘焙坊剛烤好的手工麵包香氣四溢，老闆熱情邀請大家免費品常，讓在騎樓躲雨、全身淋詩的弟弟頓時忘記煩腦，露出了燦爛的笑容。」',
+        placeholder: '輸入三個正確國字',
+        answer: [
+          '嘗溼惱', '嘗 溼 惱', '嘗、溼、惱',
+          '嘗濕惱', '嘗 濕 惱', '嘗、濕、惱',
+          '嚐溼惱', '嚐 溼 惱', '嚐、溼、惱',
+          '嚐濕惱', '嚐 濕 惱', '嚐、濕、惱'
+        ],
+        explanation: '三個錯別字依序為：①「品常」→「品嘗」（教育部正字為「嘗」，異體字「嚐」亦可）；②「淋詩」→「淋溼」（水部，教育部正字為「溼」，「濕」亦可）；③「煩腦」→「煩惱」（心部，與心裡困擾有關，非「頭腦」的「腦」）！'
+      },
+      {
+        id: 'p04-ch-002',
+        unit: 'L10',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '短文改三錯',
+        concept: 'L10–L11 海洋語境短文改錯字（繽／汙／纏）',
+        conceptGroup: 'ch-typo',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '請找出下方短文中的「三個錯別字」，並依序輸入【三個正確的國字】（中間不需空格）：\n「色彩濱紛的珊瑚礁是魚群安穩棲息的家園，然而嚴重的塑膠烏染卻讓許多海龜與海豚被繩子蟬住，生態危機令人擔憂。」',
+        placeholder: '輸入三個正確國字',
+        answer: [
+          '繽汙纏', '繽 汙 纏', '繽、汙、纏',
+          '繽污纏', '繽 污 纏', '繽、污、纏'
+        ],
+        explanation: '三個錯別字依序為：①「濱紛」→「繽紛」（糸部，形容繁盛多彩，不是水部「海濱」）；②「烏染」→「汙染」（水部，教育部正字為「汙」，常見字「污」亦可）；③「蟬住」→「纏住」（糸部，指繩線纏繞牽絆，不是虫部「蟬」）！'
+      },
+      {
+        id: 'p04-ch-003',
+        unit: 'L12',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '短文改三錯',
+        concept: 'L12 語境短文改錯字與正音延伸（脣／禁／擇）',
+        conceptGroup: 'ch-typo',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '請找出下方短文中的「三個錯別字」，並依序輸入【三個正確的國字】（中間不需空格）：\n「在這場寧靜的海洋音樂會裡，魚兒輕張嘴晨唱出快樂與友愛的心聲，讓聽見這段旋律的我們情不自進跟著舞動，也決定選澤用實際行動愛護大海，做個有教養的人。」',
+        placeholder: '輸入三個正確國字',
+        answer: [
+          '脣禁擇', '脣 禁 擇', '脣、禁、擇',
+          '唇禁擇', '唇 禁 擇', '唇、禁、擇'
+        ],
+        explanation: '三個錯別字依序為：①「嘴晨」→「嘴脣」（教育部正字為肉部「脣」，口部「唇」亦可）；②「情不自進」→「情不自禁」（示部，依臺灣教育部標準讀 ㄐㄧㄣ，表忍不住）；③「選澤」→「選擇」（手部「擇」表挑選，非水部「沼澤」）！'
+      },
+      {
+        id: 'p04-ch-004',
+        unit: 'L11',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '四大修辭辨析',
+        concept: '譬喻、擬人、反諷（L11）與排比修辭綜合判別',
+        conceptGroup: 'ch-rhetoric-1',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '分辨「譬喻、擬人、反諷（倒反）、排比」四種修辭是期末國語必考重點！請仔細閱讀下列四組海洋例句與修辭判斷，請問哪一組【完全正確】？',
+        options: [
+          '「色彩繽紛的珊瑚礁，就像是海底最熱鬧的熱帶雨林。」→ 運用了【擬人】修辭',
+          '「小魚兒張開嘴巴，開心地在深海裡舉辦一場寧靜的音樂會。」→ 運用了【反諷】修辭',
+          '「人類真是大方，不斷送給海龜和海鳥數不清的塑膠袋當『豪華美食』。」→ 運用了【反諷（倒反）】修辭',
+          '「守護大海需要你多帶一個環保袋，需要他少用一根塑膠吸管，也需要我隨手撿起沙灘上的垃圾。」→ 運用了【譬喻】修辭'
+        ],
+        answer: 2,
+        explanation: '四大修辭一次抓準！①「人類真是大方……塑膠袋當『豪華美食』」故意正話反說來批判海洋垃圾，屬於《美食島》學過的【反諷（倒反）】修辭（完全正確！）。②「珊瑚礁就像是熱帶雨林」有喻詞「就像」，屬於【譬喻】。③「小魚兒開心地舉辦音樂會」賦予魚兒人類情感與舉動，屬於【擬人】。④ 連續三個結構相似的「需要……」，屬於增強語氣的【排比】！'
+      },
+      {
+        id: 'p04-ch-005',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '標點多選偵錯',
+        concept: '冒號、引號、頓號、分號、刪節號與書名號綜合正誤判別',
+        conceptGroup: 'ch-punctuation',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '標點符號偵錯大考驗！請逐句檢查下列句子的冒號、引號、頓號、分號、刪節號與書名號，請問哪些句子的標點符號【全部使用正確】？（複選）',
+        options: [
+          '讀完《海中的熱帶雨林》後，老師叮嚀大家：「去海邊玩水時，要愛護珊瑚礁、海龜、海豚……千萬不要留下任何塑膠垃圾。」',
+          '媽媽溫柔地提醒我：「出門前記得帶水壺；雨傘；手帕，放學路上也要小心安全。」',
+          '面對挫折時，灰心的人只看見眼前的失敗；勇敢的人卻能把失敗當成養分，一步步走向成功。',
+          '今天國語課我們朗讀了「平凡的大俠」這篇課文：裡面那位借傘的大姐姐真令人佩服。'
+        ],
+        answer: [0, 2],
+        explanation: '精準找出兩處標點錯誤！①「記得帶水壺；雨傘；手帕」錯在將並列簡短名詞用了分號，正確應改為頓號「、」（分號是用來隔開「灰心的人……；勇敢的人……」這種並列的兩個分句）。②「朗讀了『平凡的大俠』這篇課文：裡面……」有雙重錯誤：課文篇名應用書名號《平凡的大俠》，且後面只是語氣停頓，應改用逗號而非冒號。其餘「《海中的熱帶雨林》……老師叮嚀大家：『……珊瑚礁、海龜、海豚……』」與「灰心的人……；勇敢的人……」標點全部正確！'
+      },
+      {
+        id: 'p04-ch-006',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '標點挑錯',
+        concept: '冒號、引號、分號、刪節號與書名號用法挑錯',
+        conceptGroup: 'ch-punctuation',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '下列四個句子分別運用了冒號、引號、頓號、分號、刪節號與書名號，請問哪一個句子的標點符號使用【有誤】？',
+        options: [
+          '國王對四位王子語重心長地說：「一根箭容易折斷，一把箭卻很難折斷，你們一定要團結合作。」',
+          '這本《海洋生態大百科》介紹了珊瑚、海藻、海豚、海龜……讓我看得目不轉睛。',
+          '晴朗時，海面閃耀著迷人的藍綠色光芒；起霧時，海面則蒙上一層神祕的灰白薄霧。',
+          '松鼠先生站在烤爐前笑著說；「失敗並不可怕，它其實是邁向成功的必要調味！」'
+        ],
+        answer: 3,
+        explanation: '「松鼠先生站在烤爐前笑著說；『失敗並不可怕……』」這句標點有誤！引出人物直接說的話（「笑著說」之後）必須使用【冒號（：）】，不可誤用【分號（；）】！其餘「國王……語重心長地說：『……』」、「《海洋生態大百科》……珊瑚、海藻、海豚、海龜……」以及「晴朗時……；起霧時……」標點符號皆完全正確。'
+      },
+      {
+        id: 'p04-ch-007',
+        unit: 'L8',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: 'L8心境推理',
+        concept: 'L8《平凡的大俠》人物行動意涵與心境轉折深度推理',
+        conceptGroup: 'ch-L8-content',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '在《平凡的大俠》一課中，放學遇上傾盆大雨卻沒帶傘的作者，正躲在騎樓下焦急等待時，遇見了一位素昧平生的大姐姐伸出援手。關於作者的心境轉折與大姐姐的行為意涵，下列哪一項推論【最深刻且正確】？',
+        options: [
+          '作者起初躲在騎樓下覺得雨景十分浪漫，並不擔心淋溼或回不了家',
+          '作者從原本沒聽媽媽叮嚀帶傘的懊惱焦急，轉為收到陌生大姐姐主動借傘後的驚訝與深深感動，並體會到在生活中熱心助人的普通人就是「平凡的大俠」',
+          '大姐姐願意借傘是因為認識作者的媽媽，而且要求作者隔天一定要買一把新傘歸還',
+          '課文把大姐姐稱為「大俠」，主要是因為她會高超的武功，能空手打退路上的壞人'
+        ],
+        answer: 1,
+        explanation: '《平凡的大俠》透過「忘記聽媽媽叮嚀帶傘 → 大雨困在騎樓下懊惱無助 → 素昧平生的大姐姐不求回報主動借傘 → 滿懷驚訝與感動」的心境轉折，點出「大俠」不一定要身懷武功，只要古道熱腸、在別人需要時溫暖相助，就是最令人敬佩的「平凡的大俠」！'
+      },
+      {
+        id: 'p04-ch-008',
+        unit: 'L8',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: 'L8動作情緒',
+        concept: 'L8延伸閱讀：由人物細微動作與神情推論內心情緒變化',
+        conceptGroup: 'ch-L8-content',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        passage: '【公車上的無聲默契】\n下著毛毛細雨的傍晚，公車裡擠滿了剛下班、剛放學的乘客。我靠在車門旁，看見一位提著兩大袋青菜的老奶奶搖搖晃晃地走上車。她緊抓著扶手，眉頭微微皺起，眼神在走道上來回張望了一圈，卻又輕輕嘆了口氣，慢慢低下頭站穩腳步。\n就在這時，坐在博愛座旁的國中生哥哥沒有大聲吆喝，只是默默合起書本、站起身，順手輕輕托了一下老奶奶的手肘，朝空出來的座位微微點頭微笑。老奶奶緊繃的眉頭頓時舒展開來，連聲道謝；我也忽然明白，原來真正的溫暖不必敲鑼打鼓，往往就藏在一個體貼的眼神與動作裡。',
+        prompt: '細讀〈公車上的無聲默契〉中人物的動作與神情描寫，下列哪一項情緒與主旨推理【最準確】？',
+        options: [
+          '老奶奶「張望了一圈又輕輕嘆氣、低下頭」，流露出她提重物站立吃力、卻不好意思開口要求讓座的無奈；後來「眉頭頓時舒展開來」，則展現被溫柔體貼後的安心與感激',
+          '老奶奶「緊抓著扶手、眉頭微皺」，是因為她討厭搭公車，對車上所有乘客都非常生氣',
+          '國中生哥哥「沒有大聲吆喝、默默站起身」，是因為他發現自己坐過站，急著想立刻下車',
+          '這篇短文與《平凡的大俠》一樣，都在強調幫助別人時必須大聲宣揚，才會受到大家稱讚'
+        ],
+        answer: 0,
+        explanation: '高階閱讀要會從人物細微動作讀出未明說的心情！老奶奶「眼神張望又輕嘆低頭」展現出站立吃力卻不想打擾他人的無奈與體貼；國中生哥哥「默默起身、輕托手肘、點頭微笑」則與《平凡的大俠》相呼應——真正的善意不張揚，卻能讓他人眉頭舒展、倍感溫暖！'
+      },
+      {
+        id: 'p04-ch-009',
+        unit: 'L12',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '三課跨文體',
+        concept: '跨文本比較：L10說明文 vs L11反諷詩 vs L12記敘抒情寫作手法',
+        conceptGroup: 'ch-L12-content',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '翰林四上第四單元收錄了三篇都以「海洋」為主題的課文：第 10 課《海中的熱帶雨林》、第 11 課《美食島》與第 12 課《寧靜的音樂會》。若從「文體特色與寫作手法」跨課比較，下列哪一項分析【完全正確】？',
+        options: [
+          '三課全都採用客觀條列數據的「說明文」寫法，完全沒有使用比喻、擬人或反諷等修辭技巧',
+          '《海中的熱帶雨林》主要運用反諷手法嘲笑珊瑚長得像樹枝；《美食島》則是在詳細介紹海島觀光小吃',
+          '《寧靜的音樂會》描寫魚兒因為海洋汙染而唱出悲傷哭泣的歌聲，作者最後難過得一句話都沒回應',
+          '《海中的熱帶雨林》屬說明文，客觀介紹珊瑚礁生態與白化危機；《美食島》藉反諷詩法凸顯海洋垃圾對生物的威脅；《寧靜的音樂會》則以溫柔記敘抒情描繪海底樂聲，呼籲人們做個尊重海洋的有教養之人'
+        ],
+        answer: 3,
+        explanation: '三課同寫「海洋」，表現方式卻各具特色！① L10《海中的熱帶雨林》是「說明文」，科普介紹珊瑚（動物）與白化危機；② L11《美食島》是「反諷詩」，反將致命海洋垃圾稱作美食島，批判汙染；③ L12《寧靜的音樂會》以「記敘抒情」筆調寫魚兒唱出快樂與友愛的心聲（並無悲傷！）、作者以唱歌跳舞回應，溫柔提醒大家做個有教養、尊重海洋的人！'
+      },
+      {
+        id: 'p04-ch-010',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '海洋三課統整',
+        concept: '跨文本深層比較：L10說明文、L11反諷詩與L12記敘抒情主旨遞進',
+        conceptGroup: 'ch-L10-content',
+        source: '🔥 P04 考前聽力圖表終極強化包',
+        prompt: '綜合比較第 10 課《海中的熱帶雨林》、第 11 課《美食島》與第 12 課《寧靜的音樂會》三篇海洋課文的寫作目的與編排脈絡，下列哪些分析【正確】？（複選）',
+        options: [
+          '《海中的熱帶雨林》先幫讀者建立「珊瑚是動物、珊瑚礁是許多海洋生物重要棲地」的科學知識，讓讀者理解保護海洋為何刻不容緩',
+          '《美食島》與《寧靜的音樂會》雖風格一剛一柔——前者用沉痛反諷揭露繩子與塑膠垃圾的危害，後者以溫暖抒情描繪人與魚兒的美好互動——但最終都引導讀者珍惜海洋生態',
+          '只有《海中的熱帶雨林》提到人類應愛護海洋，《美食島》與《寧靜的音樂會》純粹是在寫奇幻童話，與環境保育無關',
+          '三課編排在一起構成了「認識生態知識（說明文）→ 反思汙染危機（反諷詩）→ 培養尊重與同理心（記敘抒情）」的層層遞進'
+        ],
+        answer: [0, 1, 3],
+        explanation: '「《美食島》與《寧靜的音樂會》純粹是在寫奇幻童話，與環境保育無關」這項敘述錯誤！這三課其實緊密串聯成完整的海洋素養三部曲：先以說明文《海中的熱帶雨林》認識珊瑚（動物）與生態價值，再以反諷詩《美食島》直視繩子與塑膠垃圾對海豚、海龜與海鳥的傷害，最後以記敘抒情的《寧靜的音樂會》喚起人們對海洋生命的溫柔同理與教養，三課皆緊扣守護海洋的核心主旨！'
+      }
+    ],
+math: [
+      {
+        id: 'p04-math-001',
+        unit: 'U9',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '圖解紙條重疊',
+        concept: '紙條重疊黏貼圖解求總長（帶分數加法與借位減法）',
+        conceptGroup: 'math-u9-frac-sub',
+        mathGeneratorKey: 'u9-paper-overlap',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">彩色紙條重疊黏貼示意圖（求總長）</text>
+          <line x1="30" y1="45" x2="236" y2="45" stroke="#1D4ED8" stroke-width="1.6"/>
+          <line x1="30" y1="40" x2="30" y2="50" stroke="#1D4ED8" stroke-width="1.6"/>
+          <line x1="236" y1="40" x2="236" y2="50" stroke="#1D4ED8" stroke-width="1.6"/>
+          <text x="133" y="38" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">藍紙條 4又2/9 公分</text>
+          <rect x="30" y="54" width="206" height="26" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="110" y="71" font-size="11" font-weight="bold" text-anchor="middle" fill="#1E3A8A">藍紙條</text>
+          <rect x="192" y="80" width="178" height="26" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="304" y="97" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400E">橘紙條</text>
+          <rect x="192" y="54" width="44" height="52" fill="#C084FC" fill-opacity="0.32" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <line x1="192" y1="88" x2="226" y2="54" stroke="#7C3AED" stroke-width="1.2" stroke-opacity="0.5"/>
+          <line x1="202" y1="106" x2="236" y2="72" stroke="#7C3AED" stroke-width="1.2" stroke-opacity="0.5"/>
+          <rect x="46" y="87" width="106" height="22" rx="5" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.4"/>
+          <text x="99" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#6D28D9">重疊 7/9 公分</text>
+          <line x1="152" y1="98" x2="188" y2="95" stroke="#7C3AED" stroke-width="1.6"/>
+          <polygon points="191,95 183,91 184,99" fill="#7C3AED"/>
+          <line x1="192" y1="116" x2="370" y2="116" stroke="#B45309" stroke-width="1.6"/>
+          <line x1="192" y1="111" x2="192" y2="121" stroke="#B45309" stroke-width="1.6"/>
+          <line x1="370" y1="111" x2="370" y2="121" stroke="#B45309" stroke-width="1.6"/>
+          <text x="281" y="131" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#B45309">橘紙條 3又1/9 公分</text>
+          <line x1="30" y1="82" x2="30" y2="146" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="370" y1="108" x2="370" y2="146" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="30" y1="150" x2="370" y2="150" stroke="#DC2626" stroke-width="2"/>
+          <line x1="30" y1="144" x2="30" y2="156" stroke="#DC2626" stroke-width="2"/>
+          <line x1="370" y1="144" x2="370" y2="156" stroke="#DC2626" stroke-width="2"/>
+          <text x="200" y="168" font-size="12" font-weight="bold" text-anchor="middle" fill="#DC2626">黏貼後總長 ＝ ？ 公分</text>
+        </svg>`,
+        prompt: '如圖所示，把長 4又2/9 公分的藍色紙條與長 3又1/9 公分的橘色紙條重疊黏貼在一起，中間重疊的部分長 7/9 公分。請問黏貼完成後的紙條「總長」是多少公分？（請寫成帶分數）',
+        inputMode: 'fraction',
+        placeholder: '輸入帶分數（整數又分子/分母）',
+        answer: ['6又5/9', '6 5/9'],
+        explanation: '重疊黏貼口訣：「兩張紙條相加 － 重疊 1 次」！① 先把兩張紙條相加：4又2/9 ＋ 3又1/9 ＝ 7又3/9（公分）。② 扣掉重疊部分 7/9 公分，因為 3/9 不夠減 7/9，必須向整數借 1（把 1 換成 9/9）：7又3/9 － 7/9 ＝ 6又12/9 － 7/9 ＝ 6又5/9（公分）！（驗算：38/9 ＋ 28/9 － 7/9 ＝ 59/9 ＝ 6又5/9）'
+      },
+      {
+        id: 'p04-math-002',
+        unit: 'U9',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '圖解反推重疊',
+        concept: '紙條重疊黏貼圖解已知總長反推重疊長度（帶分數借位減法）',
+        conceptGroup: 'math-u9-frac-sub',
+        mathGeneratorKey: 'u9-paper-overlap',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">彩色紙條重疊黏貼示意圖（反推重疊長）</text>
+          <line x1="30" y1="45" x2="242" y2="45" stroke="#15803D" stroke-width="1.6"/>
+          <line x1="30" y1="40" x2="30" y2="50" stroke="#15803D" stroke-width="1.6"/>
+          <line x1="242" y1="40" x2="242" y2="50" stroke="#15803D" stroke-width="1.6"/>
+          <text x="136" y="38" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#15803D">綠紙條 5又3/11 公分</text>
+          <rect x="30" y="54" width="212" height="26" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="114" y="71" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">綠紙條</text>
+          <rect x="196" y="80" width="174" height="26" rx="3" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+          <text x="306" y="97" font-size="11" font-weight="bold" text-anchor="middle" fill="#9F1239">紅紙條</text>
+          <rect x="196" y="54" width="46" height="52" fill="#FCA5A5" fill-opacity="0.38" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <line x1="196" y1="88" x2="230" y2="54" stroke="#DC2626" stroke-width="1.2" stroke-opacity="0.5"/>
+          <line x1="208" y1="106" x2="242" y2="72" stroke="#DC2626" stroke-width="1.2" stroke-opacity="0.5"/>
+          <rect x="44" y="87" width="112" height="22" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="100" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#DC2626">重疊 ＝ ？ 公分</text>
+          <line x1="156" y1="98" x2="192" y2="95" stroke="#DC2626" stroke-width="1.6"/>
+          <polygon points="195,95 187,91 188,99" fill="#DC2626"/>
+          <line x1="196" y1="116" x2="370" y2="116" stroke="#BE123C" stroke-width="1.6"/>
+          <line x1="196" y1="111" x2="196" y2="121" stroke="#BE123C" stroke-width="1.6"/>
+          <line x1="370" y1="111" x2="370" y2="121" stroke="#BE123C" stroke-width="1.6"/>
+          <text x="283" y="131" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#BE123C">紅紙條 3又2/11 公分</text>
+          <line x1="30" y1="82" x2="30" y2="146" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="370" y1="108" x2="370" y2="146" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="30" y1="150" x2="370" y2="150" stroke="#0F172A" stroke-width="2"/>
+          <line x1="30" y1="144" x2="30" y2="156" stroke="#0F172A" stroke-width="2"/>
+          <line x1="370" y1="144" x2="370" y2="156" stroke="#0F172A" stroke-width="2"/>
+          <text x="200" y="168" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">黏貼後總長 7又8/11 公分</text>
+        </svg>`,
+        prompt: '看圖反推！把長 5又3/11 公分的綠色紙條和長 3又2/11 公分的紅色紙條重疊黏貼後，量出黏貼後的總長為 7又8/11 公分。請問中間「重疊的部分」長多少公分？（請寫成分數）',
+        inputMode: 'fraction',
+        placeholder: '輸入分數（分子/分母）',
+        answer: ['8/11'],
+        explanation: '反推重疊長度口訣：「沒重疊原本總長 － 黏貼後實際總長」！① 先算原本兩張總長：5又3/11 ＋ 3又2/11 ＝ 8又5/11（公分）。② 變短的部分就是重疊長度，因 5/11 不夠減 8/11，須向整數借 1（換成 11/11）：8又5/11 － 7又8/11 ＝ 7又16/11 － 7又8/11 ＝ 8/11（公分）！（驗算：7又8/11 ＋ 8/11 ＝ 7又16/11 ＝ 8又5/11）'
+      },
+      {
+        id: 'p04-math-003',
+        unit: 'U7',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '量杯補0減法',
+        concept: '一位小數與二位小數量杯圖解補0對齊借位減法',
+        conceptGroup: 'math-u7-decimal-calc',
+        mathGeneratorKey: 'u7-decimal-sub',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 195" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="191" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">甲、乙兩量杯裝水量對照圖（單位：公升）</text>
+          <rect x="64" y="42" width="84" height="123" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+          <rect x="66" y="69" width="80" height="94" fill="#93C5FD" fill-opacity="0.78"/>
+          <line x1="66" y1="69" x2="146" y2="69" stroke="#1D4ED8" stroke-width="2"/>
+          <line x1="64" y1="45" x2="76" y2="45" stroke="#475569" stroke-width="1.4"/>
+          <line x1="64" y1="65" x2="72" y2="65" stroke="#64748B" stroke-width="1.2"/>
+          <line x1="64" y1="85" x2="76" y2="85" stroke="#475569" stroke-width="1.4"/>
+          <line x1="64" y1="105" x2="72" y2="105" stroke="#64748B" stroke-width="1.2"/>
+          <line x1="64" y1="125" x2="76" y2="125" stroke="#475569" stroke-width="1.4"/>
+          <line x1="64" y1="145" x2="72" y2="145" stroke="#64748B" stroke-width="1.2"/>
+          <text x="58" y="49" font-size="10" text-anchor="end" fill="#334155">3.0</text>
+          <text x="58" y="89" font-size="10" text-anchor="end" fill="#334155">2.0</text>
+          <text x="58" y="129" font-size="10" text-anchor="end" fill="#334155">1.0</text>
+          <text x="58" y="167" font-size="10" text-anchor="end" fill="#334155">0</text>
+          <rect x="74" y="46" width="64" height="19" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+          <text x="106" y="59" font-size="11" font-weight="bold" text-anchor="middle" fill="#1D4ED8">2.4 公升</text>
+          <text x="106" y="182" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E3A8A">甲量杯</text>
+          <rect x="252" y="42" width="84" height="123" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+          <rect x="254" y="98" width="80" height="65" fill="#6EE7B7" fill-opacity="0.8"/>
+          <line x1="254" y1="98" x2="334" y2="98" stroke="#047857" stroke-width="2"/>
+          <line x1="324" y1="45" x2="336" y2="45" stroke="#475569" stroke-width="1.4"/>
+          <line x1="328" y1="65" x2="336" y2="65" stroke="#64748B" stroke-width="1.2"/>
+          <line x1="324" y1="85" x2="336" y2="85" stroke="#475569" stroke-width="1.4"/>
+          <line x1="328" y1="105" x2="336" y2="105" stroke="#64748B" stroke-width="1.2"/>
+          <line x1="324" y1="125" x2="336" y2="125" stroke="#475569" stroke-width="1.4"/>
+          <line x1="328" y1="145" x2="336" y2="145" stroke="#64748B" stroke-width="1.2"/>
+          <text x="342" y="49" font-size="10" fill="#334155">3.0</text>
+          <text x="342" y="89" font-size="10" fill="#334155">2.0</text>
+          <text x="342" y="129" font-size="10" fill="#334155">1.0</text>
+          <text x="342" y="167" font-size="10" fill="#334155">0</text>
+          <rect x="260" y="73" width="68" height="19" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+          <text x="294" y="86" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">1.68 公升</text>
+          <text x="294" y="182" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065F46">乙量杯</text>
+          <line x1="148" y1="69" x2="216" y2="69" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="184" y1="98" x2="252" y2="98" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="200" y1="73" x2="200" y2="94" stroke="#DC2626" stroke-width="2.2"/>
+          <polygon points="200,69 195,77 205,77" fill="#DC2626"/>
+          <polygon points="200,98 195,90 205,90" fill="#DC2626"/>
+          <rect x="158" y="114" width="84" height="24" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="200" y="130" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#DC2626">相差 ？ 公升</text>
+          <line x1="200" y1="114" x2="200" y2="101" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="2,2"/>
+        </svg>`,
+        prompt: '觀察上方兩個量杯的水位刻度，甲量杯裝有 2.4 公升的水，乙量杯裝有 1.68 公升的水。請問甲量杯比乙量杯多裝了多少公升的水？（請以小數作答）',
+        inputMode: 'number',
+        placeholder: '輸入小數（公升）',
+        answer: ['0.72', '0.72公升', '0.72L'],
+        explanation: '一位小數減二位小數，一定要先「對齊小數點並補 0」！把 2.4 補 0 寫成 2.40，再進行兩次借位減法：2.40 － 1.68 ＝ 0.72（公升）！小心千萬不要沒補 0 直接寫 8 變成 0.78！（驗算：1.68 ＋ 0.72 ＝ 2.40 ＝ 2.4）'
+      },
+      {
+        id: 'p04-math-004',
+        unit: 'U7',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '數線單位換算',
+        concept: '公尺公分混單位二位小數換算、數線定位與大小比較',
+        conceptGroup: 'math-u7-decimal-compare',
+        mathGeneratorKey: 'u7-decimal-compare-chain',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 198" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="194" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">三條彩帶長度紀錄與公尺數線對應圖</text>
+          <rect x="14" y="30" width="118" height="44" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+          <text x="73" y="47" font-size="11" font-weight="bold" text-anchor="middle" fill="#1E3A8A">甲彩帶</text>
+          <text x="73" y="65" font-size="12" font-weight="bold" text-anchor="middle" fill="#1D4ED8">1 公尺 9 公分</text>
+          <rect x="141" y="30" width="118" height="44" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+          <text x="200" y="47" font-size="11" font-weight="bold" text-anchor="middle" fill="#065F46">乙彩帶</text>
+          <text x="200" y="65" font-size="12" font-weight="bold" text-anchor="middle" fill="#047857">1.3 公尺</text>
+          <rect x="268" y="30" width="118" height="44" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+          <text x="327" y="47" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400E">丙彩帶</text>
+          <text x="327" y="65" font-size="12" font-weight="bold" text-anchor="middle" fill="#B45309">126 公分</text>
+          <line x1="36" y1="142" x2="380" y2="142" stroke="#334155" stroke-width="2.2"/>
+          <polygon points="384,142 375,137 375,147" fill="#334155"/>
+          <line x1="50" y1="132" x2="50" y2="152" stroke="#0F172A" stroke-width="2"/>
+          <line x1="90" y1="136" x2="90" y2="148" stroke="#64748B" stroke-width="1.4"/>
+          <line x1="130" y1="132" x2="130" y2="152" stroke="#0F172A" stroke-width="2"/>
+          <line x1="170" y1="136" x2="170" y2="148" stroke="#64748B" stroke-width="1.4"/>
+          <line x1="210" y1="132" x2="210" y2="152" stroke="#0F172A" stroke-width="2"/>
+          <line x1="250" y1="136" x2="250" y2="148" stroke="#64748B" stroke-width="1.4"/>
+          <line x1="290" y1="132" x2="290" y2="152" stroke="#0F172A" stroke-width="2"/>
+          <line x1="330" y1="136" x2="330" y2="148" stroke="#64748B" stroke-width="1.4"/>
+          <line x1="370" y1="132" x2="370" y2="152" stroke="#0F172A" stroke-width="2"/>
+          <line x1="58" y1="138" x2="58" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="66" y1="138" x2="66" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="74" y1="138" x2="74" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="82" y1="138" x2="82" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="98" y1="138" x2="98" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="106" y1="138" x2="106" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="114" y1="138" x2="114" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="122" y1="138" x2="122" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="138" y1="138" x2="138" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="146" y1="138" x2="146" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="154" y1="138" x2="154" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="162" y1="138" x2="162" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="178" y1="138" x2="178" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="186" y1="138" x2="186" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="194" y1="138" x2="194" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="202" y1="138" x2="202" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="218" y1="138" x2="218" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="226" y1="138" x2="226" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="234" y1="138" x2="234" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="242" y1="138" x2="242" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="258" y1="138" x2="258" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="266" y1="138" x2="266" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="274" y1="138" x2="274" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="282" y1="138" x2="282" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="298" y1="138" x2="298" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="306" y1="138" x2="306" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="314" y1="138" x2="314" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="322" y1="138" x2="322" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="338" y1="138" x2="338" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="346" y1="138" x2="346" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="354" y1="138" x2="354" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <line x1="362" y1="138" x2="362" y2="142" stroke="#94A3B8" stroke-width="1"/>
+          <text x="50" y="167" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">1.0</text>
+          <text x="130" y="167" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">1.1</text>
+          <text x="210" y="167" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">1.2</text>
+          <text x="290" y="167" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">1.3</text>
+          <text x="370" y="167" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">1.4</text>
+          <text x="26" y="167" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#475569">(公尺)</text>
+          <circle cx="122" cy="142" r="5" fill="#DC2626"/>
+          <line x1="122" y1="115" x2="122" y2="133" stroke="#DC2626" stroke-width="1.6"/>
+          <polygon points="122,136 118,129 126,129" fill="#DC2626"/>
+          <rect x="104" y="94" width="36" height="20" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+          <text x="122" y="108" font-size="11" font-weight="bold" text-anchor="middle" fill="#DC2626">點 P</text>
+          <circle cx="258" cy="142" r="5" fill="#7C3AED"/>
+          <line x1="258" y1="115" x2="258" y2="133" stroke="#7C3AED" stroke-width="1.6"/>
+          <polygon points="258,136 254,129 262,129" fill="#7C3AED"/>
+          <rect x="240" y="94" width="36" height="20" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+          <text x="258" y="108" font-size="11" font-weight="bold" text-anchor="middle" fill="#6D28D9">點 Q</text>
+          <circle cx="290" cy="142" r="5" fill="#059669"/>
+          <line x1="290" y1="115" x2="290" y2="133" stroke="#059669" stroke-width="1.6"/>
+          <polygon points="290,136 286,129 294,129" fill="#059669"/>
+          <rect x="276" y="94" width="36" height="20" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+          <text x="294" y="108" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">點 R</text>
+          <text x="200" y="186" font-size="10" text-anchor="middle" fill="#64748B">每 1 大格代表 0.1 公尺，每 1 小格代表 0.01 公尺（1 公分）</text>
+        </svg>`,
+        prompt: '請將上方甲、乙、丙三條彩帶的長度全部換算成「公尺」（二位小數），並對應到下方數線上的點 P、點 Q、點 R。請問下列哪一項分析【完全正確】？',
+        options: [
+          '甲彩帶「1 公尺 9 公分」等於 1.9 公尺，是三條之中最長的，對應數線最右側的點 R',
+          '因為 1.3 只有一位小數、數字看起來比 126 小，所以乙彩帶比丙彩帶短，乙對應點 P',
+          '全部換算成公尺後為甲 1.09 公尺（點 P）、丙 1.26 公尺（點 Q）、乙 1.30 公尺（點 R），最長的乙比最短的甲多出 0.21 公尺',
+          '乙彩帶對應點 R、丙彩帶對應點 Q，這兩條彩帶的長度相差 0.4 公尺'
+        ],
+        answer: 2,
+        explanation: '統一換成「公尺」就能秒殺單位陷阱！因為 1 公分 ＝ 0.01 公尺：① 甲彩帶 1 公尺 9 公分 ＝ 1.09 公尺（千萬別寫成 1.9！），對應點 P。② 乙彩帶 1.3 公尺 ＝ 1.30 公尺，對應點 R。③ 丙彩帶 126 公分 ＝ 1.26 公尺，對應點 Q。大小排序：乙（1.30）＞ 丙（1.26）＞ 甲（1.09）。最長減最短 ＝ 1.30 － 1.09 ＝ 0.21（公尺）；另外乙與丙相差 1.30 － 1.26 ＝ 0.04（公尺），不是 0.4 公尺！'
+      },
+      {
+        id: 'p04-math-005',
+        unit: 'U6',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '正三角＋等腰共邊',
+        concept: '正三角形與等腰三角形共邊拼接求合成大角角度',
+        conceptGroup: 'math-u6-isosceles',
+        mathGeneratorKey: 'u6-isosceles-join',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="201" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">正三角形與等腰三角形共邊拼接示意圖</text>
+          <polygon points="130,58 70,162 190,162" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+          <polygon points="130,58 190,162 270,73" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+          <line x1="95" y1="107" x2="105" y2="113" stroke="#DC2626" stroke-width="2.2"/>
+          <line x1="130" y1="156" x2="130" y2="168" stroke="#DC2626" stroke-width="2.2"/>
+          <line x1="155" y1="113" x2="165" y2="107" stroke="#DC2626" stroke-width="2.2"/>
+          <line x1="226" y1="113" x2="234" y2="122" stroke="#DC2626" stroke-width="2.2"/>
+          <path d="M 162,162 A 28,28 0 0,1 209,141" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+          <path d="M 248,71 A 22,22 0 0,0 255,89" fill="none" stroke="#B45309" stroke-width="1.8"/>
+          <text x="128" y="48" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1E3A8A">A</text>
+          <text x="58" y="168" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1E3A8A">B</text>
+          <text x="190" y="179" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0F172A">C</text>
+          <text x="282" y="75" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#92400E">D</text>
+          <text x="126" y="130" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">正三角形</text>
+          <text x="200" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#92400E">等腰三角形</text>
+          <text x="236" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#B45309">54°</text>
+          <rect x="266" y="143" width="102" height="26" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+          <text x="317" y="160" font-size="12" font-weight="bold" text-anchor="middle" fill="#DC2626">∠BCD ＝ ？°</text>
+          <line x1="266" y1="156" x2="210" y2="148" stroke="#DC2626" stroke-width="1.6"/>
+          <polygon points="207,148 215,144 214,152" fill="#DC2626"/>
+          <text x="200" y="196" font-size="10" text-anchor="middle" fill="#64748B">△ABC 為正三角形；△ACD 為等腰三角形（線段 CA ＝ 線段 CD），∠D ＝ 54°</text>
+        </svg>`,
+        prompt: '如圖，將一個「正三角形 ABC」與一個「等腰三角形 ACD」（線段 CA ＝ 線段 CD）沿著線段 AC 拼在一起。已知等腰三角形的底角 ∠D ＝ 54°，請問合併後的鈍角 ∠BCD（也就是 ∠ACB ＋ ∠ACD）是多少度？',
+        inputMode: 'number',
+        placeholder: '輸入度數',
+        answer: ['132', '132度', '132°'],
+        explanation: '拆成兩塊三角形各別求角，再合併相加！① 正三角形 ABC 的三個內角全部相等，所以 ∠ACB ＝ 180° ÷ 3 ＝ 60°。② 等腰三角形 ACD 中，因為線段 CA ＝ 線段 CD，兩底角相等（∠CAD ＝ ∠D ＝ 54°），所以頂角 ∠ACD ＝ 180° － 54° × 2 ＝ 180° － 108° ＝ 72°。③ 合併求大角：∠BCD ＝ ∠ACB ＋ ∠ACD ＝ 60° ＋ 72° ＝ 132°！'
+      },
+      {
+        id: 'p04-math-006',
+        unit: 'U10',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '省略軸反推缺漏',
+        concept: '含省略符號與百元單位雙折線圖由四個月總額反推單月缺漏值',
+        conceptGroup: 'math-u10-line-chart',
+        mathGeneratorKey: 'u10-omitted-dual-line',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="228" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0F172A">快樂文具店 9～12 月甲、乙兩分店營業額折線圖</text>
+          <text x="12" y="33" font-size="10" font-weight="bold" fill="#DC2626">(百元)</text>
+          <line x1="54" y1="36" x2="374" y2="36" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="54" y1="56" x2="374" y2="56" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="54" y1="76" x2="374" y2="76" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="54" y1="96" x2="374" y2="96" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="54" y1="116" x2="374" y2="116" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="54" y1="136" x2="374" y2="136" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="54" y1="156" x2="374" y2="156" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="54" y1="30" x2="54" y2="162" stroke="#334155" stroke-width="1.8"/>
+          <path d="M 48,166 Q 54,162 60,166 Q 54,170 48,174" fill="none" stroke="#DC2626" stroke-width="2"/>
+          <line x1="54" y1="174" x2="54" y2="188" stroke="#334155" stroke-width="1.8"/>
+          <line x1="54" y1="188" x2="374" y2="188" stroke="#334155" stroke-width="1.8"/>
+          <text x="46" y="40" font-size="10" text-anchor="end" fill="#334155">60</text>
+          <text x="46" y="60" font-size="9.5" text-anchor="end" fill="#64748B">55</text>
+          <text x="46" y="80" font-size="10" text-anchor="end" fill="#334155">50</text>
+          <text x="46" y="100" font-size="9.5" text-anchor="end" fill="#64748B">45</text>
+          <text x="46" y="120" font-size="10" text-anchor="end" fill="#334155">40</text>
+          <text x="46" y="140" font-size="9.5" text-anchor="end" fill="#64748B">35</text>
+          <text x="46" y="160" font-size="10" text-anchor="end" fill="#334155">30</text>
+          <text x="46" y="191" font-size="10" text-anchor="end" fill="#334155">0</text>
+          <text x="95" y="203" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#334155">9月</text>
+          <text x="175" y="203" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#334155">10月</text>
+          <text x="255" y="203" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#334155">11月</text>
+          <text x="335" y="203" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#334155">12月</text>
+          <polyline points="95,76 175,96 255,136 335,76" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <rect x="91" y="72" width="8" height="8" fill="#EA580C"/>
+          <rect x="171" y="92" width="8" height="8" fill="#EA580C"/>
+          <rect x="251" y="132" width="8" height="8" fill="#EA580C"/>
+          <rect x="331" y="72" width="8" height="8" fill="#EA580C"/>
+          <text x="95" y="67" font-size="10" font-weight="bold" text-anchor="middle" fill="#C2410C">50</text>
+          <text x="175" y="112" font-size="10" font-weight="bold" text-anchor="middle" fill="#C2410C">45</text>
+          <text x="255" y="151" font-size="10" font-weight="bold" text-anchor="middle" fill="#C2410C">35</text>
+          <text x="352" y="81" font-size="10" font-weight="bold" text-anchor="middle" fill="#C2410C">50</text>
+          <line x1="95" y1="116" x2="175" y2="76" stroke="#2563EB" stroke-width="2.6"/>
+          <line x1="175" y1="76" x2="242" y2="66" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,3"/>
+          <line x1="268" y1="66" x2="335" y2="56" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,3"/>
+          <circle cx="95" cy="116" r="4.5" fill="#2563EB"/>
+          <circle cx="175" cy="76" r="4.5" fill="#2563EB"/>
+          <circle cx="335" cy="56" r="4.5" fill="#2563EB"/>
+          <text x="95" y="132" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">40</text>
+          <text x="175" y="67" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">50</text>
+          <text x="335" y="47" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">55</text>
+          <circle cx="255" cy="66" r="13" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+          <text x="255" y="71" font-size="13" font-weight="bold" text-anchor="middle" fill="#DC2626">？</text>
+          <text x="255" y="47" font-size="9" font-weight="bold" text-anchor="middle" fill="#DC2626">甲店 11月(位置示意)</text>
+          <line x1="26" y1="219" x2="48" y2="219" stroke="#2563EB" stroke-width="2.6"/>
+          <circle cx="37" cy="219" r="3.2" fill="#2563EB"/>
+          <text x="54" y="223" font-size="10" font-weight="bold" fill="#1E3A8A">甲店（實線）</text>
+          <line x1="138" y1="219" x2="160" y2="219" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <rect x="146" y="216" width="6" height="6" fill="#EA580C"/>
+          <text x="166" y="223" font-size="10" font-weight="bold" fill="#9A3412">乙店（虛線）</text>
+          <text x="242" y="223" font-size="9.5" fill="#64748B">※ 縱軸單位：百元</text>
+        </svg>`,
+        prompt: '⚠️ 盯緊縱軸單位「百元」並看清哪一條是甲店！\n上方雙折線圖記錄了甲、乙兩分店 9～12 月的營業額，其中「甲店 11 月」的數字被弄髒標示為 ？。已知【甲店】這四個月的總營業額一共是 19000 元，請問甲店 11 月的營業額是多少「元」？',
+        inputMode: 'number',
+        placeholder: '輸入金額（元）',
+        answer: ['4500', '4500元'],
+        explanation: '雙折線＋百元單位反推三步驟！① 認準實線「甲店」並乘以 100 換算成元：9 月 ＝ 40 × 100 ＝ 4000 元、10 月 ＝ 50 × 100 ＝ 5000 元、12 月 ＝ 55 × 100 ＝ 5500 元。② 先算已知三個月合計：4000 ＋ 5000 ＋ 5500 ＝ 14500（元）。③ 用四個月總營業額反推 11 月：19000 － 14500 ＝ 4500（元）！（小心不要填成 45 元，也不要誤讀成虛線乙店的數字！）'
+      }
+    ],
+    social: [
+      {
+        id: 'p04-soc-001',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '老街街屋剖面圖',
+        concept: '老街街屋騎樓遮陽避雨、前店後住與天井採光通風空間設計',
+        conceptGroup: 'soc-oldstreet-compare',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 212" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="208" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">臺灣老街街屋空間剖面示意圖</text>
+          <rect x="12" y="26" width="376" height="134" rx="6" fill="#E0F2FE"/>
+          <circle cx="32" cy="46" r="10" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+          <line x1="20" y1="68" x2="16" y2="78" stroke="#3B82F6" stroke-width="1.6"/>
+          <line x1="34" y1="70" x2="30" y2="80" stroke="#3B82F6" stroke-width="1.6"/>
+          <line x1="46" y1="66" x2="42" y2="76" stroke="#3B82F6" stroke-width="1.6"/>
+          <text x="32" y="96" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">日曬雨淋</text>
+          <rect x="12" y="156" width="376" height="8" fill="#94A3B8"/>
+          <text x="34" y="151" font-size="10" font-weight="bold" text-anchor="middle" fill="#334155">街道</text>
+          <polygon points="56,64 134,36 212,64" fill="#DC2626" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="58" y="64" width="152" height="40" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+          <rect x="74" y="74" width="24" height="18" fill="#BAE6FD" stroke="#B45309" stroke-width="1.4"/>
+          <rect x="148" y="74" width="28" height="18" fill="#BAE6FD" stroke="#B45309" stroke-width="1.4"/>
+          <rect x="58" y="104" width="60" height="52" fill="#F1F5F9" stroke="#B45309" stroke-width="1.6"/>
+          <rect x="58" y="104" width="8" height="52" fill="#B45309"/>
+          <circle cx="88" cy="126" r="5" fill="#1E293B"/>
+          <line x1="88" y1="131" x2="88" y2="145" stroke="#1E293B" stroke-width="2.2"/>
+          <line x1="88" y1="135" x2="81" y2="142" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="88" y1="135" x2="95" y2="142" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="88" y1="145" x2="83" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <line x1="88" y1="145" x2="93" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <rect x="118" y="104" width="92" height="52" fill="#FFF7ED" stroke="#B45309" stroke-width="1.8"/>
+          <rect x="128" y="136" width="42" height="20" fill="#D97706" stroke="#92400E" stroke-width="1.4"/>
+          <text x="149" y="149" font-size="9" font-weight="bold" text-anchor="middle" fill="#FFFFFF">櫃檯商品</text>
+          <circle cx="188" cy="120" r="6" fill="#EF4444" stroke="#991B1B" stroke-width="1.2"/>
+          <rect x="210" y="104" width="52" height="52" fill="#FEFCE8" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="224" y1="42" x2="224" y2="128" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="246" y1="42" x2="246" y2="128" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polygon points="224,132 220,124 228,124" fill="#F59E0B"/>
+          <polygon points="246,132 242,124 250,124" fill="#F59E0B"/>
+          <path d="M 220,86 Q 236,78 252,86" fill="none" stroke="#0284C7" stroke-width="1.8"/>
+          <path d="M 220,98 Q 236,90 252,98" fill="none" stroke="#0284C7" stroke-width="1.8"/>
+          <text x="236" y="38" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#B45309">陽光與微風</text>
+          <polygon points="260,72 322,42 384,72" fill="#DC2626" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="262" y="72" width="120" height="84" fill="#FEF9C3" stroke="#B45309" stroke-width="1.8"/>
+          <rect x="282" y="88" width="26" height="20" fill="#BAE6FD" stroke="#B45309" stroke-width="1.4"/>
+          <rect x="336" y="88" width="26" height="20" fill="#BAE6FD" stroke="#B45309" stroke-width="1.4"/>
+          <rect x="292" y="136" width="58" height="8" fill="#92400E"/>
+          <line x1="298" y1="144" x2="298" y2="156" stroke="#92400E" stroke-width="2.4"/>
+          <line x1="344" y1="144" x2="344" y2="156" stroke="#92400E" stroke-width="2.4"/>
+          <rect x="56" y="170" width="60" height="18" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+          <text x="86" y="183" font-size="10" font-weight="bold" text-anchor="middle" fill="#1E3A8A">① 騎樓</text>
+          <text x="86" y="201" font-size="9.5" text-anchor="middle" fill="#475569">遮陽避雨</text>
+          <rect x="122" y="170" width="82" height="18" rx="4" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.2"/>
+          <text x="163" y="183" font-size="10" font-weight="bold" text-anchor="middle" fill="#9A3412">② 前段店鋪</text>
+          <text x="163" y="201" font-size="9.5" text-anchor="middle" fill="#475569">商業買賣</text>
+          <rect x="210" y="170" width="52" height="18" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+          <text x="236" y="183" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400E">③ 天井</text>
+          <text x="236" y="201" font-size="9.5" text-anchor="middle" fill="#475569">採光通風</text>
+          <rect x="268" y="170" width="114" height="18" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+          <text x="325" y="183" font-size="10" font-weight="bold" text-anchor="middle" fill="#166534">④ 後段起居空間</text>
+          <text x="325" y="201" font-size="9.5" text-anchor="middle" fill="#475569">家人生活起居</text>
+        </svg>`,
+        prompt: '仔細觀察上方臺灣老街街屋的剖面示意圖（從靠馬路側往屋內深處排列 ①～④），請問下列關於老街街屋格局與功能的分析，哪一項【完全正確】？',
+        options: [
+          '① 騎樓是用來堆放商家大型雜物並完全封閉的私人倉庫，行人下雨天不能從騎樓通行',
+          '老街街屋面寬較窄、縱深較長，因此設計 ① 騎樓讓行人遮陽避雨並方便逛街、② 前段臨街開設店鋪做生意、③ 中段留設天井引入採光與通風、④ 後段則作為家人較安靜的起居空間',
+          '③ 天井的主要功能是讓馬車直接開進屋內停放，與狹長屋內的採光、通風毫無關係',
+          '為了方便路過顧客直接走進客廳聊天，老街街屋都會把家人睡覺的起居空間蓋在最靠馬路的前段，把店鋪藏在最深處'
+        ],
+        answer: 1,
+        explanation: '臺灣老街商業繁盛，臨街店面珍貴而形成狹長型街屋：① 騎樓（亭仔腳）能替行人與顧客遮陽避雨；② 前段臨街做店鋪買賣最方便；③ 因屋身很長，中段設計露天的「天井」解決室內昏暗悶熱的問題（採光與通風）；④ 後段遠離街道喧囂，保留給家人日常起居生活！'
+      },
+      {
+        id: 'p04-soc-002',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '老街街屋與變遷',
+        concept: '老街街屋騎樓功能結合鹿港、三峽、湖口、橋南、南屯五大老街歷史變遷',
+        conceptGroup: 'soc-oldstreet-compare',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 212" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="208" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">老街街屋格局與五大老街風貌變遷圖</text>
+          <rect x="12" y="26" width="376" height="122" rx="6" fill="#E0F2FE"/>
+          <rect x="12" y="144" width="376" height="8" fill="#94A3B8"/>
+          <polygon points="48,60 128,34 208,60" fill="#DC2626" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="50" y="60" width="156" height="36" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+          <rect x="50" y="96" width="58" height="48" fill="#F1F5F9" stroke="#B45309" stroke-width="1.6"/>
+          <rect x="50" y="96" width="8" height="48" fill="#B45309"/>
+          <path d="M 58,112 Q 79,98 100,112" fill="none" stroke="#B45309" stroke-width="2"/>
+          <text x="80" y="132" font-size="10" font-weight="bold" text-anchor="middle" fill="#1E3A8A">騎樓拱廊</text>
+          <rect x="108" y="96" width="98" height="48" fill="#FFF7ED" stroke="#B45309" stroke-width="1.8"/>
+          <text x="157" y="124" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9A3412">前段臨街店鋪</text>
+          <rect x="206" y="96" width="54" height="48" fill="#FEFCE8" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="224" y1="40" x2="224" y2="122" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="242" y1="40" x2="242" y2="122" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="233" y="136" font-size="10" font-weight="bold" text-anchor="middle" fill="#B45309">天井採光</text>
+          <polygon points="258,68 320,40 382,68" fill="#DC2626" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="260" y="68" width="120" height="76" fill="#FEF9C3" stroke="#B45309" stroke-width="1.8"/>
+          <text x="320" y="114" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#166534">後段起居空間</text>
+          <rect x="12" y="160" width="72" height="38" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+          <text x="48" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="#1E3A8A">彰化鹿港</text>
+          <text x="48" y="191" font-size="9" text-anchor="middle" fill="#475569">河港・紅磚街屋</text>
+          <rect x="88" y="160" width="72" height="38" rx="5" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+          <text x="124" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="#991B1B">新北三峽</text>
+          <text x="124" y="191" font-size="9" text-anchor="middle" fill="#475569">紅磚拱廊・藍染</text>
+          <rect x="164" y="160" width="72" height="38" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+          <text x="200" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400E">新竹湖口</text>
+          <text x="200" y="191" font-size="9" text-anchor="middle" fill="#475569">鐵路改道・轉型</text>
+          <rect x="240" y="160" width="72" height="38" rx="5" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.2"/>
+          <text x="276" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="#166534">鹽水橋南</text>
+          <text x="276" y="191" font-size="9" text-anchor="middle" fill="#475569">港口淤積・打鐵</text>
+          <rect x="316" y="160" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+          <text x="352" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="#5B21B6">臺中南屯</text>
+          <text x="352" y="191" font-size="9" text-anchor="middle" fill="#475569">農具老店・新舊併存</text>
+        </svg>`,
+        prompt: '結合上方老街街屋格局與五大特色老街（彰化鹿港、新北三峽、新竹湖口、臺南鹽水橋南、臺中南屯）的發展變遷，請問下列哪些敘述「正確」？（複選）',
+        options: [
+          '臺灣氣候多雨且日照強烈，新北三峽老街的紅磚拱廊騎樓與彰化鹿港老街的臨街街屋，都能讓行人與顧客免受日曬雨淋，展現順應氣候與商業需求的巧思',
+          '新竹湖口老街曾因「鐵路改道」而沒落，臺南鹽水橋南老街則因「港口泥沙淤積」使商港榮景轉淡，但兩地至今仍保留老街風貌並發展出文化觀光或傳統打鐵鋪特色',
+          '臺中南屯老街早期以打鐵農具聞名，為了維持街道原貌，現代商家已全部遷出，整條老街完全禁止開設任何新興商店',
+          '面對時代變遷，許多老街透過社區營造保存特色街屋格局，並結合在地工藝與美食（如三峽藍染、鹿港傳統糕餅）轉型再生，讓家鄉歷史文化得以延續'
+        ],
+        answer: [0, 1, 3],
+        explanation: '老街街屋騎樓順應臺灣多雨日曬氣候，兼具遮陽避雨與吸引人潮功能；新竹湖口因「鐵路改道」、鹽水橋南因「港口淤積」而一度沒落，皆屬交通條件改變影響老街興衰的實例；而臺中南屯老街現今呈現的是「傳統打鐵老店與現代新興商店並存」的活力，並未禁止開設現代新店！'
+      },
+      {
+        id: 'p04-soc-003',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '多元曆法圖表',
+        concept: '農曆傳統節慶、國曆二十四節氣與原住民族歲時曆法祭典對照辨析',
+        conceptGroup: 'soc-calendar-lunar',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="236" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">臺灣多元曆法、節氣與原住民族祭典對照表</text>
+          <rect x="10" y="26" width="380" height="24" rx="4" fill="#1E3A8A"/>
+          <text x="53" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">曆法／族群</text>
+          <text x="163" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">時間依據與代表節慶</text>
+          <text x="310" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">文化內涵與自然智慧</text>
+          <rect x="10" y="50" width="380" height="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="53" y="67" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">農曆傳統節慶</text>
+          <text x="163" y="67" font-size="9.5" text-anchor="middle" fill="#1E293B">除夕、元宵、端午、中秋</text>
+          <text x="310" y="67" font-size="9.5" text-anchor="middle" fill="#334155">依月亮圓缺安排團圓與祭祀</text>
+          <rect x="10" y="76" width="380" height="26" fill="#F1F5F9" stroke="#E2E8F0"/>
+          <text x="53" y="93" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">二十四節氣</text>
+          <text x="163" y="93" font-size="9.5" text-anchor="middle" fill="#1E293B">清明、冬至（依國曆推算）</text>
+          <text x="310" y="93" font-size="9.5" text-anchor="middle" fill="#334155">依太陽運行掌握農耕與氣候</text>
+          <rect x="10" y="102" width="380" height="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="53" y="119" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400E">布農族</text>
+          <text x="163" y="119" font-size="9.5" text-anchor="middle" fill="#1E293B">木刻畫曆(板曆)＋打耳祭</text>
+          <text x="310" y="119" font-size="9.5" text-anchor="middle" fill="#334155">圖形刻板記農事與傳承狩獵</text>
+          <rect x="10" y="128" width="380" height="26" fill="#F1F5F9" stroke="#E2E8F0"/>
+          <text x="53" y="145" font-size="10" font-weight="bold" text-anchor="middle" fill="#0369A1">達悟族</text>
+          <text x="163" y="145" font-size="9.5" text-anchor="middle" fill="#1E293B">招魚祭→收藏祭→終食祭</text>
+          <text x="310" y="145" font-size="9.5" text-anchor="middle" fill="#334155">依飛魚洄游捕撈、永續海洋</text>
+          <rect x="10" y="154" width="380" height="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="53" y="171" font-size="10" font-weight="bold" text-anchor="middle" fill="#15803D">魯凱族</text>
+          <text x="163" y="171" font-size="9.5" text-anchor="middle" fill="#1E293B">冬季狩獵</text>
+          <text x="310" y="171" font-size="9.5" text-anchor="middle" fill="#334155">趁冬季低溫打獵、利於保存</text>
+          <rect x="10" y="180" width="380" height="26" fill="#F1F5F9" stroke="#E2E8F0"/>
+          <text x="53" y="197" font-size="10" font-weight="bold" text-anchor="middle" fill="#0F766E">邵族</text>
+          <text x="163" y="197" font-size="9.5" text-anchor="middle" fill="#1E293B">農曆三月播種祭</text>
+          <text x="310" y="197" font-size="9.5" text-anchor="middle" fill="#334155">春季開耕祈求作物順利豐收</text>
+          <rect x="10" y="206" width="380" height="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="53" y="223" font-size="10" font-weight="bold" text-anchor="middle" fill="#6D28D9">賽夏族</text>
+          <text x="163" y="223" font-size="9.5" text-anchor="middle" fill="#1E293B">矮靈祭</text>
+          <text x="310" y="223" font-size="9.5" text-anchor="middle" fill="#334155">莊嚴祭歌表達敬畏與懺悔</text>
+          <line x1="96" y1="26" x2="96" y2="232" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="230" y1="26" x2="230" y2="232" stroke="#CBD5E1" stroke-width="1.2"/>
+        </svg>`,
+        prompt: '仔細判讀上方「多元曆法、節氣與原住民族祭典對照表」，請問下列哪一項跨文化比較分析【完全正確】？',
+        options: [
+          '清明與冬至和除夕、元宵、端午、中秋一樣，全部都是單靠月亮圓缺推算的固定農曆節慶',
+          '布農族的木刻畫曆（板曆）是用來記錄蘭嶼捕撈飛魚的日期，而達悟族則是靠舉辦打耳祭來慶祝冬季狩獵',
+          '達悟族的飛魚三祭順序是「終食祭 → 收藏祭 → 招魚祭」，代表族人一年四季都可以毫無限制地捕撈飛魚',
+          '除夕、元宵、端午、中秋是依月亮圓缺推算的農曆傳統節慶；清明與冬至則是依太陽運行推算的國曆二十四節氣；各原住民族也發展出順應當地自然環境的曆法與祭典'
+        ],
+        answer: 3,
+        explanation: '農曆傳統節慶（除夕、元宵、端午、中秋）依月亮圓缺而定；二十四節氣（清明、冬至）則是先民觀察太陽運行與氣候整理出的國曆節氣，不是固定農曆日期！布農族以木刻畫曆（板曆）記錄農事與打耳祭；達悟族飛魚三祭正確順序為「招魚祭 → 收藏祭 → 終食祭」，終食祭後停食飛魚以守護海洋資源！'
+      },
+      {
+        id: 'p04-soc-004',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '原民祭典綜合圖表',
+        concept: '布農族板曆打耳祭、達悟族飛魚三祭、魯凱族冬季狩獵、邵族播種祭與賽夏族矮靈祭複選',
+        conceptGroup: 'soc-festival-indigenous',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 206" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="202" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">原住民族順應自然之歲時祭典與生活智慧表</text>
+          <rect x="10" y="26" width="380" height="24" rx="4" fill="#0F766E"/>
+          <text x="48" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">族群</text>
+          <text x="152" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">代表曆法／祭典活動</text>
+          <text x="304" y="42" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">生態與文化意義</text>
+          <rect x="10" y="50" width="380" height="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="48" y="68" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#92400E">布農族</text>
+          <text x="152" y="68" font-size="9.5" text-anchor="middle" fill="#1E293B">木刻畫曆(板曆)＋打耳祭</text>
+          <text x="304" y="68" font-size="9.5" text-anchor="middle" fill="#334155">刻畫圖形記農耕與狩獵祭期</text>
+          <rect x="10" y="78" width="380" height="28" fill="#F0FDFA" stroke="#E2E8F0"/>
+          <text x="48" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0369A1">達悟族</text>
+          <text x="152" y="96" font-size="9.5" text-anchor="middle" fill="#1E293B">招魚祭→收藏祭→終食祭</text>
+          <text x="304" y="96" font-size="9.5" text-anchor="middle" fill="#334155">終食祭後停食飛魚、守護海洋</text>
+          <rect x="10" y="106" width="380" height="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="48" y="124" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#15803D">魯凱族</text>
+          <text x="152" y="124" font-size="9.5" text-anchor="middle" fill="#1E293B">冬季狩獵</text>
+          <text x="304" y="124" font-size="9.5" text-anchor="middle" fill="#334155">冬季低溫使獵物不易腐壞</text>
+          <rect x="10" y="134" width="380" height="28" fill="#F0FDFA" stroke="#E2E8F0"/>
+          <text x="48" y="152" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0F766E">邵族</text>
+          <text x="152" y="152" font-size="9.5" text-anchor="middle" fill="#1E293B">農曆三月播種祭</text>
+          <text x="304" y="152" font-size="9.5" text-anchor="middle" fill="#334155">春季播種祈求農作豐收平安</text>
+          <rect x="10" y="162" width="380" height="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="48" y="180" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#6D28D9">賽夏族</text>
+          <text x="152" y="180" font-size="9.5" text-anchor="middle" fill="#1E293B">矮靈祭</text>
+          <text x="304" y="180" font-size="9.5" text-anchor="middle" fill="#334155">莊嚴儀式表達敬畏、懺悔祈福</text>
+          <line x1="86" y1="26" x2="86" y2="190" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="218" y1="26" x2="218" y2="190" stroke="#CBD5E1" stroke-width="1.2"/>
+        </svg>`,
+        prompt: '依據上方五個原住民族的歲時祭典與生活智慧表，請問下列哪些說法「正確」？（複選）',
+        options: [
+          '魯凱族選擇在「冬季」進行傳統狩獵，是順應氣溫較低、獵物不易腐壞而利於保存的環境智慧',
+          '邵族在農曆三月舉辦「矮靈祭」慶祝春季播種發芽，而賽夏族則是舉辦「播種祭」表達對傳說的敬畏與懺悔',
+          '達悟族依序舉行「招魚祭 → 收藏祭 → 終食祭」，並在終食祭後停止食用飛魚，展現讓海洋生態休養生息的永續觀念',
+          '布農族透過刻在木板上的「木刻畫曆（板曆）」標示整年開墾、播種與「打耳祭」時程，不依賴現代月曆也能傳承生活節奏'
+        ],
+        answer: [0, 2, 3],
+        explanation: '對照表內藏著經典「張冠李戴」陷阱！農曆三月春季舉辦「播種祭」的是邵族，而透過莊嚴祭歌表達敬畏與懺悔的「矮靈祭」則是賽夏族，兩者不可互換！魯凱族冬季低溫狩獵利於保存、達悟族飛魚三祭落實海洋永續、布農族以木刻畫曆（板曆）記錄農事與打耳祭，皆展現原住民族順應自然的智慧！'
+      }
+    ],
+    science: [
+      {
+        id: 'p04-sci-001',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '潛望鏡雙反射圖',
+        concept: '45°雙平面鏡潛望鏡光路圖：光直線前進、鏡面反射與平面鏡非光源辨析',
+        conceptGroup: 'sci-light-reflect',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="201" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">潛望鏡 45° 雙平面鏡光路示意圖</text>
+          <circle cx="34" cy="36" r="10" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+          <line x1="46" y1="42" x2="58" y2="50" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="2,2"/>
+          <text x="34" y="59" font-size="9" font-weight="bold" text-anchor="middle" fill="#B45309">太陽(光源)</text>
+          <line x1="66" y1="78" x2="66" y2="56" stroke="#16A34A" stroke-width="2.4"/>
+          <circle cx="66" cy="52" r="8" fill="#EF4444" stroke="#B91C1C" stroke-width="1.4"/>
+          <circle cx="66" cy="52" r="3" fill="#FEF08A"/>
+          <text x="66" y="92" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#991B1B">牆外目標物</text>
+          <rect x="110" y="80" width="26" height="102" fill="#94A3B8" stroke="#475569" stroke-width="1.8"/>
+          <line x1="110" y1="100" x2="136" y2="100" stroke="#64748B" stroke-width="1"/>
+          <line x1="110" y1="120" x2="136" y2="120" stroke="#64748B" stroke-width="1"/>
+          <line x1="110" y1="140" x2="136" y2="140" stroke="#64748B" stroke-width="1"/>
+          <line x1="110" y1="160" x2="136" y2="160" stroke="#64748B" stroke-width="1"/>
+          <text x="123" y="194" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#334155">不透明圍牆</text>
+          <polygon points="154,34 226,34 226,130 256,130 256,166 178,166 178,70 154,70" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+          <line x1="184" y1="35" x2="220" y2="71" stroke="#334155" stroke-width="5"/>
+          <line x1="183" y1="36" x2="219" y2="72" stroke="#38BDF8" stroke-width="2.6"/>
+          <line x1="184" y1="129" x2="220" y2="165" stroke="#334155" stroke-width="5"/>
+          <line x1="185" y1="128" x2="221" y2="164" stroke="#38BDF8" stroke-width="2.6"/>
+          <line x1="76" y1="53" x2="202" y2="53" stroke="#D97706" stroke-width="2.4"/>
+          <polygon points="138,53 128,48 128,58" fill="#D97706"/>
+          <line x1="202" y1="53" x2="202" y2="147" stroke="#2563EB" stroke-width="2.4"/>
+          <polygon points="202,106 197,96 207,96" fill="#2563EB"/>
+          <line x1="202" y1="147" x2="314" y2="147" stroke="#2563EB" stroke-width="2.4"/>
+          <polygon points="282,147 272,142 272,152" fill="#2563EB"/>
+          <rect x="254" y="38" width="96" height="22" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.3"/>
+          <text x="302" y="53" font-size="10" font-weight="bold" text-anchor="middle" fill="#0369A1">平面鏡甲（45°）</text>
+          <line x1="254" y1="49" x2="214" y2="54" stroke="#0284C7" stroke-width="1.3" stroke-dasharray="3,2"/>
+          <rect x="154" y="172" width="96" height="22" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.3"/>
+          <text x="202" y="187" font-size="10" font-weight="bold" text-anchor="middle" fill="#0369A1">平面鏡乙（45°）</text>
+          <path d="M 320,147 Q 340,132 360,147 Q 340,162 320,147 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+          <circle cx="337" cy="147" r="6" fill="#1E293B"/>
+          <circle cx="335" cy="145" r="2" fill="#FFFFFF"/>
+          <text x="340" y="176" font-size="10" font-weight="bold" text-anchor="middle" fill="#0F172A">觀察者眼睛</text>
+        </svg>`,
+        prompt: '觀察上方潛望鏡光路示意圖！小安躲在不透明圍牆後方，透過內部裝有兩片平滑平面鏡的潛望鏡看見了牆外的花朵。關於潛望鏡的科學原理，下列哪一項敘述【完全正確】？',
+        options: [
+          '陽光照射牆外花朵後反射進入管口，光線沿直線前進，依序經由兩片互相平行、傾斜 45° 的平滑平面鏡發生兩次鏡面反射後直線進入眼睛；若環境完全沒有光源，平面鏡本身不是光源，便無法看見花朵',
+          '人能躲在圍牆後面看到牆外花朵，是因為光線撞到不透明圍牆時會自己彎曲繞過牆頂，再順著管子流進眼睛裡',
+          '潛望鏡裡的平面鏡甲與平面鏡乙屬於「光源」，即使在伸手不見五指、完全無光的暗室中，鏡子依然能自己發光照亮花朵',
+          '為了讓看到的影像更清晰，潛望鏡內部的兩片鏡子應該改貼表面凹凸粗糙的毛巾或霧面紙，才能產生整齊的鏡面反射'
+        ],
+        answer: 0,
+        explanation: '光線只會沿直線前進，不會自己轉彎！潛望鏡之所以能越過圍牆看到目標，靠的是兩片互相平行、與管壁呈 45° 的平滑平面鏡把光線「整齊反射兩次」（鏡面反射）送進眼睛；而凹凸粗糙表面會造成漫反射無法成清晰像，且平面鏡本身「不是光源」，沒有外界光源照射就完全看不見物體！'
+      },
+      {
+        id: 'p04-sci-002',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '單一變因實驗表',
+        concept: '鐵生鏽對照實驗表判讀：揪出雙變因錯誤並選出符合操縱變因唯一性的組別',
+        conceptGroup: 'sci-u3-variable-lab',
+        source: '🎨 P04 圖解素養特訓包',
+        svg: `<svg viewBox="0 0 400 198" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="2" y="2" width="396" height="194" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="200" y="19" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">鐵釘生鏽條件四組對照實驗設計表</text>
+          <rect x="10" y="26" width="380" height="26" rx="4" fill="#334155"/>
+          <text x="42" y="43" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">組別</text>
+          <text x="122" y="43" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">水分條件</text>
+          <text x="234" y="43" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">空氣條件（有無封油）</text>
+          <text x="344" y="43" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">環境溫度</text>
+          <rect x="10" y="52" width="380" height="30" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="42" y="71" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">甲組</text>
+          <rect x="86" y="57" width="72" height="20" rx="4" fill="#DBEAFE"/>
+          <text x="122" y="71" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">有純水</text>
+          <rect x="176" y="57" width="116" height="20" rx="4" fill="#DCFCE7"/>
+          <text x="234" y="71" font-size="10" font-weight="bold" text-anchor="middle" fill="#15803D">未封油（有空氣）</text>
+          <rect x="308" y="57" width="72" height="20" rx="4" fill="#FEE2E2"/>
+          <text x="344" y="71" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">室溫 25℃</text>
+          <rect x="10" y="82" width="380" height="30" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <text x="42" y="101" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">乙組</text>
+          <rect x="80" y="87" width="84" height="20" rx="4" fill="#E2E8F0"/>
+          <text x="122" y="101" font-size="10" font-weight="bold" text-anchor="middle" fill="#475569">無水(乾燥劑)</text>
+          <rect x="176" y="87" width="116" height="20" rx="4" fill="#DCFCE7"/>
+          <text x="234" y="101" font-size="10" font-weight="bold" text-anchor="middle" fill="#15803D">未封油（有空氣）</text>
+          <rect x="308" y="87" width="72" height="20" rx="4" fill="#FEE2E2"/>
+          <text x="344" y="101" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">室溫 25℃</text>
+          <rect x="10" y="112" width="380" height="30" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="42" y="131" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">丙組</text>
+          <rect x="86" y="117" width="72" height="20" rx="4" fill="#DBEAFE"/>
+          <text x="122" y="131" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">有純水</text>
+          <rect x="172" y="117" width="124" height="20" rx="4" fill="#FEF3C7"/>
+          <text x="234" y="131" font-size="10" font-weight="bold" text-anchor="middle" fill="#B45309">封食用油（隔絕空氣）</text>
+          <rect x="308" y="117" width="72" height="20" rx="4" fill="#FEE2E2"/>
+          <text x="344" y="131" font-size="10" font-weight="bold" text-anchor="middle" fill="#B91C1C">室溫 25℃</text>
+          <rect x="10" y="142" width="380" height="30" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <text x="42" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">丁組</text>
+          <rect x="86" y="147" width="72" height="20" rx="4" fill="#DBEAFE"/>
+          <text x="122" y="161" font-size="10" font-weight="bold" text-anchor="middle" fill="#1D4ED8">有純水</text>
+          <rect x="172" y="147" width="124" height="20" rx="4" fill="#FEF3C7"/>
+          <text x="234" y="161" font-size="10" font-weight="bold" text-anchor="middle" fill="#B45309">封食用油（隔絕空氣）</text>
+          <rect x="308" y="147" width="72" height="20" rx="4" fill="#CFFAFE"/>
+          <text x="344" y="161" font-size="10" font-weight="bold" text-anchor="middle" fill="#0E7490">冷藏 5℃</text>
+          <line x1="74" y1="26" x2="74" y2="172" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="168" y1="26" x2="168" y2="172" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="300" y1="26" x2="300" y2="172" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="200" y="188" font-size="9.5" text-anchor="middle" fill="#64748B">註：四組鐵釘材質大小相同；封油組先將純水煮沸冷卻以去除水中空氣</text>
+        </svg>`,
+        prompt: '小宇想單獨驗證「隔絕空氣（水面封食用油）」對鐵釘生鏽的影響。他一開始不小心拿【甲組】與【丁組】做比較，老師立刻指出他「一次改變了兩個條件（封油與溫度）」，無法成為公平實驗！請對照上方表格，選出哪兩組配對才符合「操縱變因唯一性」，能正確驗證【隔絕空氣】的影響？',
+        options: [
+          '選擇「乙組與丙組」，因為乙組沒加水、丙組有封食用油，剛好可以同時檢驗水分與空氣的影響',
+          '選擇「甲組與丙組」，因為兩組都有純水且環境溫度都是室溫 25℃，唯一不同的操作變因只有「是否封食用油隔絕空氣」',
+          '選擇「甲組與乙組」，因為兩組都未封油且都在室溫 25℃，能專門驗證「隔絕空氣」能不能防鏽',
+          '選擇「丙組與丁組」，因為兩組都封了食用油，比較 25℃ 與 5℃ 的差異就能直接證明隔絕空氣的作用'
+        ],
+        answer: 1,
+        explanation: '公平對照實驗的黃金原則是「一次只能改變一個操作變因，其餘控制變因必須完全相同」！想驗證「隔絕空氣」→ 選【甲組 vs 丙組】（水分同為有純水、溫度同為 25℃，只有是否封油隔絕空氣不同）。另外：甲 vs 乙是在測「水分」；丙 vs 丁是在測「溫度」；甲 vs 丁與乙 vs 丙都同時改了兩個變因，無法單獨歸因！'
+      }
+    ]
+  }
+});
