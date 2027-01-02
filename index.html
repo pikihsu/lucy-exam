@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.91</title>
-  <link rel="stylesheet" href="css/style.css?v=5.91" />
+  <title>Lucy 115上 期末考互動測驗系統 v6.0</title>
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -56,6 +56,7 @@
 
       <div class="top-tools">
         <button id="btn-focus-mode" class="sync-pill focus-pill" title="一鍵開啟專心考試模式（隱藏娛樂入口，解除需輸入家庭通關碼）" onclick="LucyRPG.toggleFocusMode()">🎯 專心模式</button>
+        <button id="btn-prize-hall" class="sync-pill prize-pill" title="🎁 滿分懸賞獎品牆（22 件商店買不到的免費限定裝備與道具！）" onclick="LucyRPG.openPrizeHall()">🎁 獎品牆</button>
         <button id="btn-boss-arena" class="sync-pill arena-pill" title="⚔️ 魔王討伐競技場（限券進場・裝備神獸實戰！）" onclick="LucyRPG.openArena()">⚔️ 討伐</button>
         <button id="btn-detective" class="sync-pill det-pill" title="🕵️‍♀️ 科學偵探事務所（破案拿徽章與隱藏裝備）" onclick="LucyRPG.openDetective()">🔎 偵探</button>
         <button id="btn-rpg-shop" class="sync-pill rpg-pill" title="冒險者換裝與小神獸商店" onclick="LucyRPG.openShop()">🎒 商店</button>
@@ -96,6 +97,7 @@
             </div>
           </div>
           <div class="rpg-hero-actions">
+            <button id="btn-home-prizes" type="button" class="btn btn-accent btn-sm" onclick="LucyRPG.openPrizeHall()">🎁 滿分獎品牆（0/22）</button>
             <button id="btn-home-arena" type="button" class="btn btn-danger btn-sm" onclick="LucyRPG.openArena()">⚔️ 魔王競技場（x0）</button>
             <button id="btn-home-detective" type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/20）</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 商店・⭐升星</button>
@@ -635,29 +637,50 @@
     </div>
   </div>
 
+  <!-- v6.0 Mega Prize Hall Modal -->
+  <div id="prize-hall-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="prize-hall-title">
+    <div class="sync-card arena-modal-card">
+      <div class="sync-card-head">
+        <div>
+          <h3 id="prize-hall-title">🏆 Lucy 滿分懸賞獎品牆 ＆ 🎁 百寶箱</h3>
+          <p class="muted" style="margin:2px 0 0;">拿 100 分、寫 20 題高分卷、清錯題、打贏魔王或破偵探案，免費抱回商店買不到的 22 件限定神裝、神獸與打王戰鬥道具！</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="關閉" onclick="LucyRPG.closePrizeHall()">✕</button>
+      </div>
+      <div id="prize-hall-body"></div>
+    </div>
+  </div>
+
+  <!-- v6.0 Celebratory Prize Unboxing Popup Modal -->
+  <div id="prize-unbox-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="prize-unbox-title">
+    <div class="sync-card unbox-card">
+      <div id="prize-unbox-body"></div>
+    </div>
+  </div>
+
   <!-- RPG Level-Up / Purchase Floating Toast -->
   <div id="rpg-toast" class="rpg-toast no-print"></div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.91 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.91"></script>
-  <script src="data/chinese_extra.js?v=5.91"></script>
-  <script src="data/math.js?v=5.91"></script>
-  <script src="data/math_extra.js?v=5.91"></script>
-  <script src="data/science.js?v=5.91"></script>
-  <script src="data/science_extra.js?v=5.91"></script>
-  <script src="data/social.js?v=5.91"></script>
-  <script src="data/social_extra.js?v=5.91"></script>
-  <script src="data/english.js?v=5.91"></script>
-  <script src="data/cheatsheet.js?v=5.91"></script>
-  <script src="data/v4_teacher_pack.js?v=5.91"></script>
-  <script src="data/booster_packs.js?v=5.91"></script>
-  <script src="data/detective_cases.js?v=5.91"></script>
-  <script src="js/math-generator.js?v=5.91"></script>
-  <script src="js/variant-engine.js?v=5.91"></script>
-  <script src="js/hint-engine.js?v=5.91"></script>
-  <script src="js/scratchpad.js?v=5.91"></script>
-  <script src="js/sync.js?v=5.91"></script>
-  <script src="js/rpg.js?v=5.91"></script>
-  <script src="js/app.js?v=5.91"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=6.0 for iPad Safari!) -->
+  <script src="data/chinese.js?v=6.0"></script>
+  <script src="data/chinese_extra.js?v=6.0"></script>
+  <script src="data/math.js?v=6.0"></script>
+  <script src="data/math_extra.js?v=6.0"></script>
+  <script src="data/science.js?v=6.0"></script>
+  <script src="data/science_extra.js?v=6.0"></script>
+  <script src="data/social.js?v=6.0"></script>
+  <script src="data/social_extra.js?v=6.0"></script>
+  <script src="data/english.js?v=6.0"></script>
+  <script src="data/cheatsheet.js?v=6.0"></script>
+  <script src="data/v4_teacher_pack.js?v=6.0"></script>
+  <script src="data/booster_packs.js?v=6.0"></script>
+  <script src="data/detective_cases.js?v=6.0"></script>
+  <script src="js/math-generator.js?v=6.0"></script>
+  <script src="js/variant-engine.js?v=6.0"></script>
+  <script src="js/hint-engine.js?v=6.0"></script>
+  <script src="js/scratchpad.js?v=6.0"></script>
+  <script src="js/sync.js?v=6.0"></script>
+  <script src="js/rpg.js?v=6.0"></script>
+  <script src="js/app.js?v=6.0"></script>
 </body>
 </html>

@@ -1627,20 +1627,19 @@
     if (score >= 90) SoundFX.play('fanfare');
 
     let sessLoot = null;
-    if (window.LucyRPG) {
-      sessLoot = LucyRPG.awardSessionBonus(state.progress, {
-        score, total, isMockExam: s.isMockExam, rushWrongs: sessionRushWrongs,
-        isTeacherMode: Boolean(s.isTeacherMode)
-      });
-      if (sessLoot && sessLoot.leveledUp) SoundFX.play('fanfare');
-    }
-
-    state.progress.history.push({
+      state.progress.history.push({
       at: Date.now(), dateKey: todayKey(), subject: s.subjectTag,
       title: s.title, mode: s.mode, isMockExam: s.isMockExam,
       score, correct: correctCount, total, durationSec: durSec
     });
     if (state.progress.history.length > 60) state.progress.history = state.progress.history.slice(-60);
+    if (window.LucyRPG) {
+      sessLoot = LucyRPG.awardSessionBonus(state.progress, {
+        score, total, isMockExam: s.isMockExam, rushWrongs: sessionRushWrongs,
+        isTeacherMode: Boolean(s.isTeacherMode)
+      });
+      if (sessLoot && (sessLoot.leveledUp || (sessLoot.unlockedPrizes && sessLoot.unlockedPrizes.length > 0))) SoundFX.play('fanfare');
+    }
     saveProgress(state.progress);
     if (window.LucyRPG) LucyRPG.renderHomeBar(state.progress);
 
@@ -1655,29 +1654,50 @@
       const ticketHtml = sessLoot.ticketGain > 0
         ? ` <span class="det-ticket-pill">🔎 +${sessLoot.ticketGain} 張破案券！</span>`
         : '';
+      const itemDropHtml = sessLoot.droppedItem
+        ? ` <span class="rpg-coin-pill">${escapeHtml(sessLoot.droppedItem.icon)} +1 ${escapeHtml(sessLoot.droppedItem.name)}！</span>` : '';
+      const unlockedHtml = (sessLoot.unlockedPrizes && sessLoot.unlockedPrizes.length > 0)
+        ? `<div style="margin-top:5px;font-weight:900;color:#B45309;">🎁 恭喜解鎖免費限定大獎：${sessLoot.unlockedPrizes.map((p) => escapeHtml(p.gearName)).join('、')}！</div>` : '';
       const noteHtml = sessLoot.specialNote
         ? `<div style="margin-top:4px;font-weight:800;color:#0F766E;">${escapeHtml(sessLoot.specialNote)}</div>`
         : '';
       const focusOn = Boolean(window.LucyRPG && LucyRPG.isFocusMode());
       const focusTip = focusOn
-        ? '<div class="muted" style="margin-top:4px;">🎯 專心考試模式中：獎勵與票券已安全存進背包，解除專心模式即可使用！</div>' : '';
+        ? '<div class="muted" style="margin-top:4px;">🎯 專心考試模式中：獎勵、道具與限定獎品已安全存進背包，解除專心模式即可開箱！</div>' : '';
       const dqStat = (!focusOn && window.LucyRPG && typeof LucyRPG.getDailyQuestStatus === 'function')
         ? LucyRPG.getDailyQuestStatus(state.progress) : null;
       const dqReminderHtml = (dqStat && dqStat.claimableCount > 0)
-        ? `<div><span class="sum-dq-alert">🎁 有 ${dqStat.claimableCount} 個每日學習任務達標囉！回首頁就能領金幣與票券！</span></div>` : '';
+        ? `<div><span class="sum-dq-alert">🎁 有 ${dqStat.claimableCount} 個每日獎品箱可領！回首頁立即開箱領限定裝備＆道具！</span></div>` : '';
       lootEl.classList.remove('hidden');
       lootEl.innerHTML = `
         <div>
-          <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${bossTkHtml}${ticketHtml}</strong>
-          ${noteHtml}${focusTip}${dqReminderHtml}
+          <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${bossTkHtml}${ticketHtml}${itemDropHtml}</strong>
+          ${unlockedHtml}${noteHtml}${focusTip}${dqReminderHtml}
           <div class="muted" style="margin-top:3px;">Lv.${sessLoot.levelInfo.level} ${escapeHtml(sessLoot.levelInfo.title)} ｜ 🪙 ${(state.progress.rpg && state.progress.rpg.coins) || 0} 金幣 ｜ ⚔️ ${btkNow} 討伐券 ｜ 🔎 ${tkNow} 破案券</div>
         </div>
         <div class="rpg-loot-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent btn-sm" onclick="LucyRPG.openPrizeHall()">🎁 獎品牆</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="LucyRPG.openArena()">⚔️ 魔王競技場（x${btkNow}）</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（x${tkNow}）</button>
           <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 商店</button>
         </div>
       `;
+      if (!focusOn && window.LucyRPG && typeof LucyRPG.showPrizePopup === 'function') {
+        if ((sessLoot.unlockedPrizes && sessLoot.unlockedPrizes.length > 0) || sessLoot.droppedItem) {
+          const firstGear = sessLoot.unlockedPrizes && sessLoot.unlockedPrizes[0];
+          const lines = [];
+          (sessLoot.unlockedPrizes || []).forEach((p) => lines.push(`🏆 懸賞限定裝備：【${p.gearName}】（${p.title}）`));
+          if (sessLoot.droppedItem) lines.push(`${sessLoot.droppedItem.icon} 戰鬥消耗道具：【${sessLoot.droppedItem.name} ×1】（${sessLoot.droppedItem.short}）`);
+          LucyRPG.showPrizePopup({
+            badge: firstGear ? '🏆 懸賞大獎解鎖！' : '🎁 滿分／高分驚喜掉落！',
+            title: firstGear ? `恭喜抱回【${firstGear.gearName}】！` : `太神啦！獲得打王道具【${sessLoot.droppedItem.name}】！`,
+            subtitle: score === 100 ? '100 分滿分不是隨便寫寫就能拿到的，你真的超強！' : '紮實高分過關，這份專屬獎品是你應得的！',
+            gearCat: firstGear ? firstGear.cat : null,
+            gearId: firstGear ? firstGear.gearId : null,
+            lines
+          });
+        }
+      }
     } else if (lootEl) {
       lootEl.classList.add('hidden');
     }
@@ -3735,6 +3755,10 @@
       if (detM && !detM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closeDetective(); return; }
       const arenaM = document.getElementById('arena-modal');
       if (arenaM && !arenaM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closeArena(); return; }
+      const unboxM = document.getElementById('prize-unbox-modal');
+      if (unboxM && !unboxM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closePrizePopup(); return; }
+      const hallM = document.getElementById('prize-hall-modal');
+      if (hallM && !hallM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closePrizeHall(); return; }
       if (window.Scratchpad && Scratchpad.open) Scratchpad.toggle(false);
     });
     renderHome();

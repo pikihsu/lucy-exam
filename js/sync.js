@@ -285,6 +285,20 @@
         const bossTickets = Math.max(0, Number(
           newerR.bossTickets != null ? newerR.bossTickets : (olderR.bossTickets != null ? olderR.bossTickets : 0)
         ) || 0);
+        const claimedPrizesSet = new Set([
+          ...(Array.isArray(lr.claimedPrizes) ? lr.claimedPrizes : []),
+          ...(Array.isArray(rr.claimedPrizes) ? rr.claimedPrizes : [])
+        ]);
+        const mergeItems = (nIt, oIt) => {
+          const nObj = (nIt && typeof nIt === 'object' && !Array.isArray(nIt)) ? nIt : null;
+          const oObj = (oIt && typeof oIt === 'object' && !Array.isArray(oIt)) ? oIt : null;
+          const src = nObj || oObj || {};
+          return {
+            potion_ult: Math.max(0, Number(src.potion_ult) || 0),
+            charm_shield: Math.max(0, Number(src.charm_shield) || 0),
+            candy_crit: Math.max(0, Number(src.candy_crit) || 0)
+          };
+        };
         rpg = {
           xp: Math.max(Number(lr.xp) || 0, Number(rr.xp) || 0),
           coins: Math.max(0, Number(newerR.coins) || 0),
@@ -301,6 +315,8 @@
           starLevels,
           arenaBonusAwarded: Boolean(lr.arenaBonusAwarded || rr.arenaBonusAwarded),
           dailyClaims: mergeDailyClaims(lr.dailyClaims, rr.dailyClaims),
+          items: mergeItems(newerR.items, olderR.items),
+          claimedPrizes: Array.from(claimedPrizesSet),
           updatedAt: Math.max(Number(lr.updatedAt) || 0, Number(rr.updatedAt) || 0)
         };
       }

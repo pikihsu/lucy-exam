@@ -13,10 +13,33 @@
   const DAILY_CLAIM_KEEP_DAYS = 14;
 
   const DAILY_QUESTS = [
-    { id: 'dq_15', title: '暖身 15 題', shortLabel: '今日作答 15 題', coins: 150, bossTickets: 1, tickets: 0, rewardText: '🪙150＋⚔️1' },
-    { id: 'dq_high', title: '90分高分卷', shortLabel: '今日 ≥90分 1 場', coins: 200, bossTickets: 0, tickets: 1, rewardText: '🪙200＋🔎1' },
-    { id: 'dq_master', title: '攻克錯題/35題', shortLabel: '錯題2畢業或35題', coins: 250, bossTickets: 0, tickets: 1, rewardText: '🪙250＋🔎1' },
-    { id: 'dq_sprint', title: '80題/滿貫衝刺', shortLabel: '今日 80 題或前 3 任務全滿', coins: 300, bossTickets: 1, tickets: 0, rewardText: '🪙300＋⚔️1' }
+    { id: 'dq_20', title: '📝 寫滿 20 題', shortLabel: '今日作答滿 20 題', coins: 150, bossTickets: 1, tickets: 0, itemDrop: 'potion_ult', rewardText: '🪙150＋⚔️1＋🧪藥水' },
+    { id: 'dq_perfect', title: '💯 拿 1 次 100 分', shortLabel: '今日任一場(≥5題)拿 100 分', coins: 250, bossTickets: 0, tickets: 1, itemDrop: 'candy_crit', rewardText: '🪙250＋🔎1＋🍀糖果' },
+    { id: 'dq_big20', title: '🏆 20 題高分卷', shortLabel: '今日單場 ≥20 題且 ≥85 分', coins: 300, bossTickets: 1, tickets: 0, itemDrop: 'charm_shield', rewardText: '🪙300＋⚔️1＋🛡️護符' },
+    { id: 'dq_master', title: '🔥 錯題畢業／40題', shortLabel: '今日錯題 2 畢業或滿 40 題', coins: 250, bossTickets: 0, tickets: 1, dailyBox: true, rewardText: '🎁 每日盲盒裝＋🪙250＋🔎1' },
+    { id: 'dq_high3', title: '🌟 3 場 ≥90 分', shortLabel: '今日完成 3 場 ≥90 分(≥5題)', coins: 300, bossTickets: 1, tickets: 0, itemDrop: 'potion_ult', rewardText: '🪙300＋⚔️1＋🧪藥水' },
+    { id: 'dq_sprint', title: '🚀 60 題／完 4 項', shortLabel: '今日 60 題或達標 4 項任務', coins: 400, bossTickets: 1, tickets: 1, dailyBox: true, rewardText: '🎁 每日盲盒裝＋⚔️1＋🔎1' }
+  ];
+
+  const BATTLE_ITEMS = {
+    potion_ult: { id: 'potion_ult', icon: '🧪', name: '必殺加倍藥水', short: '下發必殺 ×1.5', desc: '打魔王時喝下，下一次神獸必殺傷害 ×1.5 倍！' },
+    charm_shield: { id: 'charm_shield', icon: '🛡️', name: '無敵守護符', short: '減傷90%＋回血25%', desc: '打魔王時發動，立即回血 25% 且本回合魔王傷害減免 90%！' },
+    candy_crit: { id: 'candy_crit', icon: '🍀', name: '幸運必暴糖果', short: '2回合必暴擊', desc: '打魔王時吃下，接下來 2 回合 100% 必觸發超級暴擊！' }
+  };
+
+  const DAILY_BOX_POOL = [
+    { cat: 'hat', id: 'hat_strawberry', name: '🍓 草莓奶油髮箍' },
+    { cat: 'weapon', id: 'wp_lollipop', name: '🍭 彩虹棒棒糖魔杖' },
+    { cat: 'outfit', id: 'outfit_cloud', name: '☁️ 雲朵棉花糖魔法衣' },
+    { cat: 'bg', id: 'bg_rainbow_sky', name: '🌈 彩虹奇蹟天空橋' },
+    { cat: 'hat', id: 'hat_shooting_star', name: '⭐ 流星雙翼耳罩' }
+  ];
+
+  const MILESTONE_PRIZES = [
+    { id: 'ms_first100', title: '💯 滿分小天才', condText: '任一場 ≥5 題測驗拿到 100 分', cat: 'weapon', gearId: 'wp_trophy_wand', gearName: '🏆 滿分榮耀獎盃杖', target: 1 },
+    { id: 'ms_big20_90', title: '🌟 20 題高分神手', condText: '單場 ≥20 題測驗考到 ≥90 分', cat: 'hat', gearId: 'hat_star_tiara', gearName: '🌟 星鑽滿分皇冠', target: 1 },
+    { id: 'ms_triple100', title: '💯💯 滿分三冠王', condText: '累計拿到 3 次 ≥5 題 100 分', cat: 'pet', gearId: 'pet_gold_chick', gearName: '🐥 黃金滿分小鳳凰', target: 3 },
+    { id: 'ms_grad10', title: '🔥 錯題終結者', condText: '累計克服畢業 10 題錯題', cat: 'outfit', gearId: 'outfit_flame_cape', gearName: '🔥 錯題終結者披風', target: 10 }
   ];
 
   const CATALOG = {
@@ -31,7 +54,11 @@
       { id: 'outfit_phoenix', name: '傳說鳳凰戰袍', price: 800, def: 46, hp: 125, desc: '炙熱紅金傳說戰袍，滿分必勝！', color: '#DC2626', trim: '#FACC15', cape: '#EA580C' },
       { id: 'outfit_mermaid', name: '🧜‍♀️ 海洋人魚禮服', price: 1350, def: 56, hp: 160, desc: '閃耀貝殼與人魚光澤的夢幻深海星光禮服！', color: '#0D9488', trim: '#67E8F9', cape: '#A78BFA' },
       { id: 'outfit_detective', name: '🕵️‍♀️ 科學偵探斗篷', price: 0, def: 42, hp: 115, achievementCases: 6, desc: '【隱藏限定】偵探所破滿 6 案免費解鎖！格紋神探披風！', color: '#92400E', trim: '#FDE68A', cape: '#78350F' },
-      { id: 'outfit_celestial', name: '🌌 蒼穹星神聖衣', price: 2200, mythic: true, def: 68, hp: 200, desc: '【傳說神裝】星辰織就的神聖戰衣，超高防禦與生命加成！', color: '#1D4ED8', trim: '#FDE047', cape: '#4338CA' }
+      { id: 'outfit_cloud', name: '☁️ 雲朵棉花糖魔法衣', price: 0, prizeOnly: true, prizeHint: '每日寶箱盲盒限定', def: 34, hp: 95, desc: '【每日寶箱限定】軟綿綿粉藍雲朵洋裝，每天達標開箱免費抽！', color: '#E0F2FE', trim: '#F9A8D4', cape: '#BAE6FD' },
+      { id: 'outfit_flame_cape', name: '🔥 錯題終結者披風', price: 0, prizeOnly: true, prizeHint: '累計克服 10 題錯題獎品', def: 44, hp: 125, desc: '【破關懸賞限定】累計讓 10 題錯題真正畢業免費獲得！燃燒弱點的紅金披風！', color: '#B91C1C', trim: '#FDE047', cape: '#EA580C' },
+      { id: 'outfit_phantom_cloak', name: '🧣 幻影星紗斗篷', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #4 首殺掉落', def: 48, hp: 135, desc: '【魔王首殺限定】擊敗「素養迷宮幻影」直接爆出！星紗紫紅幻影披風！', color: '#9D174D', trim: '#FDE047', cape: '#6D28D9' },
+      { id: 'outfit_celestial', name: '🌌 蒼穹星神聖衣', price: 2200, mythic: true, def: 68, hp: 200, desc: '【傳說神裝】星辰織就的神聖戰衣，超高防禦與生命加成！', color: '#1D4ED8', trim: '#FDE047', cape: '#4338CA' },
+      { id: 'outfit_genesis_armor', name: '👑 創世滿分金龍聖鎧', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #7 終極首殺掉落', def: 76, hp: 230, desc: '【終極魔王限定】擊敗「滿分無雙創世神龍」爆出的至高黃金聖鎧！', color: '#D97706', trim: '#FEF08A', cape: '#7C3AED' }
     ],
     hat: [
       { id: 'hat_none', name: '俐落原髮型', price: 0, crit: 0, hp: 0, desc: '清爽好心情！' },
@@ -44,6 +71,10 @@
       { id: 'hat_halo', name: '守護天使光環', price: 650, crit: 22, hp: 70, desc: '專防粗心手滑的黃金光環' },
       { id: 'hat_butterfly', name: '🦋 精靈羽翼頭飾', price: 920, crit: 27, hp: 92, desc: '幻彩蝴蝶雙翼與星鑽髮冠，輕盈優雅又高暴擊！' },
       { id: 'hat_detective', name: '🎩 傳說神探帽', price: 0, crit: 25, hp: 85, achievementCases: 10, desc: '【隱藏限定】偵探所破滿 10 案免費解鎖！終極神探榮耀！' },
+      { id: 'hat_strawberry', name: '🍓 草莓奶油髮箍', price: 0, prizeOnly: true, prizeHint: '每日寶箱盲盒限定', crit: 11, hp: 35, desc: '【每日寶箱限定】香甜可愛的雙草莓奶油髮箍，每天開箱免費抽！' },
+      { id: 'hat_slime_crown', name: '👑 果凍王冠', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #1 首殺掉落', crit: 14, hp: 45, desc: '【魔王首殺限定】擊敗「粗心史萊姆王」免費爆出！Q 彈翠綠果凍小王冠！' },
+      { id: 'hat_shooting_star', name: '⭐ 流星雙翼耳罩', price: 0, prizeOnly: true, prizeHint: '每日寶箱盲盒限定', crit: 18, hp: 55, desc: '【每日寶箱限定】閃耀金星的毛絨流星耳罩，專心解題必備！' },
+      { id: 'hat_star_tiara', name: '🌟 星鑽滿分皇冠', price: 0, prizeOnly: true, prizeHint: '單場 ≥20 題達 ≥90 分獎品', crit: 20, hp: 65, desc: '【高分懸賞限定】單場 20 題以上測驗考到 ≥90 分免費領取！' },
       { id: 'hat_valkyrie', name: '👑 輝耀女武神冠', price: 1600, mythic: true, crit: 32, hp: 120, desc: '【傳說神裝】金羽冠冕，大幅提升暴擊率與生命上限！' }
     ],
     weapon: [
@@ -56,6 +87,10 @@
       { id: 'wp_rainbow', name: '傳說彩虹羽翼杖', price: 850, atk: 68, crit: 8, desc: '五科制霸終極神器！' },
       { id: 'wp_twinblade', name: '⚡ 雷霆光之雙刃', price: 1450, atk: 86, crit: 9, def: 6, desc: '天藍與雷金交織的雙重光刃，連擊爆發力驚人！' },
       { id: 'wp_magnifier', name: '🔍 神探放大鏡', price: 0, atk: 52, crit: 12, achievementCases: 3, desc: '【隱藏限定】偵探所破滿 3 案免費解鎖！專照出題目陷阱！' },
+      { id: 'wp_lollipop', name: '🍭 彩虹棒棒糖魔杖', price: 0, prizeOnly: true, prizeHint: '每日寶箱盲盒限定', atk: 38, crit: 6, desc: '【每日寶箱限定】旋轉七彩棒棒糖魔法杖，甜蜜擊碎粗心怪！' },
+      { id: 'wp_trophy_wand', name: '🏆 滿分榮耀獎盃杖', price: 0, prizeOnly: true, prizeHint: '任一場 ≥5 題拿 100 分獎品', atk: 46, crit: 8, desc: '【滿分懸賞限定】任一場 5 題以上拿到 100 分免費獲得！閃耀 100 分黃金獎盃杖！' },
+      { id: 'wp_geo_blade', name: '📐 黃金量角星劍', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #2 首殺掉落', atk: 54, crit: 9, desc: '【魔王首殺限定】擊敗「等腰幾何巨龍」免費爆出！刻有 180° 星芒的幾何聖劍！' },
+      { id: 'wp_alch_flask', name: '🧪 紫焰魔導燒瓶杖', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #3 首殺掉落', atk: 66, def: 10, crit: 8, desc: '【魔王首殺限定】擊敗「酸鹼實驗魔像」免費爆出！盛滿紫高麗菜魔液的鍊金法杖！' },
       { id: 'wp_excalibur', name: '⚔️ 創世極光聖劍', price: 2800, mythic: true, atk: 105, crit: 10, def: 10, desc: '【傳說神裝】斬斷一切考卷難題的極光聖劍，全能神級火力！' }
     ],
     pet: [
@@ -103,6 +138,21 @@
         id: 'pet_celestial_serpent', name: '🌟 聖域翡翠神龍蛇', price: 3600, mythic: true, atk: 55, def: 28, hp: 130,
         desc: '【傳說神獸】翡翠小靈蛇的終極覺醒型態！三連聖光毒牙＋雙重守護！',
         petSkill: { id: 'celestial_fang', name: '🌟 蒼穹翠玉三連斬', mult: 2.25, hits: 3, poisonBase: 70, poisonTurns: 2, healPct: 0.18, shieldPct: 0.30, desc: '3 段極光毒牙斬＋強力劇毒＋回血 18%＋30% 聖域減傷！' }
+      },
+      {
+        id: 'pet_gold_chick', name: '🐥 黃金滿分小鳳凰', price: 0, prizeOnly: true, prizeHint: '累計 3 次 100 分獎品', atk: 32, def: 16, hp: 80, crit: 8,
+        desc: '【滿分三冠王限定】累計拿到 3 次 ≥5 題 100 分免費孵化！會發光的金羽小鳳凰！',
+        petSkill: { id: 'gold_phoenix', name: '🐥 滿分金羽連擊', mult: 1.95, hits: 2, healPct: 0.20, bonusCrit: 15, desc: '2 段滿分金羽連擊（暴擊 +15%）＋回復 20% 生命！' }
+      },
+      {
+        id: 'pet_holmes_pup', name: '🐕 福爾摩斯偵探犬', price: 0, prizeOnly: true, prizeHint: '偵探所破滿 16 案免費解鎖', achievementCases: 16, atk: 40, def: 20, hp: 95, crit: 10,
+        desc: '【隱藏神探限定】偵探所破滿 16 案免費領養！戴著格子偵探帽的超級神犬！',
+        petSkill: { id: 'holmes_bite', name: '🐕 真相追蹤連咬', mult: 2.05, hits: 2, breakTurns: 2, bonusCrit: 15, desc: '2 段真相追蹤連擊（暴擊 +15%）＋令魔王破防 2 回合！' }
+      },
+      {
+        id: 'pet_shadow_dragon', name: '🐲 黑龍皇小神龍', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #5 首殺掉落', atk: 44, def: 22, hp: 105, crit: 9,
+        desc: '【魔王首殺限定】擊敗「期末考終極黑龍王」馴服的超酷暗金小龍王！',
+        petSkill: { id: 'shadow_flame', name: '🐲 黑炎龍皇破滅彈', mult: 2.15, hits: 2, breakTurns: 2, atkBuffTurns: 2, atkBuffPct: 0.25, desc: '2 段黑炎轟炸＋破防 2 回合＋攻擊力 +25%！' }
       }
     ],
     bg: [
@@ -111,7 +161,10 @@
       { id: 'bg_sakura_garden', name: '🌸 粉紅櫻花庭院', price: 520, hp: 50, def: 6, desc: '花瓣輕舞的夢幻春日粉櫻庭院' },
       { id: 'bg_coral_palace', name: '🐚 深海珊瑚宮殿', price: 780, hp: 70, def: 10, desc: '波光粼粼、珊瑚與泡泡漂浮的夢幻海底宮殿' },
       { id: 'bg_aurora_snow', name: '❄️ 極光魔法雪原', price: 1100, hp: 95, atk: 10, crit: 5, desc: '綠藍紫極光閃耀夜空的夢幻奇蹟雪原！' },
-      { id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部', price: 0, hp: 120, atk: 15, crit: 8, achievementCases: 12, desc: '【隱藏限定】偵探所破滿 12 案免費解鎖！藏書與線索牆滿載的頂級總部！' }
+      { id: 'bg_rainbow_sky', name: '🌈 彩虹奇蹟天空橋', price: 0, prizeOnly: true, prizeHint: '每日寶箱盲盒限定', hp: 85, def: 10, crit: 5, desc: '【每日寶箱限定】飛越雲端的七色彩虹天空橋，每天開箱免費抽！' },
+      { id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部', price: 0, hp: 120, atk: 15, crit: 8, achievementCases: 12, desc: '【隱藏限定】偵探所破滿 12 案免費解鎖！藏書與線索牆滿載的頂級總部！' },
+      { id: 'bg_twin_temple', name: '🌌 雙子星河神殿', price: 0, prizeOnly: true, prizeHint: '擊敗 Boss #6 首殺掉落', hp: 115, atk: 14, crit: 7, desc: '【魔王首殺限定】擊敗「星界雙子試煉王」開啟的星月雙子神殿！' },
+      { id: 'bg_golden_hall', name: '🏆 黃金滿分榮耀殿堂', price: 0, prizeOnly: true, prizeHint: '偵探所全破 20 案終極解鎖', achievementCases: 20, hp: 140, atk: 18, crit: 10, desc: '【終極傳說限定】科學偵探所 20/20 全破榮耀解鎖！滿分黃金聖殿！' }
     ]
   };
 
@@ -121,56 +174,56 @@
       color: '#10B981', accent: '#047857',
       hp: 520, def: 10, atk: 68, ultAtk: 135, ultEvery: 3, ultName: '粗心大跳躍',
       weakLabel: '無（新手暖身關）', weakSkills: [],
-      rewardCoins: 180, rewardTickets: 1, firstClearCoins: 150,
-      firstClearDrop: { type: 'title', id: 'title_slime', label: '🛡️ 粗心剋星' }
+      rewardCoins: 180, rewardTickets: 1, firstClearCoins: 150, firstClearWish: 2,
+      firstClearDrop: { type: 'title', id: 'title_slime', label: '🛡️ 粗心剋星', gearCat: 'hat', gearId: 'hat_slime_crown', gearName: '👑 果凍王冠' }
     },
     {
       id: 'boss_dragon_geo', lv: 12, name: '📐 等腰幾何巨龍', subtitle: '鎮守三角形與角度迷陣',
       color: '#2563EB', accent: '#1E3A8A',
       hp: 740, def: 20, atk: 102, ultAtk: 210, ultEvery: 3, ultName: '鈍角吐息炮',
-      weakLabel: '🦊 火狐／🦋 精靈蝶（高暴擊連擊 ×1.35）', weakSkills: ['fox_flare', 'fairy_flutter', 'unicorn_prism', 'celestial_fang'],
-      rewardCoins: 300, rewardTickets: 1, firstClearCoins: 250,
-      firstClearDrop: { type: 'title', id: 'title_geo', label: '📐 幾何馴龍師' }
+      weakLabel: '🦊 火狐／🦋 精靈蝶／🐥 金鳳凰（暴擊連擊 ×1.35）', weakSkills: ['fox_flare', 'fairy_flutter', 'unicorn_prism', 'celestial_fang', 'gold_phoenix'],
+      rewardCoins: 300, rewardTickets: 1, firstClearCoins: 250, firstClearWish: 2,
+      firstClearDrop: { type: 'title', id: 'title_geo', label: '📐 幾何馴龍師', gearCat: 'weapon', gearId: 'wp_geo_blade', gearName: '📐 黃金量角星劍' }
     },
     {
       id: 'boss_golem', lv: 18, name: '🧪 酸鹼實驗魔像', subtitle: '紫高麗菜汁與石蕊試紙守護者',
       color: '#7C3AED', accent: '#4C1D95',
       hp: 1220, def: 34, atk: 148, ultAtk: 320, ultEvery: 3, ultName: '酸鹼衝擊重拳',
-      weakLabel: '🦉 貓頭鷹博士／🐉 彩虹飛龍（破防必殺 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath'],
-      rewardCoins: 480, rewardTickets: 1, firstClearCoins: 350,
-      firstClearDrop: { type: 'title', id: 'title_golem', label: '🧪 鍊金破魔者' }
+      weakLabel: '🦉 貓頭鷹／🐉 飛龍／🐕 偵探犬（破防必殺 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath', 'holmes_bite', 'shadow_flame'],
+      rewardCoins: 480, rewardTickets: 1, firstClearCoins: 350, firstClearWish: 2,
+      firstClearDrop: { type: 'title', id: 'title_golem', label: '🧪 鍊金破魔者', gearCat: 'weapon', gearId: 'wp_alch_flask', gearName: '🧪 紫焰魔導燒瓶杖' }
     },
     {
       id: 'boss_phantom', lv: 25, name: '🌀 素養迷宮幻影', subtitle: '跨科長文閱讀與圖表陷阱大師',
       color: '#DB2777', accent: '#831843',
       hp: 2200, def: 56, atk: 215, ultAtk: 500, ultEvery: 3, ultName: '陷阱題海漩渦',
       weakLabel: '🐍 翡翠小靈蛇／🌟 聖域神龍蛇（劇毒 ×1.35）', weakSkills: ['jade_fang', 'celestial_fang'],
-      rewardCoins: 750, rewardTickets: 2, firstClearCoins: 500,
-      firstClearDrop: { type: 'title', id: 'title_phantom', label: '🌀 素養破局者' }
+      rewardCoins: 750, rewardTickets: 2, firstClearCoins: 500, firstClearWish: 2,
+      firstClearDrop: { type: 'title', id: 'title_phantom', label: '🌀 素養破局者', gearCat: 'outfit', gearId: 'outfit_phantom_cloak', gearName: '🧣 幻影星紗斗篷' }
     },
     {
       id: 'boss_blackdragon', lv: 35, name: '🐉 期末考終極黑龍王', subtitle: '五科總決戰・終極守護魔王',
       color: '#0F172A', accent: '#DC2626',
       hp: 3800, def: 82, atk: 295, ultAtk: 720, ultEvery: 3, ultName: '終焉滿分審判焰',
-      weakLabel: '🐰 月光玉兔／🦄 獨角獸／🐱 奶油貓（療癒護盾 ×1.35）', weakSkills: ['cat_heal', 'moon_hop', 'unicorn_prism', 'jade_fang', 'celestial_fang'],
-      rewardCoins: 1200, rewardTickets: 3, firstClearCoins: 800,
-      firstClearDrop: { type: 'title', id: 'title_dragon', label: '👑 期末考屠龍至尊' }
+      weakLabel: '🐰 玉兔／🦄 獨角獸／🐥 金鳳凰（療癒護盾 ×1.35）', weakSkills: ['cat_heal', 'moon_hop', 'unicorn_prism', 'jade_fang', 'celestial_fang', 'gold_phoenix'],
+      rewardCoins: 1200, rewardTickets: 3, firstClearCoins: 800, firstClearWish: 3,
+      firstClearDrop: { type: 'title', id: 'title_dragon', label: '👑 期末考屠龍至尊', gearCat: 'pet', gearId: 'pet_shadow_dragon', gearName: '🐲 黑龍皇小神龍' }
     },
     {
       id: 'boss_twins', lv: 42, name: '🌌 星界雙子試煉王', subtitle: '星辰引力與幾何雙星的隱藏守護者',
       color: '#312E81', accent: '#38BDF8',
       hp: 5800, def: 110, atk: 375, ultAtk: 940, ultEvery: 2, ultName: '雙星引力崩壞',
-      weakLabel: '🦉 貓頭鷹／🐶 柴犬／🐉 飛龍／🦄 獨角獸（破防增攻 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath', 'shiba_roar', 'unicorn_prism'],
-      rewardCoins: 1600, rewardTickets: 3, firstClearCoins: 1000,
-      firstClearDrop: { type: 'title', id: 'title_twins', label: '🌌 星界征服者' }
+      weakLabel: '🦉 貓頭鷹／🐉 飛龍／🐲 黑龍皇／🐕 偵探犬（破防增攻 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath', 'shiba_roar', 'unicorn_prism', 'holmes_bite', 'shadow_flame'],
+      rewardCoins: 1600, rewardTickets: 3, firstClearCoins: 1000, firstClearWish: 3,
+      firstClearDrop: { type: 'title', id: 'title_twins', label: '🌌 星界征服者', gearCat: 'bg', gearId: 'bg_twin_temple', gearName: '🌌 雙子星河神殿' }
     },
     {
       id: 'boss_genesis', lv: 50, name: '👑 滿分無雙創世神龍', subtitle: '凌駕五科之巔的終極創世聖龍',
       color: '#F59E0B', accent: '#7C3AED',
       hp: 8200, def: 138, atk: 445, ultAtk: 1150, ultEvery: 2, ultName: '創世滿分星河裁決',
       weakLabel: '✨ 集滿 ≥2 組主題套裝共鳴（全傷害 ×1.25！）', weakSkills: [], weakSetCount: 2,
-      rewardCoins: 2200, rewardTickets: 4, firstClearCoins: 1500,
-      firstClearDrop: { type: 'title', id: 'title_genesis', label: '👑 滿分創世神話' }
+      rewardCoins: 2200, rewardTickets: 4, firstClearCoins: 1500, firstClearWish: 4,
+      firstClearDrop: { type: 'title', id: 'title_genesis', label: '👑 滿分創世神話', gearCat: 'outfit', gearId: 'outfit_genesis_armor', gearName: '👑 創世滿分金龍聖鎧' }
     }
   ];
 
@@ -214,7 +267,9 @@
     { cases: 3, cat: 'weapon', id: 'wp_magnifier', name: '🔍 神探放大鏡' },
     { cases: 6, cat: 'outfit', id: 'outfit_detective', name: '🕵️‍♀️ 科學偵探斗篷' },
     { cases: 10, cat: 'hat', id: 'hat_detective', name: '🎩 傳說神探帽' },
-    { cases: 12, cat: 'bg', id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部' }
+    { cases: 12, cat: 'bg', id: 'bg_detective_hq', name: '🕵️‍♀️ 皇家科學偵探總部' },
+    { cases: 16, cat: 'pet', id: 'pet_holmes_pup', name: '🐕 福爾摩斯偵探犬' },
+    { cases: 20, cat: 'bg', id: 'bg_golden_hall', name: '🏆 黃金滿分榮耀殿堂' }
   ];
 
   const DEFAULT_OWNED = ['outfit_novice', 'hat_none', 'wp_pencil', 'pet_none', 'bg_meadow'];
@@ -479,6 +534,8 @@
       closeShop();
       closeDetective();
       closeArena();
+      closePrizeHall();
+      closePrizePopup();
     }
     const btn = document.getElementById('btn-focus-mode');
     if (btn) {
@@ -545,6 +602,67 @@
     return newlyUnlocked;
   }
 
+  function syncBossGear(rpg) {
+    const cleared = new Set(Array.isArray(rpg.bossCleared) ? rpg.bossCleared : []);
+    const newlyUnlocked = [];
+    BOSS_ROSTER.forEach((b) => {
+      const drop = b.firstClearDrop;
+      if (drop && drop.gearId && cleared.has(b.id) && !rpg.owned.includes(drop.gearId)) {
+        rpg.owned.push(drop.gearId);
+        newlyUnlocked.push({ cat: drop.gearCat, gearId: drop.gearId, gearName: drop.gearName, title: `${b.name} 首殺獎勵` });
+      }
+    });
+    return newlyUnlocked;
+  }
+
+  function getMilestoneMetrics(progress) {
+    const hist = (progress && Array.isArray(progress.history)) ? progress.history : [];
+    const recs = (progress && progress.records && typeof progress.records === 'object') ? progress.records : {};
+    let perfectCount = 0;
+    let big20HighCount = 0;
+    hist.forEach((h) => {
+      if (!h || typeof h !== 'object') return;
+      const tot = Number(h.total) || 0;
+      const sc = Number(h.score) || 0;
+      if (tot >= 5 && sc === 100) perfectCount += 1;
+      if (tot >= 20 && sc >= 90) big20HighCount += 1;
+    });
+    let graduatedCount = 0;
+    Object.values(recs).forEach((r) => {
+      if (r && (Number(r.wrongCount) || 0) > 0 && !r.activeMistake) graduatedCount += 1;
+    });
+    return { perfectCount, big20HighCount, graduatedCount };
+  }
+
+  function syncMilestonePrizes(progress) {
+    if (!progress || !progress.rpg) return [];
+    const rpg = progress.rpg;
+    if (!Array.isArray(rpg.claimedPrizes)) rpg.claimedPrizes = [];
+    const m = getMilestoneMetrics(progress);
+    const newlyUnlocked = [];
+    MILESTONE_PRIZES.forEach((p) => {
+      let val = 0;
+      if (p.id === 'ms_first100' || p.id === 'ms_triple100') val = m.perfectCount;
+      else if (p.id === 'ms_big20_90') val = m.big20HighCount;
+      else if (p.id === 'ms_grad10') val = m.graduatedCount;
+      if (val >= p.target && !rpg.owned.includes(p.gearId)) {
+        rpg.owned.push(p.gearId);
+        if (!rpg.claimedPrizes.includes(p.id)) rpg.claimedPrizes.push(p.id);
+        newlyUnlocked.push(p);
+      }
+    });
+    return newlyUnlocked;
+  }
+
+  function ensureItemsObj(raw) {
+    const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    return {
+      potion_ult: Math.max(0, Number(src.potion_ult) || 0),
+      charm_shield: Math.max(0, Number(src.charm_shield) || 0),
+      candy_crit: Math.max(0, Number(src.candy_crit) || 0)
+    };
+  }
+
   function ensureRpgState(progress) {
     if (!progress || typeof progress !== 'object') return null;
     if (!progress.rpg || typeof progress.rpg !== 'object') {
@@ -565,6 +683,8 @@
         starLevels: {},
         arenaBonusAwarded: true,
         dailyClaims: {},
+        items: { potion_ult: 1, charm_shield: 1, candy_crit: 1 },
+        claimedPrizes: [],
         updatedAt: Date.now()
       };
     } else {
@@ -592,7 +712,15 @@
         r.bossTickets = Math.max(0, Number(r.bossTickets) || 0);
       }
       r.dailyClaims = pruneDailyClaims(r.dailyClaims);
+      if (!r.items || typeof r.items !== 'object') {
+        r.items = { potion_ult: 1, charm_shield: 1, candy_crit: 1 };
+      } else {
+        r.items = ensureItemsObj(r.items);
+      }
+      r.claimedPrizes = Array.isArray(r.claimedPrizes) ? Array.from(new Set(r.claimedPrizes)) : [];
       syncAchievementGear(r);
+      syncBossGear(r);
+      syncMilestonePrizes(progress);
       r.updatedAt = Number(r.updatedAt) || Date.now();
     }
     return progress.rpg;
@@ -689,6 +817,51 @@
         <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#D97706" stroke-width="1.8"/>
       </g>`;
     }
+    if (bgId === 'bg_rainbow_sky') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#E0F2FE"/>
+        <path d="M12 106 A68 62 0 0 1 148 106" fill="none" stroke="#F43F5E" stroke-width="6"/>
+        <path d="M18 106 A62 56 0 0 1 142 106" fill="none" stroke="#FB923C" stroke-width="6"/>
+        <path d="M24 106 A56 50 0 0 1 136 106" fill="none" stroke="#FACC15" stroke-width="6"/>
+        <path d="M30 106 A50 44 0 0 1 130 106" fill="none" stroke="#4ADE80" stroke-width="6"/>
+        <path d="M36 106 A44 38 0 0 1 124 106" fill="none" stroke="#38BDF8" stroke-width="6"/>
+        <path d="M42 106 A38 32 0 0 1 118 106" fill="none" stroke="#A78BFA" stroke-width="6"/>
+        <g fill="#FFFFFF">
+          <ellipse cx="24" cy="110" rx="22" ry="12"/><ellipse cx="44" cy="114" rx="18" ry="10"/>
+          <ellipse cx="136" cy="110" rx="22" ry="12"/><ellipse cx="116" cy="114" rx="18" ry="10"/>
+          <ellipse cx="80" cy="118" rx="34" ry="12"/>
+        </g>
+        <circle cx="28" cy="24" r="2.2" fill="#FDE047"/><circle cx="134" cy="26" r="2.2" fill="#FDE047"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#93C5FD" stroke-width="1.5"/>
+      </g>`;
+    }
+    if (bgId === 'bg_twin_temple') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#1E1B4B"/>
+        <circle cx="32" cy="28" r="11" fill="#FACC15" opacity="0.88"/>
+        <circle cx="128" cy="28" r="11" fill="#38BDF8" opacity="0.88"/>
+        <circle cx="132" cy="25" r="8.5" fill="#1E1B4B"/>
+        <ellipse cx="80" cy="54" rx="58" ry="18" fill="none" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <rect x="16" y="64" width="12" height="50" fill="#312E81" stroke="#A5B4FC" stroke-width="1.2"/>
+        <rect x="132" y="64" width="12" height="50" fill="#312E81" stroke="#A5B4FC" stroke-width="1.2"/>
+        <path d="M0 108 L160 108 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#312E81"/>
+        <circle cx="80" cy="20" r="2" fill="#FEF08A"/><circle cx="60" cy="34" r="1.4" fill="#E0E7FF"/><circle cx="102" cy="34" r="1.4" fill="#BAE6FD"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#818CF8" stroke-width="1.6"/>
+      </g>`;
+    }
+    if (bgId === 'bg_golden_hall') {
+      return `<g>
+        <rect x="0" y="0" width="160" height="132" rx="14" fill="#FFFBEB"/>
+        <polygon points="80,8 28,112 132,112" fill="#FEF08A" opacity="0.38"/>
+        <rect x="12" y="34" width="14" height="78" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>
+        <rect x="134" y="34" width="14" height="78" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>
+        <path d="M12 34 Q80 10 148 34" fill="none" stroke="#D97706" stroke-width="2.4"/>
+        <path d="M0 108 L160 108 L160 118 Q160 132 146 132 L14 132 Q0 132 0 118 Z" fill="#F59E0B"/>
+        <polygon points="48,108 112,108 124,132 36,132" fill="#DC2626"/>
+        <circle cx="80" cy="22" r="5" fill="#FACC15" stroke="#B45309" stroke-width="1.4"/>
+        <rect x="1" y="1" width="158" height="130" rx="13" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+      </g>`;
+    }
     return `<g>
       <rect x="0" y="0" width="160" height="132" rx="14" fill="#E0F2FE"/>
       <circle cx="134" cy="24" r="17" fill="#FEF08A" opacity="0.45"/>
@@ -725,6 +898,30 @@
       return `<g>
         <path d="M54 88 Q61 80 68 88 Q75 80 82 88" fill="none" stroke="#A5F3FC" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="60" cy="106" r="2" fill="#FEF08A"/><circle cx="76" cy="108" r="2" fill="#A5F3FC"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_cloud') {
+      return `<g>
+        <circle cx="56" cy="104" r="5" fill="#FFFFFF" opacity="0.9"/><circle cx="68" cy="106" r="6" fill="#FFFFFF" opacity="0.9"/><circle cx="80" cy="104" r="5" fill="#FFFFFF" opacity="0.9"/>
+        <circle cx="68" cy="88" r="3" fill="#F472B6"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_flame_cape') {
+      return `<g>
+        <polygon points="62,108 68,94 74,108 68,104" fill="#FDE047" stroke="#EA580C" stroke-width="1.2"/>
+        <circle cx="56" cy="96" r="2" fill="#FEF08A"/><circle cx="80" cy="96" r="2" fill="#FEF08A"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_phantom_cloak') {
+      return `<g>
+        <polygon points="68,84 72,94 68,104 64,94" fill="#38BDF8" stroke="#FEF08A" stroke-width="1.2"/>
+        <circle cx="54" cy="102" r="2" fill="#FDE047"/><circle cx="82" cy="102" r="2" fill="#FDE047"/>
+      </g>`;
+    }
+    if (outfitId === 'outfit_genesis_armor') {
+      return `<g>
+        <polygon points="54,82 68,92 82,82 78,102 68,110 58,102" fill="#FEF08A" stroke="#7C3AED" stroke-width="1.6"/>
+        <circle cx="68" cy="96" r="3.5" fill="#38BDF8" stroke="#1D4ED8" stroke-width="1.2"/>
       </g>`;
     }
     return '';
@@ -864,6 +1061,44 @@
         <circle cx="11.5" cy="26" r="1.8" fill="#FDA4AF" opacity="0.85"/>
       </g>`;
     }
+    if (petId === 'pet_gold_chick') {
+      return `<g transform="translate(108,80)">
+        <ellipse cx="22" cy="42" rx="14" ry="4" fill="rgba(245,158,11,0.2)"/>
+        <polygon points="6,26 0,16 12,22" fill="#F59E0B" stroke="#B45309" stroke-width="1.4"/>
+        <polygon points="38,26 44,16 32,22" fill="#F59E0B" stroke="#B45309" stroke-width="1.4"/>
+        <circle cx="22" cy="28" r="13" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+        <polygon points="17,15 22,8 27,15" fill="#F97316" stroke="#B45309" stroke-width="1.3"/>
+        <circle cx="17" cy="26" r="2.2" fill="#1E293B"/><circle cx="27" cy="26" r="2.2" fill="#1E293B"/>
+        <polygon points="20,29 24,29 22,33" fill="#EA580C"/>
+        <circle cx="13" cy="30" r="2" fill="#FDA4AF"/><circle cx="31" cy="30" r="2" fill="#FDA4AF"/>
+      </g>`;
+    }
+    if (petId === 'pet_holmes_pup') {
+      return `<g transform="translate(108,78)">
+        <ellipse cx="22" cy="44" rx="15" ry="4.5" fill="rgba(15,23,42,0.14)"/>
+        <ellipse cx="22" cy="34" rx="12" ry="9" fill="#D97706" stroke="#78350F" stroke-width="1.8"/>
+        <circle cx="22" cy="22" r="10" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/>
+        <ellipse cx="12" cy="24" rx="3.5" ry="6.5" fill="#92400E" stroke="#78350F" stroke-width="1.3"/>
+        <ellipse cx="32" cy="24" rx="3.5" ry="6.5" fill="#92400E" stroke="#78350F" stroke-width="1.3"/>
+        <path d="M12 14 Q22 6 32 14 Z" fill="#78350F" stroke="#451A03" stroke-width="1.5"/>
+        <line x1="9" y1="14" x2="35" y2="14" stroke="#FDE047" stroke-width="2"/>
+        <circle cx="18" cy="22" r="2" fill="#0F172A"/><circle cx="26" cy="22" r="2" fill="#0F172A"/>
+        <ellipse cx="22" cy="26" rx="2.5" ry="1.8" fill="#1E293B"/>
+      </g>`;
+    }
+    if (petId === 'pet_shadow_dragon') {
+      return `<g transform="translate(104,74)">
+        <ellipse cx="26" cy="48" rx="18" ry="5" fill="rgba(124,58,237,0.2)"/>
+        <polygon points="10,28 0,14 16,22" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.6"/>
+        <polygon points="42,28 52,14 36,22" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.6"/>
+        <ellipse cx="26" cy="34" rx="14" ry="11" fill="#1E293B" stroke="#FACC15" stroke-width="2"/>
+        <polygon points="17,22 14,12 22,19" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
+        <polygon points="35,22 38,12 30,19" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
+        <circle cx="21" cy="31" r="2.4" fill="#FDE047"/><circle cx="31" cy="31" r="2.4" fill="#FDE047"/>
+        <circle cx="21" cy="31" r="1.1" fill="#DC2626"/><circle cx="31" cy="31" r="1.1" fill="#DC2626"/>
+        <path d="M21 38 L26 40 L31 38" fill="none" stroke="#FACC15" stroke-width="1.6"/>
+      </g>`;
+    }
     return '';
   }
 
@@ -942,6 +1177,39 @@
         <ellipse cx="-14" cy="22" rx="7" ry="4.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.3" transform="rotate(16 -14 22)"/>
         <ellipse cx="14" cy="22" rx="7" ry="4.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.3" transform="rotate(-16 14 22)"/>
         <polygon points="0,6 4,13 0,18 -4,13" fill="#FEF08A" stroke="#D97706" stroke-width="1.3"/>
+      </g>`;
+    }
+    if (hatId === 'hat_strawberry') {
+      return `<g transform="translate(68,12)">
+        <path d="M-22 22 A22 18 0 0 1 22 22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+        <path d="M-22 22 A22 18 0 0 1 22 22" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <circle cx="-13" cy="10" r="6" fill="#F43F5E" stroke="#BE185D" stroke-width="1.5"/>
+        <circle cx="13" cy="10" r="6" fill="#F43F5E" stroke="#BE185D" stroke-width="1.5"/>
+        <polygon points="-16,5 -13,2 -10,5" fill="#22C55E"/>
+        <polygon points="10,5 13,2 16,5" fill="#22C55E"/>
+        <circle cx="-13" cy="11" r="1" fill="#FEF08A"/><circle cx="13" cy="11" r="1" fill="#FEF08A"/>
+      </g>`;
+    }
+    if (hatId === 'hat_slime_crown') {
+      return `<g transform="translate(68,8)">
+        <path d="M-20 22 Q-20 8 0 6 Q20 8 20 22 Z" fill="#34D399" stroke="#047857" stroke-width="2"/>
+        <polygon points="-12,10 -8,1 -2,8 0,0 2,8 8,1 12,10" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+        <circle cx="-6" cy="15" r="2" fill="#0F172A"/><circle cx="6" cy="15" r="2" fill="#0F172A"/>
+      </g>`;
+    }
+    if (hatId === 'hat_shooting_star') {
+      return `<g transform="translate(68,14)">
+        <path d="M-26 24 A26 22 0 0 1 26 24" fill="none" stroke="#F59E0B" stroke-width="4"/>
+        <circle cx="-26" cy="28" r="7" fill="#FEF08A" stroke="#D97706" stroke-width="1.8"/>
+        <circle cx="26" cy="28" r="7" fill="#FEF08A" stroke="#D97706" stroke-width="1.8"/>
+        <polygon points="0,0 3,6 9,6 4,10 6,16 0,12 -6,16 -4,10 -9,6 -3,6" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (hatId === 'hat_star_tiara') {
+      return `<g transform="translate(68,8)">
+        <path d="M-22 22 L-16 10 L-6 16 L0 2 L6 16 L16 10 L22 22 Z" fill="#38BDF8" stroke="#1D4ED8" stroke-width="1.8"/>
+        <polygon points="0,6 3,12 0,18 -3,12" fill="#FEF08A" stroke="#D97706" stroke-width="1.2"/>
+        <circle cx="-13" cy="16" r="2.2" fill="#FDE047"/><circle cx="13" cy="16" r="2.2" fill="#FDE047"/>
       </g>`;
     }
     return '';
@@ -1031,6 +1299,37 @@
           <rect x="8" y="45" width="12" height="4" rx="1.5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2"/>
           <rect x="12.5" y="49" width="3" height="10" rx="1" fill="#1E293B"/>
         </g>
+      </g>`;
+    }
+    if (wpId === 'wp_lollipop') {
+      return `<g transform="translate(12,46) rotate(-18)">
+        <line x1="12" y1="22" x2="12" y2="66" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="12" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+        <circle cx="12" cy="12" r="8" fill="none" stroke="#FEF08A" stroke-width="2.4"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="#38BDF8" stroke-width="2"/>
+      </g>`;
+    }
+    if (wpId === 'wp_trophy_wand') {
+      return `<g transform="translate(12,42) rotate(-16)">
+        <line x1="12" y1="26" x2="12" y2="66" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M2 6 L22 6 L19 20 Q12 27 5 20 Z" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
+        <text x="12" y="18" font-size="8" font-weight="bold" text-anchor="middle" fill="#92400E">100</text>
+      </g>`;
+    }
+    if (wpId === 'wp_geo_blade') {
+      return `<g transform="translate(14,36) rotate(-20)">
+        <polygon points="10,0 16,14 14,50 6,50 4,14" fill="#FDE047" stroke="#1D4ED8" stroke-width="2"/>
+        <polygon points="10,12 13,28 7,28" fill="#38BDF8"/>
+        <path d="M0 50 A10 10 0 0 1 20 50 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.6"/>
+        <rect x="8" y="50" width="4" height="14" rx="1.5" fill="#1E293B"/>
+      </g>`;
+    }
+    if (wpId === 'wp_alch_flask') {
+      return `<g transform="translate(12,42) rotate(-18)">
+        <line x1="12" y1="28" x2="12" y2="66" stroke="#6D28D9" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M8 4 L16 4 L16 12 L22 24 Q12 30 2 24 L8 12 Z" fill="#E9D5FF" stroke="#7C3AED" stroke-width="2"/>
+        <path d="M5 19 L19 19 L21 24 Q12 29 3 24 Z" fill="#EC4899"/>
+        <circle cx="10" cy="14" r="2" fill="#34D399"/><circle cx="15" cy="11" r="1.5" fill="#38BDF8"/>
       </g>`;
     }
     return '';
@@ -1249,6 +1548,17 @@
       }
     }
 
+    // 4. v6.0 Battle Consumable Drop (on 100-pt or >=20 Qs >=85%) + Study Milestone Prize Check!
+    let droppedItem = null;
+    if ((total >= 5 && score === 100) || (total >= 20 && score >= 85)) {
+      const itemKeys = Object.keys(BATTLE_ITEMS);
+      const pickedKey = itemKeys[Math.floor(Math.random() * itemKeys.length)];
+      rpg.items = ensureItemsObj(rpg.items);
+      rpg.items[pickedKey] = (rpg.items[pickedKey] || 0) + 1;
+      droppedItem = BATTLE_ITEMS[pickedKey];
+    }
+    const unlockedPrizes = syncMilestonePrizes(progress);
+
     rpg.xp += xpGain;
     rpg.coins += coinGain;
     rpg.updatedAt = Date.now();
@@ -1259,6 +1569,10 @@
       leveledUp = true;
       rpg.coins += 100;
       showToast(`🎉 LEVEL UP！升級成 Lv.${afterInfo.level}【${afterInfo.title}】！獲得 +100 金幣！`, 'levelup');
+    } else if (unlockedPrizes.length > 0) {
+      showToast(`🏆 恭喜解鎖免費限定大獎【${unlockedPrizes.map((p) => p.gearName).join('、')}】！`, 'levelup');
+    } else if (droppedItem) {
+      showToast(`🎁 高分驚喜掉落！獲得打王道具 ${droppedItem.icon}【${droppedItem.name} ×1】！`, 'levelup');
     } else if (bossTicketGain > 0 || ticketGain > 0) {
       const parts = [];
       if (bossTicketGain > 0) parts.push(`⚔️ +${bossTicketGain} 討伐券`);
@@ -1266,7 +1580,7 @@
       showToast(`🎁 完賽獎勵已存入背包：${parts.join('、')}！有空再挑戰！`, 'levelup');
     }
 
-    return { xpGain, coinGain, ticketGain, bossTicketGain, carefulBonus, specialNote, rank, leveledUp, levelInfo: afterInfo };
+    return { xpGain, coinGain, ticketGain, bossTicketGain, carefulBonus, specialNote, rank, leveledUp, levelInfo: afterInfo, droppedItem, unlockedPrizes };
   }
 
   // ================= HOME BAR RENDER =================
@@ -1314,10 +1628,53 @@
     if (homeDetBtn) homeDetBtn.textContent = `🕵️‍♀️ 偵探所（🔎x${rpg.tickets}・${solvedCount}/${totalCases}）`;
     const homeArenaBtn = document.getElementById('btn-home-arena');
     if (homeArenaBtn) homeArenaBtn.textContent = `⚔️ 魔王競技場（x${rpg.bossTickets}）`;
+    const prizeStat = getExclusivePrizeSummary(rpg);
+    const dqNow = getDailyQuestStatus(progress);
+    const navPrize = document.getElementById('btn-prize-hall');
+    if (navPrize) {
+      navPrize.textContent = dqNow.claimableCount > 0
+        ? `🎁 獎品牆（可領 ${dqNow.claimableCount}！）`
+        : `🎁 獎品牆 ${prizeStat.won}/${prizeStat.total}`;
+      navPrize.classList.toggle('has-claim', dqNow.claimableCount > 0);
+    }
+    const homePrizeBtn = document.getElementById('btn-home-prizes');
+    if (homePrizeBtn) {
+      homePrizeBtn.textContent = dqNow.claimableCount > 0
+        ? `🎁 領取 ${dqNow.claimableCount} 個今日獎品！（${prizeStat.won}/${prizeStat.total}）`
+        : `🎁 滿分獎品牆（${prizeStat.won}/${prizeStat.total}）`;
+    }
     renderDailyQuests(progress);
   }
 
-  // ================= 📋 DAILY STUDY QUESTS & 🏆 TROPHY CODEX =================
+  function getExclusivePrizeSummary(rpg) {
+    const ownedSet = new Set((rpg && Array.isArray(rpg.owned)) ? rpg.owned : []);
+    const allExclusiveIds = [];
+    BOSS_ROSTER.forEach((b) => { if (b.firstClearDrop && b.firstClearDrop.gearId) allExclusiveIds.push(b.firstClearDrop.gearId); });
+    MILESTONE_PRIZES.forEach((m) => allExclusiveIds.push(m.gearId));
+    DAILY_BOX_POOL.forEach((d) => allExclusiveIds.push(d.id));
+    ACHIEVEMENT_GEAR.forEach((a) => allExclusiveIds.push(a.id));
+    const unique = Array.from(new Set(allExclusiveIds));
+    const won = unique.filter((id) => ownedSet.has(id)).length;
+    return { won, total: unique.length, ids: unique };
+  }
+
+  function grantDailyBlindBox(rpg) {
+    const unowned = DAILY_BOX_POOL.filter((it) => !rpg.owned.includes(it.id));
+    if (unowned.length > 0) {
+      const picked = unowned[Math.floor(Math.random() * unowned.length)];
+      rpg.owned.push(picked.id);
+      return { type: 'gear', item: picked };
+    }
+    // All 5 daily blind-box items owned -> grant +300 bonus coins + 1 random battle item!
+    rpg.coins += 300;
+    const keys = Object.keys(BATTLE_ITEMS);
+    const k = keys[Math.floor(Math.random() * keys.length)];
+    rpg.items = ensureItemsObj(rpg.items);
+    rpg.items[k] = (rpg.items[k] || 0) + 1;
+    return { type: 'bonus', coins: 300, battleItem: BATTLE_ITEMS[k] };
+  }
+
+  // ================= 📋 DAILY PRIZE MISSIONS (6 QUESTS!) & 🏆 TROPHY CODEX =================
   function getDailyQuestStatus(progress) {
     const tKey = getTodayKey();
     const rpg = ensureRpgState(progress);
@@ -1325,38 +1682,54 @@
     const answered = Math.max(0, Number(today.answered) || 0);
     const mastered = Math.max(0, Number(today.mastered) || 0);
     const hist = (progress && Array.isArray(progress.history)) ? progress.history : [];
-    const highExams = hist.filter((h) => {
-      if (!h || typeof h !== 'object') return false;
+    let highExams = 0;
+    let perfectExams = 0;
+    let big20Exams = 0;
+    hist.forEach((h) => {
+      if (!h || typeof h !== 'object') return;
       const hKey = h.dateKey || formatDateKey(h.at);
-      return hKey === tKey && (Number(h.total) || 0) >= 5 && (Number(h.score) || 0) >= 90;
-    }).length;
+      if (hKey !== tKey) return;
+      const tot = Number(h.total) || 0;
+      const sc = Number(h.score) || 0;
+      if (tot >= 5 && sc >= 90) highExams += 1;
+      if (tot >= 5 && sc === 100) perfectExams += 1;
+      if (tot >= 20 && sc >= 85) big20Exams += 1;
+    });
     const claimedSet = new Set((rpg && rpg.dailyClaims && rpg.dailyClaims[tKey]) || []);
 
     const baseDone = {
-      dq_15: answered >= 15,
-      dq_high: highExams >= 1,
-      dq_master: mastered >= 2 || answered >= 35
+      dq_20: answered >= 20,
+      dq_perfect: perfectExams >= 1,
+      dq_big20: big20Exams >= 1,
+      dq_master: mastered >= 2 || answered >= 40,
+      dq_high3: highExams >= 3
     };
-    const allBaseDone = baseDone.dq_15 && baseDone.dq_high && baseDone.dq_master;
+    const baseDoneCount = Object.values(baseDone).filter(Boolean).length;
 
     const quests = DAILY_QUESTS.map((q) => {
       let done = false;
       let progressText = '';
-      if (q.id === 'dq_15') {
-        done = baseDone.dq_15;
-        progressText = `${Math.min(15, answered)}/15題`;
-      } else if (q.id === 'dq_high') {
-        done = baseDone.dq_high;
-        progressText = `${Math.min(1, highExams)}/1場`;
+      if (q.id === 'dq_20') {
+        done = baseDone.dq_20;
+        progressText = `${Math.min(20, answered)}/20題`;
+      } else if (q.id === 'dq_perfect') {
+        done = baseDone.dq_perfect;
+        progressText = `${Math.min(1, perfectExams)}/1場滿分`;
+      } else if (q.id === 'dq_big20') {
+        done = baseDone.dq_big20;
+        progressText = `${Math.min(1, big20Exams)}/1場20題`;
       } else if (q.id === 'dq_master') {
         done = baseDone.dq_master;
         if (mastered >= 2) progressText = '2/2錯題';
-        else if (answered >= 35) progressText = '35/35題';
-        else progressText = mastered > 0 ? `錯題${mastered}/2` : `${Math.min(35, answered)}/35題`;
+        else if (answered >= 40) progressText = '40/40題';
+        else progressText = mastered > 0 ? `錯題${mastered}/2` : `${Math.min(40, answered)}/40題`;
+      } else if (q.id === 'dq_high3') {
+        done = baseDone.dq_high3;
+        progressText = `${Math.min(3, highExams)}/3場≥90`;
       } else if (q.id === 'dq_sprint') {
-        done = answered >= 80 || allBaseDone;
-        if (allBaseDone) progressText = '3/3任務全滿';
-        else progressText = `${Math.min(80, answered)}/80題`;
+        done = answered >= 60 || baseDoneCount >= 4;
+        if (baseDoneCount >= 4) progressText = '4項任務達標';
+        else progressText = `${Math.min(60, answered)}/60題`;
       }
       const claimed = claimedSet.has(q.id);
       return Object.assign({}, q, { done, claimed, claimable: done && !claimed, progressText });
@@ -1367,6 +1740,8 @@
       answered,
       mastered,
       highExams,
+      perfectExams,
+      big20Exams,
       quests,
       claimableCount: quests.filter((x) => x.claimable).length,
       claimedCount: quests.filter((x) => x.claimed).length,
@@ -1391,11 +1766,42 @@
     rpg.coins += q.coins;
     if (q.bossTickets) rpg.bossTickets = (Number(rpg.bossTickets) || 0) + q.bossTickets;
     if (q.tickets) rpg.tickets = (Number(rpg.tickets) || 0) + q.tickets;
+
+    const lines = [];
+    if (q.coins) lines.push(`🪙 金幣 +${q.coins}`);
+    if (q.bossTickets) lines.push(`⚔️ 魔王討伐券 +${q.bossTickets}`);
+    if (q.tickets) lines.push(`🔎 偵探破案券 +${q.tickets}`);
+
+    let boxRes = null;
+    if (q.itemDrop && BATTLE_ITEMS[q.itemDrop]) {
+      rpg.items = ensureItemsObj(rpg.items);
+      rpg.items[q.itemDrop] = (rpg.items[q.itemDrop] || 0) + 1;
+      const bi = BATTLE_ITEMS[q.itemDrop];
+      lines.push(`${bi.icon} 打王道具：【${bi.name} ×1】（${bi.short}）`);
+    }
+    if (q.dailyBox) {
+      boxRes = grantDailyBlindBox(rpg);
+      if (boxRes.type === 'gear') {
+        lines.unshift(`🎁 每日限定盲盒開出：【${boxRes.item.name}】（永久加入收藏加成！）`);
+      } else {
+        lines.unshift(`🎁 每日盲盒已全收！改送加碼 🪙 +${boxRes.coins} 金幣 ＋ ${boxRes.battleItem.icon} ${boxRes.battleItem.name} ×1！`);
+      }
+    }
     rpg.updatedAt = Date.now();
 
     if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
     if (window.App && typeof window.App.playFanfare === 'function') window.App.playFanfare();
-    showToast(`📋 每日任務【${q.title}】達標！領取 ${q.rewardText}！`, 'levelup');
+    const prizeHall = document.getElementById('prize-hall-modal');
+    if (prizeHall && !prizeHall.classList.contains('hidden')) renderPrizeHall();
+
+    showPrizePopup({
+      badge: '🎁 每日懸賞寶箱開箱成功！',
+      title: boxRes && boxRes.type === 'gear' ? `恭喜抽中限定裝【${boxRes.item.name}】！` : `任務【${q.title}】獎品到手！`,
+      subtitle: '認真寫題目拿高分，天天都能開出商店買不到的專屬驚喜！',
+      gearCat: boxRes && boxRes.type === 'gear' ? boxRes.item.cat : null,
+      gearId: boxRes && boxRes.type === 'gear' ? boxRes.item.id : null,
+      lines
+    });
     return true;
   }
 
@@ -1571,8 +1977,9 @@
       const owned = rpg.owned.includes(item.id);
       const equipped = rpg.equipped[activeTab] === item.id;
       const isAchievementLocked = Boolean(item.achievementCases) && !owned;
+      const isPrizeOnlyLocked = Boolean(item.prizeOnly) && !item.achievementCases && !owned;
       const isMythicLocked = Boolean(item.mythic) && !owned && !mythicOpen;
-      const canBuy = !isAchievementLocked && !isMythicLocked && rpg.coins >= item.price;
+      const canBuy = !isAchievementLocked && !isPrizeOnlyLocked && !isMythicLocked && rpg.coins >= item.price;
       const star = getStarLevel(rpg, item.id);
       const upgradable = owned && !NON_UPGRADABLE_IDS.has(item.id) && star < MAX_STAR;
       const upCost = upgradable ? STAR_COSTS[star - 1] : 0;
@@ -1580,12 +1987,12 @@
 
       const div = document.createElement('div');
       div.className = 'rpg-item-card'
-        + (equipped ? ' equipped' : owned ? ' owned' : (isAchievementLocked || isMythicLocked) ? ' locked-secret' : '')
+        + (equipped ? ' equipped' : owned ? ' owned' : (isAchievementLocked || isPrizeOnlyLocked || isMythicLocked) ? ' locked-secret' : '')
         + (item.mythic ? ' is-mythic' : '');
 
       const starTag = owned && !NON_UPGRADABLE_IDS.has(item.id)
         ? `<span class="star-pill">${'★'.repeat(star)}${'☆'.repeat(MAX_STAR - star)}</span>`
-        : (item.mythic ? '<span class="mythic-pill">✨ 傳說</span>' : '');
+        : (item.mythic ? '<span class="mythic-pill">✨ 傳說</span>' : (item.prizeOnly ? '<span class="mythic-pill" style="background:#FEF3C7;color:#B45309;">🎁 獎品限定</span>' : ''));
       const statLine = formatItemStats(item, star);
       const setTagObj = SET_BONUSES.find((s) => s.items.includes(item.id));
       const setTagHtml = setTagObj ? `<div class="set-item-tag">🧩 套裝：${escapeHtml(setTagObj.name)}</div>` : '';
@@ -1596,6 +2003,9 @@
       let btnCls = equipped ? 'btn btn-sm btn-ghost' : owned ? 'btn btn-sm btn-primary' : (canBuy ? 'btn btn-sm btn-gold' : 'btn btn-sm btn-outline');
       if (isAchievementLocked) {
         btnLabel = `🔒 破滿 ${item.achievementCases} 案免費解鎖（${solvedCount}/${item.achievementCases}）`;
+        btnCls = 'btn btn-sm btn-outline';
+      } else if (isPrizeOnlyLocked) {
+        btnLabel = `🎁 ${item.prizeHint || '懸賞獎品免費解鎖'}`;
         btnCls = 'btn btn-sm btn-outline';
       } else if (isMythicLocked) {
         btnLabel = `🔒 衣櫃滿 ${MYTHIC_UNLOCK_OWNED} 件（${col.ownedCount}/${MYTHIC_UNLOCK_OWNED}）或 Lv.${MYTHIC_UNLOCK_LV} 解鎖`;
@@ -1636,7 +2046,7 @@
     if (!item) return;
 
     if (!rpg.owned.includes(item.id)) {
-      if (item.achievementCases) return;
+      if (item.achievementCases || item.prizeOnly) return;
       if (item.mythic && !isMythicUnlocked(rpg)) return;
       if (rpg.coins < item.price) return;
       const beforeSets = getCollectionInfo(rpg).activeSetCount;
@@ -1790,7 +2200,7 @@
         <div class="boss-mini-stats">❤️ HP ${b.hp} ｜ ⚔️ ${b.atk} ｜ 💥 大招 ${b.ultAtk}</div>
         ${b.weakLabel ? `<div class="boss-weak-line">🎯 弱點剋制：${escapeHtml(b.weakLabel)}</div>` : ''}
         <div class="muted" style="font-size:0.78rem;margin:4px 0 10px;">
-          獎品：🪙${b.rewardCoins} ＋ 🔎+${b.rewardTickets}破案券${!cleared ? ` ＋ 首殺稱號【${escapeHtml(b.firstClearDrop.label)}】` : ''}
+          獎品：🪙${b.rewardCoins} ＋ 🔎+${b.rewardTickets}破案券${!cleared && b.firstClearDrop.gearName ? ` ＋ 🎁首殺必掉【${escapeHtml(b.firstClearDrop.gearName)}】` : (!cleared ? ` ＋ 首殺稱號【${escapeHtml(b.firstClearDrop.label)}】` : '')}
         </div>
         <button type="button" class="btn btn-sm ${canFight ? 'btn-danger' : 'btn-outline'}" ${canFight ? '' : 'disabled'} onclick="LucyRPG.startBossBattle('${b.id}')">
           ${btnText}
@@ -1832,12 +2242,47 @@
       poisonTurns: 0,
       poisonDmg: 0,
       shieldPct: 0,
+      potionUlt: false,
+      charmShield: false,
+      critCandyTurns: 0,
       ended: null, // 'win' | 'lose'
       summaryText: '',
       logs: initLogs
     };
     renderArena();
     resetModalScroll('arena-modal');
+  }
+
+  function useArenaItem(itemId) {
+    if (!battle || battle.ended || !BATTLE_ITEMS[itemId]) return false;
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    if (!progress) return false;
+    const rpg = ensureRpgState(progress);
+    rpg.items = ensureItemsObj(rpg.items);
+    if ((rpg.items[itemId] || 0) <= 0) return false;
+    const b = battle;
+    if (itemId === 'potion_ult' && b.potionUlt) return false;
+    if (itemId === 'charm_shield' && b.charmShield) return false;
+
+    rpg.items[itemId] -= 1;
+    rpg.updatedAt = Date.now();
+    const bi = BATTLE_ITEMS[itemId];
+    if (itemId === 'potion_ult') {
+      b.potionUlt = true;
+      b.logs.unshift(`🧪 使用【${bi.name}】！本場下一次神獸必殺傷害 ×1.5 倍！`);
+    } else if (itemId === 'charm_shield') {
+      b.charmShield = true;
+      const heal = Math.round(b.hero.maxHp * 0.25);
+      b.heroHp = Math.min(b.hero.maxHp, b.heroHp + heal);
+      b.logs.unshift(`🛡️ 發動【${bi.name}】！立即回復 ${heal} 生命，本回合魔王攻擊減傷 90%！`);
+    } else if (itemId === 'candy_crit') {
+      b.critCandyTurns = Math.max(b.critCandyTurns || 0, 2);
+      b.logs.unshift(`🍀 吃下【${bi.name}】！接下來 2 回合所有攻擊 100% 必暴擊！`);
+    }
+    b.logs = b.logs.slice(0, 8);
+    if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
+    renderArena();
+    return true;
   }
 
   function arenaAction(actionType) {
@@ -1853,10 +2298,11 @@
     let isGuarding = false;
 
     const setCounterMult = (boss.weakSetCount && hero.collection && hero.collection.activeSetCount >= boss.weakSetCount) ? 1.25 : 1.0;
+    const candyCritNow = (b.critCandyTurns || 0) > 0;
 
     // 1. Player phase
     if (actionType === 'attack') {
-      const hit = calcHeroDmg(hero.atk, 1.0 * setCounterMult, boss.def, hero.crit, { atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
+      const hit = calcHeroDmg(hero.atk, 1.0 * setCounterMult, boss.def, hero.crit, { forceCrit: candyCritNow, atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
       b.bossHp = Math.max(0, b.bossHp - hit.dmg);
       b.mp = Math.min(3, b.mp + 1);
       turnLogs.push(`⚔️ Lucy 揮出勇者斬擊！造成 ${hit.dmg} 傷害${hit.isCrit ? ' 💥暴擊！' : ''}（能量 +1）`);
@@ -1866,14 +2312,17 @@
       const sk = hero.pet.petSkill;
       const isWeakCounter = Array.isArray(boss.weakSkills) && boss.weakSkills.includes(sk.id);
       const weakMult = isWeakCounter ? 1.35 : 1.0;
-      const scaledMult = sk.mult * hero.petSkillScale * weakMult * setCounterMult;
+      const potionMult = b.potionUlt ? 1.5 : 1.0;
+      b.potionUlt = false;
+      const scaledMult = sk.mult * hero.petSkillScale * weakMult * setCounterMult * potionMult;
       const hit = calcHeroDmg(hero.atk, scaledMult, boss.def, hero.crit, {
+        forceCrit: candyCritNow,
         atkBuffTurns: b.atkBuffTurns,
         bossBreakTurns: b.bossBreakTurns,
         bonusCrit: sk.bonusCrit || 0
       });
       b.bossHp = Math.max(0, b.bossHp - hit.dmg);
-      let extraDesc = isWeakCounter ? ' 🎯弱點剋制×1.35！' : '';
+      let extraDesc = (isWeakCounter ? ' 🎯弱點剋制×1.35！' : '') + (potionMult > 1 ? ' 🧪藥水×1.5！' : '');
       const boostFactor = 1 + ((hero.collection && hero.collection.skillBoostPct) || 0);
       if (sk.healPct) {
         const heal = Math.round(hero.maxHp * sk.healPct * boostFactor);
@@ -1922,8 +2371,13 @@
     // 2. Boss phase
     const rawAtk = isUltTurn ? boss.ultAtk : boss.atk;
     const guardMode = isGuarding ? (isUltTurn ? 'ult' : 'normal') : '';
-    const bossDmg = calcBossDmg(rawAtk, hero.def, guardMode, b.shieldPct);
+    let bossDmg = calcBossDmg(rawAtk, hero.def, guardMode, b.shieldPct);
     b.shieldPct = 0; // shield consumed on hit
+    if (b.charmShield) {
+      bossDmg = Math.max(1, Math.round(bossDmg * 0.10));
+      b.charmShield = false;
+      turnLogs.push(`🛡️ 無敵守護符發威，大幅吸收 90% 傷害！`);
+    }
     b.heroHp = Math.max(0, b.heroHp - bossDmg);
     if (isUltTurn) {
       turnLogs.push(`🔥 ${boss.name} 施放大招【${boss.ultName}】！${isGuarding ? '被聖盾完美格擋，只受' : '造成'} ${bossDmg} 傷害！`);
@@ -1950,6 +2404,7 @@
 
     if (b.atkBuffTurns > 0) b.atkBuffTurns -= 1;
     if (b.bossBreakTurns > 0) b.bossBreakTurns -= 1;
+    if (b.critCandyTurns > 0) b.critCandyTurns -= 1;
 
     if (b.bossHp <= 0) {
       finishArenaBattle(rpg, true, turnLogs);
@@ -1972,6 +2427,12 @@
     if (won) {
       const isFirst = !rpg.bossCleared.includes(boss.id);
       if (isFirst) rpg.bossCleared.push(boss.id);
+      const drop = boss.firstClearDrop || {};
+      let droppedGear = null;
+      if (drop.gearId && !rpg.owned.includes(drop.gearId)) {
+        rpg.owned.push(drop.gearId);
+        droppedGear = { cat: drop.gearCat, id: drop.gearId, name: drop.gearName };
+      }
       const coinsGain = boss.rewardCoins + (isFirst ? boss.firstClearCoins : 0);
       const xpGain = 80 + boss.lv * 4;
       rpg.coins += coinsGain;
@@ -1981,10 +2442,25 @@
       if (getLevelInfo(rpg.xp).level > beforeLv) rpg.coins += 100;
       rpg.updatedAt = Date.now();
       b.ended = 'win';
-      b.summaryText = `🏆 討伐勝利！擊敗【${boss.name}】！獲得 🪙 +${coinsGain} 金幣、+${xpGain} EXP、🔎 +${boss.rewardTickets} 張科學偵探破案券！${isFirst ? `（首殺限定榮耀：${boss.firstClearDrop.label}！）` : ''}`;
+      const gearTag = droppedGear ? ` ＋ 🎁爆出魔王限定【${droppedGear.name}】！` : (isFirst ? `（首殺稱號：${drop.label}！）` : '');
+      b.summaryText = `🏆 討伐勝利！擊敗【${boss.name}】！獲得 🪙 +${coinsGain} 金幣、+${xpGain} EXP、🔎 +${boss.rewardTickets} 張破案券${gearTag}`;
       turnLogs.unshift(b.summaryText);
       if (window.App && typeof window.App.playFanfare === 'function') window.App.playFanfare();
-      showToast(`🏆 成功擊敗 ${boss.name}！獲贈 🔎 +${boss.rewardTickets} 張偵探破案券！`, 'levelup');
+      showToast(`🏆 擊敗 ${boss.name}！${droppedGear ? `爆出限定【${droppedGear.name}】！` : `獲贈 🔎 +${boss.rewardTickets} 張偵探破案券！`}`, 'levelup');
+      if (droppedGear) {
+        showPrizePopup({
+          badge: '⚔️ 魔王首殺爆出限定神裝！',
+          title: `擊敗 ${boss.name}，奪得【${droppedGear.name}】！`,
+          subtitle: '這是商店絕對買不到的魔王專屬限定戰利品，已永久加入衣櫃收藏加成！',
+          gearCat: droppedGear.cat,
+          gearId: droppedGear.id,
+          lines: [
+            `🎁 魔王專屬掉落：【${droppedGear.name}】`,
+            `👑 首殺榮譽稱號：【${drop.label}】`,
+            `🪙 討伐獎金 +${coinsGain} 金幣・🔎 破案券 +${boss.rewardTickets}`
+          ]
+        });
+      }
     } else {
       rpg.xp += 30;
       rpg.coins += 30;
@@ -2012,6 +2488,23 @@
       ? `<div class="arena-ult-warn">⚠️ 大招預警！${escapeHtml(boss.name)} 本回合即將施放【${escapeHtml(boss.ultName)}】（${boss.ultAtk} 威力），快按 🛡️ 聖盾防禦觸發完美暴擊反擊！</div>`
       : (isUltNext ? `<div class="arena-ult-soon">👀 偵測到魔王正在蓄力，下回合將放大招，記得留心舉盾！</div>` : '');
 
+    const itemsInv = ensureItemsObj(rpg.items);
+    const buffPills = [];
+    if (b.potionUlt) buffPills.push('🧪 必殺×1.5 充能中');
+    if (b.charmShield) buffPills.push('🛡️ 90% 守護符生效中');
+    if (b.critCandyTurns > 0) buffPills.push(`🍀 必暴糖果剩 ${b.critCandyTurns} 回合`);
+    const buffsHtml = buffPills.length > 0
+      ? `<div class="arena-buff-pills">${buffPills.map((t) => `<span class="arena-buff-pill">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+    const itemBarHtml = b.ended ? '' : `
+      <div class="arena-items-bar">
+        <span style="font-weight:900;font-size:0.82rem;color:#92400E;">🎒 戰鬥道具（不耗回合）：</span>
+        ${Object.values(BATTLE_ITEMS).map((bi) => {
+          const cnt = itemsInv[bi.id] || 0;
+          const activeNow = (bi.id === 'potion_ult' && b.potionUlt) || (bi.id === 'charm_shield' && b.charmShield);
+          return `<button type="button" class="arena-item-btn" ${cnt <= 0 || activeNow ? 'disabled' : ''} onclick="LucyRPG.useArenaItem('${bi.id}')" title="${escapeHtml(bi.desc)}">${bi.icon} ${escapeHtml(bi.name)} ×${cnt}</button>`;
+        }).join('')}
+      </div>`;
+
     const actionsHtml = b.ended
       ? `<div class="arena-result-box ${b.ended === 'win' ? 'is-win' : 'is-lose'}">
            <div style="font-weight:900;margin-bottom:10px;">${escapeHtml(b.summaryText)}</div>
@@ -2020,7 +2513,7 @@
              <button type="button" class="btn btn-gold" onclick="LucyRPG.closeArena();LucyRPG.openShop()">🛍️ 去商店強化升星</button>
            </div>
          </div>`
-      : `<div class="arena-actions">
+      : `${buffsHtml}${itemBarHtml}<div class="arena-actions">
            <button type="button" class="btn btn-primary" onclick="LucyRPG.arenaAction('attack')">⚔️ 勇者斬擊<br><small>普攻＋能量 +1</small></button>
            <button type="button" class="btn btn-gold" ${b.mp < 2 ? 'disabled' : ''} onclick="LucyRPG.arenaAction('skill')">✨ ${escapeHtml(sk.name)}<br><small>耗 2 能量（目前 ${b.mp}/3）</small></button>
            <button type="button" class="btn btn-accent" onclick="LucyRPG.arenaAction('guard')">🛡️ 聖盾防禦<br><small>${isUltNow ? '⭐ 擋大招75%必暴反擊！' : '減傷 55%＋反擊'}</small></button>
@@ -2380,6 +2873,167 @@
     if (modal) modal.classList.add('hidden');
   }
 
+  // ================= 🏆 MEGA PRIZE HALL & 🎉 PRIZE UNBOXING MODAL =================
+  function showPrizePopup(opts) {
+    if (isFocusMode()) return;
+    const modal = document.getElementById('prize-unbox-modal');
+    const body = document.getElementById('prize-unbox-body');
+    if (!modal || !body) return;
+    const o = opts || {};
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    const rpg = progress ? ensureRpgState(progress) : null;
+
+    let previewHtml = '';
+    if (rpg && o.gearCat && o.gearId) {
+      const previewEq = Object.assign({}, rpg.equipped || DEFAULT_EQUIPPED, { [o.gearCat]: o.gearId });
+      previewHtml = `<div class="unbox-preview">${renderAvatarSvg({ equipped: previewEq }, 138)}</div>`;
+    }
+    const linesHtml = Array.isArray(o.lines) && o.lines.length > 0
+      ? `<div class="unbox-list">${o.lines.map((l) => `<div>✨ ${escapeHtml(l)}</div>`).join('')}</div>` : '';
+    const equipBtn = (o.gearCat && o.gearId)
+      ? `<button type="button" class="btn btn-gold" onclick="LucyRPG.equipFromPopup('${escapeHtml(o.gearCat)}','${escapeHtml(o.gearId)}')">👗 立刻穿戴亮相！</button>` : '';
+
+    body.innerHTML = `
+      <div class="unbox-badge">${escapeHtml(o.badge || '🎉 恭喜獲得專屬獎品！')}</div>
+      <h3 id="prize-unbox-title" style="margin:4px 0 6px;">${escapeHtml(o.title || '開箱成功！')}</h3>
+      <p class="muted" style="margin:0 0 8px;font-size:0.88rem;">${escapeHtml(o.subtitle || '獎勵已永久收進背包！')}</p>
+      ${previewHtml}
+      ${linesHtml}
+      <div class="unbox-actions">
+        ${equipBtn}
+        <button type="button" class="btn btn-primary" onclick="LucyRPG.closePrizePopup()">收進背包繼續衝刺！</button>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+  }
+
+  function closePrizePopup() {
+    const modal = document.getElementById('prize-unbox-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function equipFromPopup(cat, itemId) {
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    if (!progress) return;
+    const rpg = ensureRpgState(progress);
+    if (rpg.owned.includes(itemId) && CATALOG[cat]) {
+      rpg.equipped[cat] = itemId;
+      rpg.updatedAt = Date.now();
+      if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
+      showToast('✨ 已換上最新限定大獎外觀啦！', 'levelup');
+    }
+    closePrizePopup();
+    const prizeHall = document.getElementById('prize-hall-modal');
+    if (prizeHall && !prizeHall.classList.contains('hidden')) renderPrizeHall();
+  }
+
+  function renderPrizeHall() {
+    const body = document.getElementById('prize-hall-body');
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    if (!body || !progress) return;
+    const rpg = ensureRpgState(progress);
+    const ownedSet = new Set(rpg.owned || []);
+    const pStat = getExclusivePrizeSummary(rpg);
+    const dq = getDailyQuestStatus(progress);
+    const m = getMilestoneMetrics(progress);
+    const itemsInv = ensureItemsObj(rpg.items);
+    const solvedCases = (rpg.solvedCases || []).length;
+
+    const dailyHtml = dq.quests.map((q) => {
+      const cls = q.claimed ? 'is-won' : (q.claimable ? 'is-ready' : '');
+      const btn = q.claimed
+        ? '<span class="pill pill-unit">✅ 今日已領</span>'
+        : (q.claimable
+          ? `<button type="button" class="btn btn-sm btn-gold" onclick="LucyRPG.claimDailyQuest('${q.id}')">🎁 立刻開箱領獎！</button>`
+          : `<span class="muted" style="font-size:0.78rem;">進度：${escapeHtml(q.progressText)}</span>`);
+      return `<div class="prize-card ${cls}">
+        <div>
+          <div class="prize-card-head"><span>${escapeHtml(q.title)}</span><span>${escapeHtml(q.progressText)}</span></div>
+          <div class="muted" style="font-size:0.78rem;margin:3px 0;">條件：${escapeHtml(q.shortLabel)}</div>
+          <div style="font-size:0.8rem;font-weight:800;color:#B45309;">獎品：${escapeHtml(q.rewardText)}</div>
+        </div>
+        <div style="margin-top:4px;">${btn}</div>
+      </div>`;
+    }).join('');
+
+    const msHtml = MILESTONE_PRIZES.map((p) => {
+      const won = ownedSet.has(p.gearId);
+      const cur = (p.id === 'ms_first100' || p.id === 'ms_triple100') ? m.perfectCount
+        : (p.id === 'ms_big20_90' ? m.big20HighCount : m.graduatedCount);
+      return `<div class="prize-card ${won ? 'is-won' : ''}">
+        <div>
+          <div class="prize-card-head"><span>${escapeHtml(p.gearName)}</span><span>${won ? '✅ 已獲得' : `${Math.min(p.target, cur)}/${p.target}`}</span></div>
+          <div class="muted" style="font-size:0.78rem;margin:3px 0;">${escapeHtml(p.title)}：${escapeHtml(p.condText)}</div>
+        </div>
+        <div>${won ? `<button type="button" class="btn btn-sm btn-primary" onclick="LucyRPG.equipFromPopup('${p.cat}','${p.gearId}')">👗 穿戴這件大獎</button>` : '<span class="muted" style="font-size:0.76rem;">🔒 達成條件立即自動彈窗開箱！</span>'}</div>
+      </div>`;
+    }).join('');
+
+    const bossHtml = BOSS_ROSTER.map((b) => {
+      const d = b.firstClearDrop || {};
+      const won = d.gearId && ownedSet.has(d.gearId);
+      return `<div class="prize-card ${won ? 'is-won' : ''}">
+        <div>
+          <div class="prize-card-head"><span>${escapeHtml(d.gearName || d.label)}</span><span>${won ? '✅ 已爆出' : '🔒 未討伐'}</span></div>
+          <div class="muted" style="font-size:0.78rem;margin:3px 0;">擊敗 ${escapeHtml(b.name)}（Lv.${b.lv}）首殺必掉！</div>
+        </div>
+        <div>${won ? `<button type="button" class="btn btn-sm btn-primary" onclick="LucyRPG.equipFromPopup('${d.gearCat}','${d.gearId}')">👗 穿戴這件大獎</button>` : '<button type="button" class="btn btn-sm btn-outline" onclick="LucyRPG.closePrizeHall();LucyRPG.openArena()">⚔️ 前往魔王競技場</button>'}</div>
+      </div>`;
+    }).join('');
+
+    const boxAndDet = DAILY_BOX_POOL.map((it) => {
+      const won = ownedSet.has(it.id);
+      return `<div class="prize-card ${won ? 'is-won' : ''}">
+        <div>
+          <div class="prize-card-head"><span>${escapeHtml(it.name)}</span><span>${won ? '✅ 已開出' : '🎁 每日盲盒'}</span></div>
+          <div class="muted" style="font-size:0.78rem;margin:3px 0;">完成每日「錯題畢業/40題」或「60題/完4項」開箱必中（不重複）！</div>
+        </div>
+        <div>${won ? `<button type="button" class="btn btn-sm btn-primary" onclick="LucyRPG.equipFromPopup('${it.cat}','${it.id}')">👗 穿戴這件大獎</button>` : '<span class="muted" style="font-size:0.76rem;">🎁 每日開箱免費抽！</span>'}</div>
+      </div>`;
+    }).concat(ACHIEVEMENT_GEAR.map((a) => {
+      const won = ownedSet.has(a.id);
+      return `<div class="prize-card ${won ? 'is-won' : ''}">
+        <div>
+          <div class="prize-card-head"><span>${escapeHtml(a.name)}</span><span>${won ? '✅ 已解鎖' : `🔎 ${solvedCases}/${a.cases}案`}</span></div>
+          <div class="muted" style="font-size:0.78rem;margin:3px 0;">科學偵探事務所累計破滿 ${a.cases} 案免費領取！</div>
+        </div>
+        <div>${won ? `<button type="button" class="btn btn-sm btn-primary" onclick="LucyRPG.equipFromPopup('${a.cat}','${a.id}')">👗 穿戴這件大獎</button>` : '<button type="button" class="btn btn-sm btn-outline" onclick="LucyRPG.closePrizeHall();LucyRPG.openDetective()">🔎 前往偵探所</button>'}</div>
+      </div>`;
+    })).join('');
+
+    body.innerHTML = `
+      <div class="prize-summary-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>🏆 免費限定獎品收藏：${pStat.won} / ${pStat.total} 件（商店買不到・每件都永久加收藏戰力！）</strong>
+          <span class="rpg-coin-pill">🎒 戰鬥道具：🧪×${itemsInv.potion_ult} ｜ 🛡️×${itemsInv.charm_shield} ｜ 🍀×${itemsInv.candy_crit}</span>
+        </div>
+        <div class="muted" style="font-size:0.82rem;margin-top:4px;">💡 秘訣：任一場 ≥5 題拿 <strong>100 分</strong> 或單場 <strong>≥20 題達 85 分</strong>，不只解鎖限定大獎，還會立刻隨機掉落 1 個打王神道具！</div>
+      </div>
+      <div class="prize-sec-title">🎁 今日 6 大每日懸賞獎品箱（今日可領：${dq.claimableCount} 個）</div>
+      <div class="prize-grid">${dailyHtml}</div>
+      <div class="prize-sec-title">💯 高分＆破關懸賞限定大獎（20題高分／100分滿分／清錯題）</div>
+      <div class="prize-grid">${msHtml}</div>
+      <div class="prize-sec-title">⚔️ 7 階魔王首殺必掉限定裝備＆神獸</div>
+      <div class="prize-grid">${bossHtml}</div>
+      <div class="prize-sec-title">🎉 每日盲盒限定（5 件）＆ 科學偵探所破案限定（6 件）</div>
+      <div class="prize-grid">${boxAndDet}</div>
+    `;
+  }
+
+  function openPrizeHall() {
+    if (isFocusMode()) return;
+    const modal = document.getElementById('prize-hall-modal');
+    if (!modal) return;
+    renderPrizeHall();
+    modal.classList.remove('hidden');
+    resetModalScroll('prize-hall-modal');
+  }
+
+  function closePrizeHall() {
+    const modal = document.getElementById('prize-hall-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   function init() {
     applyFocusMode();
     const modal = document.getElementById('rpg-modal');
@@ -2388,6 +3042,10 @@
     if (detModal) detModal.addEventListener('click', (e) => { if (e.target === detModal) closeDetective(); });
     const arenaModal = document.getElementById('arena-modal');
     if (arenaModal) arenaModal.addEventListener('click', (e) => { if (e.target === arenaModal) closeArena(); });
+    const hallModal = document.getElementById('prize-hall-modal');
+    if (hallModal) hallModal.addEventListener('click', (e) => { if (e.target === hallModal) closePrizeHall(); });
+    const unboxModal = document.getElementById('prize-unbox-modal');
+    if (unboxModal) unboxModal.addEventListener('click', (e) => { if (e.target === unboxModal) closePrizePopup(); });
   }
 
   window.LucyRPG = {
@@ -2395,6 +3053,9 @@
     BOSS_ROSTER,
     ACHIEVEMENT_GEAR,
     DAILY_QUESTS,
+    BATTLE_ITEMS,
+    DAILY_BOX_POOL,
+    MILESTONE_PRIZES,
     SET_BONUSES,
     STAR_COSTS,
     TICKET_PRICE,
@@ -2408,6 +3069,7 @@
     getDetectiveRank,
     getStarLevel,
     getCollectionInfo,
+    getExclusivePrizeSummary,
     isMythicUnlocked,
     computeHeroStats,
     getDailyQuestStatus,
@@ -2429,8 +3091,14 @@
     openArena,
     closeArena,
     startBossBattle,
+    useArenaItem,
     arenaAction,
     exitBossFight,
+    openPrizeHall,
+    closePrizeHall,
+    showPrizePopup,
+    closePrizePopup,
+    equipFromPopup,
     openDetective,
     closeDetective,
     unlockCase,

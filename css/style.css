@@ -1374,11 +1374,15 @@ body.focus-mode #rpg-hero-card,
 body.focus-mode #btn-rpg-shop,
 body.focus-mode #btn-detective,
 body.focus-mode #btn-boss-arena,
+body.focus-mode #btn-prize-hall,
+body.focus-mode #btn-home-prizes,
 body.focus-mode #rpg-toast,
 body.focus-mode #q-rpg-banner,
 body.focus-mode .rpg-loot-actions {
   display: none !important;
 }
+.prize-pill { background: #FFFBEB; border-color: #F59E0B; color: #B45309; }
+.prize-pill.has-claim { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-color: #D97706; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25); }
 .focus-pill { background: #F1F5F9; border-color: #94A3B8; color: #334155; }
 .focus-pill.is-focus-on { background: #1E293B; border-color: #0F172A; color: #FDE047; }
 .arena-pill { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
@@ -1486,8 +1490,8 @@ body.focus-mode .rpg-loot-actions {
   overflow-y: auto;
 }
 
-/* v5.5-v5.7 Daily Study Quests Strip + Trophy Codex */
-.dq-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+/* v5.5-v6.0 Daily Prize Missions Strip (6 Quests!) + Trophy Codex */
+.dq-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 @media (max-width: 720px) { .dq-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 440px) { .dq-strip { grid-template-columns: 1fr; } }
 .dq-pill {
@@ -1541,6 +1545,57 @@ body.focus-mode .dq-reward { display: none !important; }
 .set-chip.is-active { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
 .set-item-tag { font-size: 0.74rem; font-weight: 800; color: #6D28D9; margin: 2px 0; }
 .boss-weak-line { font-size: 0.76rem; font-weight: 800; color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 3px 7px; margin: 4px 0; }
+
+/* === v6.0 Battle Consumable Items + Mega Prize Hall + Wish Card + Unboxing Modal === */
+.arena-items-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 12px;
+  padding: 8px 10px; margin-bottom: 10px;
+}
+.arena-item-btn {
+  padding: 5px 10px; border-radius: 10px; border: 1.5px solid #F59E0B;
+  background: #FFFFFF; color: #92400E; font-weight: 800; font-size: 0.8rem;
+  cursor: pointer; font-family: inherit;
+}
+.arena-item-btn:hover:not(:disabled) { background: #FEF3C7; }
+.arena-item-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.arena-buff-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.arena-buff-pill { padding: 3px 9px; border-radius: 999px; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; font-size: 0.78rem; font-weight: 900; }
+
+.prize-summary-bar {
+  background: linear-gradient(135deg, #FFFBEB, #F5F3FF);
+  border: 2px solid #F59E0B; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+}
+.prize-sec-title { margin: 14px 0 8px; font-size: 0.98rem; font-weight: 900; color: #1E293B; }
+.prize-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
+.prize-card {
+  background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.prize-card.is-won { background: #F0FDF4; border-color: #86EFAC; }
+.prize-card.is-ready { background: #FFFBEB; border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22); }
+.prize-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; }
+.wish-panel {
+  background: linear-gradient(135deg, #FEF3C7, #FFE4E6);
+  border: 2px solid #F59E0B; border-radius: 16px; padding: 14px; margin-top: 16px;
+}
+.wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.wish-card {
+  background: #FFFFFF; border: 1.5px solid #FCD34D; border-radius: 12px; padding: 10px 12px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.unbox-card {
+  max-width: 460px !important; text-align: center;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 55%) !important;
+  border: 2.5px solid #F59E0B !important;
+}
+.unbox-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: #F59E0B; color: #FFFFFF; font-weight: 900; font-size: 0.85rem; margin-bottom: 8px;
+}
+.unbox-preview { display: flex; justify-content: center; margin: 10px 0; }
+.unbox-list { text-align: left; background: #FFFDF5; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 10px 12px; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.unbox-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
 .rpg-toast {
   position: fixed;
