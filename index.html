@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.5</title>
-  <link rel="stylesheet" href="css/style.css?v=5.5" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.6</title>
+  <link rel="stylesheet" href="css/style.css?v=5.6" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -97,7 +97,7 @@
           </div>
           <div class="rpg-hero-actions">
             <button id="btn-home-arena" type="button" class="btn btn-danger btn-sm" onclick="LucyRPG.openArena()">⚔️ 魔王競技場（x0）</button>
-            <button id="btn-home-detective" type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/16）</button>
+            <button id="btn-home-detective" type="button" class="btn btn-primary btn-sm" onclick="LucyRPG.openDetective()">🕵️‍♀️ 偵探所（🔎x0・0/20）</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="LucyRPG.openShop()">🛍️ 商店・⭐升星</button>
           </div>
         </div>
@@ -426,9 +426,10 @@
           <div class="panel-header">
             <div>
               <h2>📊 家長 5 秒備戰紅綠燈 ＆ 弱點分析</h2>
-              <p class="muted">一眼看懂四科備戰狀態，點擊任何單元方塊或弱點觀念即可直接開練特訓！</p>
+              <p class="muted">一眼看懂五科備戰狀態，點擊任何單元方塊或弱點觀念即可直接開練特訓！</p>
             </div>
             <div class="header-btns">
+              <button class="btn btn-accent" onclick="App.printMistakeWorksheet()">🖨️ 列印專屬錯題考卷</button>
               <button class="btn btn-primary" onclick="CloudSync.openModal()">☁️ 雲端同步／一鍵上傳</button>
               <button class="btn btn-outline" onclick="App.exportProgress()">💾 匯出學習紀錄</button>
               <label class="btn btn-outline" style="cursor:pointer;">
@@ -438,6 +439,9 @@
               <button class="btn btn-ghost" onclick="App.resetProgress()">🗑️ 清除紀錄</button>
             </div>
           </div>
+
+          <!-- v5.6 Parent Countdown Sprint Radar -->
+          <div id="parent-sprint-radar" class="sprint-radar"></div>
 
           <div id="parent-readiness" class="parent-grid"></div>
 
@@ -461,6 +465,9 @@
       </section>
     </main>
   </div>
+
+  <!-- v5.6 Zero-Popup A4 Paper Mistake Worksheet (Hidden on screen; shown only when body.printing-worksheet) -->
+  <section id="print-worksheet" class="print-worksheet" aria-hidden="true"></section>
 
   <!-- v5.0 Pre-Submit 30-Sec Bug-Hunter Modal (Gamified anti-careless review for fast finishers!) -->
   <div id="bughunt-modal" class="sync-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="bughunt-title">
@@ -628,26 +635,26 @@
   <!-- RPG Level-Up / Purchase Floating Toast -->
   <div id="rpg-toast" class="rpg-toast no-print"></div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.5 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.5"></script>
-  <script src="data/chinese_extra.js?v=5.5"></script>
-  <script src="data/math.js?v=5.5"></script>
-  <script src="data/math_extra.js?v=5.5"></script>
-  <script src="data/science.js?v=5.5"></script>
-  <script src="data/science_extra.js?v=5.5"></script>
-  <script src="data/social.js?v=5.5"></script>
-  <script src="data/social_extra.js?v=5.5"></script>
-  <script src="data/english.js?v=5.5"></script>
-  <script src="data/cheatsheet.js?v=5.5"></script>
-  <script src="data/v4_teacher_pack.js?v=5.5"></script>
-  <script src="data/booster_packs.js?v=5.5"></script>
-  <script src="data/detective_cases.js?v=5.5"></script>
-  <script src="js/math-generator.js?v=5.5"></script>
-  <script src="js/variant-engine.js?v=5.5"></script>
-  <script src="js/hint-engine.js?v=5.5"></script>
-  <script src="js/scratchpad.js?v=5.5"></script>
-  <script src="js/sync.js?v=5.5"></script>
-  <script src="js/rpg.js?v=5.5"></script>
-  <script src="js/app.js?v=5.5"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.6 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.6"></script>
+  <script src="data/chinese_extra.js?v=5.6"></script>
+  <script src="data/math.js?v=5.6"></script>
+  <script src="data/math_extra.js?v=5.6"></script>
+  <script src="data/science.js?v=5.6"></script>
+  <script src="data/science_extra.js?v=5.6"></script>
+  <script src="data/social.js?v=5.6"></script>
+  <script src="data/social_extra.js?v=5.6"></script>
+  <script src="data/english.js?v=5.6"></script>
+  <script src="data/cheatsheet.js?v=5.6"></script>
+  <script src="data/v4_teacher_pack.js?v=5.6"></script>
+  <script src="data/booster_packs.js?v=5.6"></script>
+  <script src="data/detective_cases.js?v=5.6"></script>
+  <script src="js/math-generator.js?v=5.6"></script>
+  <script src="js/variant-engine.js?v=5.6"></script>
+  <script src="js/hint-engine.js?v=5.6"></script>
+  <script src="js/scratchpad.js?v=5.6"></script>
+  <script src="js/sync.js?v=5.6"></script>
+  <script src="js/rpg.js?v=5.6"></script>
+  <script src="js/app.js?v=5.6"></script>
 </body>
 </html>

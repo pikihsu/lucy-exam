@@ -1976,7 +1976,343 @@
     return r;
   }
 
+  // === v5.6 PARENT COUNTDOWN SPRINT RADAR ===
+  function renderParentSprintRadar() {
+    const wrap = document.getElementById('parent-sprint-radar');
+    if (!wrap) return;
+
+    const target = new Date(EXAM_DATE_STR + 'T00:00:00');
+    const diffDays = Math.max(0, Math.ceil((target.getTime() - Date.now()) / (24 * 3600 * 1000)));
+    const records = state.progress.records || {};
+
+    let totalUnseen = 0;
+    let totalActiveM = 0;
+    const perSubj = [];
+
+    SUBJECT_ORDER.forEach((sid) => {
+      const bank = window.EXAM_BANKS && window.EXAM_BANKS[sid];
+      if (!bank) return;
+      let unseen = 0;
+      bank.questions.forEach((q) => {
+        const rec = records[q.id];
+        if (!rec || (rec.attempts || 0) === 0) unseen += 1;
+      });
+      let attempts = 0, wrongs = 0, activeM = 0;
+      Object.values(records).forEach((rec) => {
+        if (rec && rec.subjectId === sid) {
+          attempts += rec.attempts || 0;
+          wrongs += rec.wrongCount || 0;
+          if (rec.activeMistake) activeM += 1;
+        }
+      });
+      const acc = attempts > 0 ? Math.round(((attempts - wrongs) / attempts) * 100) : -1;
+      totalUnseen += unseen;
+      totalActiveM += activeM;
+      perSubj.push({ sid, name: bank.name, icon: bank.icon, unseen, activeM, acc, attempts });
+    });
+
+    // Top 3 most time-consuming concepts by avgSec (weighted by timeSamples when available)
+    const timeAgg = {};
+    Object.values(records).forEach((rec) => {
+      if (!rec || !(rec.avgSec > 0)) return;
+      const samples = Math.max(1, Number(rec.timeSamples) || 1);
+      const tot = Number(rec.totalSec) > 0 ? Number(rec.totalSec) : rec.avgSec * samples;
+      const key = `${rec.subjectId}::${rec.conceptGroup || rec.concept}`;
+      if (!timeAgg[key]) {
+        timeAgg[key] = {
+          subjectId: rec.subjectId,
+          subjectName: (window.EXAM_BANKS[rec.subjectId] || {}).name || rec.subjectId,
+          concept: rec.concept || '重點觀念',
+          conceptGroup: rec.conceptGroup || '',
+          totalSec: 0,
+          samples: 0
+        };
+      }
+      timeAgg[key].totalSec += tot;
+      timeAgg[key].samples += samples;
+    });
+    const topSlow = Object.values(timeAgg)
+      .map((x) => ({ ...x, avgSec: Math.round(x.totalSec / Math.max(1, x.samples)) }))
+      .sort((a, b) => b.avgSec - a.avgSec)
+      .slice(0, 3);
+
+    // Determine weakest subject & unseen/booster status for plain-language advice
+    const weakest = perSubj.slice().sort((a, b) => {
+      if (b.activeM !== a.activeM) return b.activeM - a.activeM;
+      const aScore = a.acc < 0 ? 75 : a.acc;
+      const bScore = b.acc < 0 ? 75 : b.acc;
+      if (aScore !== bScore) return aScore - bScore;
+      return b.unseen - a.unseen;
+    })[0] || { sid: 'math', name: '數學', activeM: 0, unseen: 0 };
+
+    const mostUnseen = perSubj.slice().sort((a, b) => b.unseen - a.unseen)[0] || weakest;
+    const { list: bList, latest, hasHot } = getBoosterQuestionList();
+    const boosterRemain = bList.filter((q) => !records[q.id] || (records[q.id].attempts || 0) === 0).length;
+    const boosterLabel = hasHot && hotPackMeta && hotPackMeta.shortTitle
+      ? hotPackMeta.shortTitle
+      : (latest ? (latest.packId || latest.shortTitle || '最新補充包') : '最新補充包');
+
+    let advice = '';
+    if (totalActiveM > 0 && boosterRemain > 0) {
+      advice = `目前【${weakest.name}】待畢業錯題最多（${weakest.activeM} 題）、${mostUnseen.name}尚有 ${mostUnseen.unseen} 題新題未寫，建議今天優先刷 1 回${weakest.name}弱點＋1 回 ${boosterLabel} 新題（剩 ${boosterRemain} 題）！`;
+    } else if (totalActiveM > 0) {
+      const slowTip = topSlow[0] ? `，且「${topSlow[0].concept}」平均耗時 ${topSlow[0].avgSec} 秒` : '';
+      advice = `目前【${weakest.name}】待畢業錯題最多（${weakest.activeM} 題）${slowTip}，建議今天先攻克${weakest.name}弱點，並印出紙本錯題卷手寫覆盤！`;
+    } else if (totalUnseen > 0) {
+      const nextStep = boosterRemain > 0 ? `${boosterLabel} 新題（剩 ${boosterRemain} 題）` : `${mostUnseen.name}未寫新題`;
+      advice = `太棒了！五科目前 0 題待畢業錯題，剩餘 ${totalUnseen} 題新題（${mostUnseen.name}剩 ${mostUnseen.unseen} 題），建議今天刷 1 回 ${nextStep} 保持滿分手感！`;
+    } else {
+      advice = `五科全題庫與錯題皆已清零！考前最後 ${diffDays} 天建議每日 1 回模擬考＋列印高頻素養紙本卷維持穩定度！`;
+    }
+
+    const unseenDetail = perSubj.map((s) => `${s.name}${s.unseen}`).join('・');
+    const mistakeDetail = perSubj.filter((s) => s.activeM > 0).map((s) => `${s.name}${s.activeM}`).join('・') || '五科皆已清零 🎉';
+
+    wrap.innerHTML = `
+      <div class="sr-top">
+        <div class="sr-title">🗓️ 家長考前弱點雷達 ＆ 今日最佳行動</div>
+        <span class="sr-countdown">${diffDays === 0 ? '🏁 期末考就是今天！' : `⏳ 距離 1/11 期末考倒數 ${diffDays} 天`}</span>
+      </div>
+      <div class="sr-kpis">
+        <div class="sr-kpi">
+          <div class="sr-kpi-lbl">📦 剩餘未寫新題總數</div>
+          <div class="sr-kpi-val">${totalUnseen} 題</div>
+          <div class="sr-kpi-sub">${escapeHtml(unseenDetail)}</div>
+        </div>
+        <div class="sr-kpi">
+          <div class="sr-kpi-lbl">🔥 待畢業錯題總數</div>
+          <div class="sr-kpi-val" style="color:${totalActiveM > 0 ? '#DC2626' : '#15803D'};">${totalActiveM} 題</div>
+          <div class="sr-kpi-sub">${escapeHtml(mistakeDetail)}</div>
+        </div>
+        <div class="sr-kpi">
+          <div class="sr-kpi-lbl">⏱️ 最花時間 Top 3 觀念</div>
+          <div id="sr-slow-list" class="sr-slow-list"></div>
+        </div>
+      </div>
+      <div class="sr-advice-bar">
+        <div class="sr-advice-txt">💡 今日建議：${escapeHtml(advice)}</div>
+        <div class="sr-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="App.startWeakestSubjectDrill('${escapeHtml(weakest.sid)}')">🎯 立刻攻克最弱科（${escapeHtml(weakest.name)}）</button>
+          <button type="button" class="btn btn-accent btn-sm" onclick="App.printMistakeWorksheet()">🖨️ 印出紙本錯題卷</button>
+        </div>
+      </div>
+    `;
+
+    const slowWrap = document.getElementById('sr-slow-list');
+    if (slowWrap) {
+      if (topSlow.length === 0) {
+        slowWrap.innerHTML = '<span class="sr-kpi-sub">作答後自動統計平均耗時 Top 3</span>';
+      } else {
+        topSlow.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sr-slow-chip';
+          btn.title = '點擊立即針對此觀念練 5 題';
+          btn.textContent = `【${item.subjectName}】${item.concept} (${item.avgSec}s)`;
+          btn.onclick = () => App.trainConceptNow(item.subjectId, item.conceptGroup, item.concept);
+          slowWrap.appendChild(btn);
+        });
+      }
+    }
+  }
+
+  // === v5.6 ZERO-POPUP A4 PAPER MISTAKE WORKSHEET (Safari AirPrint + Desktop PDF) ===
+  let _worksheetPrintTimer = null;
+
+  function selectWorksheetQuestions() {
+    const MAX_Q = 15;
+    const MIN_BEFORE_BACKFILL = 12;
+    const records = state.progress.records || {};
+    const picked = [];
+    const usedIds = new Set();
+
+    // Tier 1: Active mistakes (static questions only), prioritized by due -> wrongCount -> lastAt
+    const activeEntries = getActiveMistakeEntries('all')
+      .filter((e) => e.staticQ && !e.key.startsWith('dyn:'))
+      .sort((a, b) => {
+        const ord = { due: 0, weak: 1, cooldown: 2 };
+        const diff = (ord[a.tier.code] ?? 9) - (ord[b.tier.code] ?? 9);
+        if (diff !== 0) return diff;
+        if ((b.rec.wrongCount || 0) !== (a.rec.wrongCount || 0)) return (b.rec.wrongCount || 0) - (a.rec.wrongCount || 0);
+        return (b.rec.lastAt || 0) - (a.rec.lastAt || 0);
+      });
+
+    activeEntries.forEach((e) => {
+      if (picked.length < MAX_Q && !usedIds.has(e.staticQ.id)) {
+        usedIds.add(e.staticQ.id);
+        picked.push({ q: e.staticQ, sourceTag: `待畢業錯題（錯 ${e.rec.wrongCount || 1} 次）`, tier: 'active' });
+      }
+    });
+
+    // Tier 2: If < 12, backfill with historical wrongCount > 0 (graduated static mistakes) up to 15
+    if (picked.length < MIN_BEFORE_BACKFILL) {
+      const histWrongs = Object.entries(records)
+        .filter(([k, rec]) => rec && !k.startsWith('dyn:') && !rec.activeMistake && (rec.wrongCount || 0) > 0 && !usedIds.has(k))
+        .sort((a, b) => ((b[1].wrongCount || 0) - (a[1].wrongCount || 0)) || ((b[1].lastAt || 0) - (a[1].lastAt || 0)));
+
+      for (let i = 0; i < histWrongs.length && picked.length < MAX_Q; i++) {
+        const [qid, rec] = histWrongs[i];
+        const sq = getQuestionById(qid);
+        if (sq && !usedIds.has(sq.id)) {
+          usedIds.add(sq.id);
+          picked.push({ q: sq, sourceTag: `歷史曾錯複檢（錯 ${rec.wrongCount} 次）`, tier: 'history' });
+        }
+      }
+    }
+
+    // Tier 3: If still < 15 (only triggered when Tier 1 was < 12), round-robin backfill high-freq isTeacherChallenge across subjects
+    if (picked.length < MAX_Q && (picked.length < MIN_BEFORE_BACKFILL || picked.some((x) => x.tier !== 'active'))) {
+      const queues = SUBJECT_ORDER.map((sid) => {
+        const bank = window.EXAM_BANKS && window.EXAM_BANKS[sid];
+        if (!bank) return [];
+        const cands = bank.questions
+          .filter((q) => !usedIds.has(q.id) && !q.audioText && (q.isTeacherChallenge || q.difficulty === 'hard'))
+          .map((q) => ({ ...q, subjectId: sid, subjectName: bank.name }));
+        const unseenTeacher = shuffle(cands.filter((q) => q.isTeacherChallenge && (!records[q.id] || !records[q.id].attempts)));
+        const seenTeacher = shuffle(cands.filter((q) => q.isTeacherChallenge && records[q.id] && records[q.id].attempts > 0));
+        const otherHard = shuffle(cands.filter((q) => !q.isTeacherChallenge));
+        return unseenTeacher.concat(seenTeacher, otherHard);
+      });
+
+      let progressMade = true;
+      while (picked.length < MAX_Q && progressMade) {
+        progressMade = false;
+        for (let i = 0; i < queues.length && picked.length < MAX_Q; i++) {
+          const nextQ = queues[i].shift();
+          if (nextQ && !usedIds.has(nextQ.id)) {
+            usedIds.add(nextQ.id);
+            picked.push({
+              q: nextQ,
+              sourceTag: nextQ.isTeacherChallenge ? '高頻素養精選' : '高頻進階精選',
+              tier: 'teacher'
+            });
+            progressMade = true;
+          }
+        }
+      }
+    }
+
+    // Group nicely in subject order (國→數→自→社→英) while preserving priority within each subject
+    picked.sort((a, b) => SUBJECT_ORDER.indexOf(a.q.subjectId) - SUBJECT_ORDER.indexOf(b.q.subjectId));
+
+    // Pre-shuffle match right columns deterministically for this printout so question & answer key stay aligned
+    return picked.map((item) => {
+      if (item.q.type === 'match' && Array.isArray(item.q.matchRight)) {
+        return { ...item, matchRightOrder: shuffle(item.q.matchRight.map((_, idx) => idx)) };
+      }
+      return item;
+    });
+  }
+
+  function formatWorksheetAnswer(item) {
+    const q = item.q;
+    if (q.type === 'single') return `(${q.answer + 1}) ${q.options[q.answer]}`;
+    if (q.type === 'tf') return q.answer ? '○ 正確（O）' : '✕ 錯誤（X）';
+    if (q.type === 'multi') return q.answer.map((i) => `(${i + 1}) ${q.options[i]}`).join('、');
+    if (q.type === 'fill') {
+      const alts = Array.isArray(q.answer) ? q.answer.slice(1, 3) : [];
+      const primary = Array.isArray(q.answer) ? q.answer[0] : String(q.answer);
+      return alts.length > 0 ? `${primary}（亦可答：${alts.join('／')}）` : primary;
+    }
+    if (q.type === 'match' && Array.isArray(q.matchLeft)) {
+      const order = item.matchRightOrder || q.matchRight.map((_, i) => i);
+      return q.matchLeft.map((l, i) => {
+        const letterIdx = order.indexOf(q.answer[i]);
+        const letter = String.fromCharCode(65 + Math.max(0, letterIdx));
+        return `${i + 1}→${letter}（${l} → ${q.matchRight[q.answer[i]]}）`;
+      }).join('；');
+    }
+    return formatCorrectAnswerText(q);
+  }
+
+  function buildWorksheetHtml(items) {
+    const dateStr = todayKey();
+    const activeCnt = items.filter((x) => x.tier === 'active').length;
+    const histCnt = items.filter((x) => x.tier === 'history').length;
+    const teacherCnt = items.filter((x) => x.tier === 'teacher').length;
+    const subParts = [];
+    if (activeCnt > 0) subParts.push(`待畢業錯題 ${activeCnt} 題`);
+    if (histCnt > 0) subParts.push(`歷史曾錯複檢 ${histCnt} 題`);
+    if (teacherCnt > 0) subParts.push(`各科高頻素養 ${teacherCnt} 題`);
+
+    const questionsHtml = items.map((item, idx) => {
+      const q = item.q;
+      const num = idx + 1;
+      const unitName = getUnitName(q.subjectId, q.unit);
+      const typeTag = q.type === 'multi' ? '【多選題】' : q.type === 'tf' ? '【是非題】' : q.type === 'fill' ? '【填空／計算】' : q.type === 'match' ? '【配對題】' : '';
+      const prefixBlank = (q.type === 'single' || q.type === 'tf') ? '（　　）' : '';
+      const passageHtml = q.passage ? `<div class="pw-passage">${escapeHtml(q.passage)}</div>` : '';
+      const svgHtml = q.svg ? `<div class="pw-svg">${q.svg}</div>` : '';
+      const audioNoteHtml = q.audioText ? `<div class="pw-audio-note">🎧 聽力題：請家長依末頁「解答頁題稿」朗讀 2 遍後作答。</div>` : '';
+
+      let bodyHtml = '';
+      if (q.type === 'single' && Array.isArray(q.options)) {
+        const longOpt = q.options.some((o) => String(o).length > 18);
+        bodyHtml = `<div class="pw-options${longOpt ? ' single-col' : ''}">` +
+          q.options.map((opt, i) => `<div>(${i + 1}) ${escapeHtml(opt)}</div>`).join('') +
+          `</div>`;
+      } else if (q.type === 'multi' && Array.isArray(q.options)) {
+        const longOpt = q.options.some((o) => String(o).length > 18);
+        bodyHtml = `<div class="pw-options${longOpt ? ' single-col' : ''}">` +
+          q.options.map((opt, i) => `<div>□ (${i + 1}) ${escapeHtml(opt)}</div>`).join('') +
+          `</div>`;
+      } else if (q.type === 'tf') {
+        bodyHtml = `<div class="pw-options"><div>□ ○ 正確（O）</div><div>□ ✕ 錯誤（X）</div></div>`;
+      } else if (q.type === 'fill') {
+        bodyHtml = `<div class="pw-fill-line">作答：________________________</div>`;
+      } else if (q.type === 'match' && Array.isArray(q.matchLeft)) {
+        const order = item.matchRightOrder || q.matchRight.map((_, i) => i);
+        const leftCol = q.matchLeft.map((l, i) => `<div>（　）${i + 1}. ${escapeHtml(l)}</div>`).join('');
+        const rightCol = order.map((origIdx, pos) => `<div>${String.fromCharCode(65 + pos)}. ${escapeHtml(q.matchRight[origIdx])}</div>`).join('');
+        bodyHtml = `<div class="pw-match-grid"><div>${leftCol}</div><div>${rightCol}</div></div>`;
+      }
+
+      return `
+        <article class="pw-q-item">
+          <div class="pw-q-head">
+            <span class="pw-q-tag">${escapeHtml(q.subjectName)}｜${escapeHtml(unitName)}</span>
+            <span>${escapeHtml(item.sourceTag)}${typeTag ? '・' + typeTag : ''}</span>
+          </div>
+          ${passageHtml}${svgHtml}${audioNoteHtml}
+          <div class="pw-q-prompt">${prefixBlank}${num}. ${escapeHtml(q.prompt)}</div>
+          ${bodyHtml}
+        </article>
+      `;
+    }).join('');
+
+    const answersHtml = items.map((item, idx) => {
+      const q = item.q;
+      const unitName = getUnitName(q.subjectId, q.unit);
+      const ansText = formatWorksheetAnswer(item);
+      const audioLine = q.audioText ? `<div class="pw-ans-exp">🎧 聽力題稿：${escapeHtml(q.audioText)}</div>` : '';
+      return `
+        <div class="pw-ans-item">
+          <div class="pw-ans-line">第 ${idx + 1} 題【${escapeHtml(q.subjectName)}・${escapeHtml(unitName)}】✅ 答案：${escapeHtml(ansText)}</div>
+          ${audioLine}
+          <div class="pw-ans-exp">💡 ${escapeHtml(q.explanation || '請回顧本單元重點觀念。')}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <header class="pw-header">
+        <h1>Lucy 115上 期末考・專屬弱點紙本特訓卷</h1>
+        <div class="pw-meta">列印日期：${escapeHtml(dateStr)}｜共 ${items.length} 題｜姓名：Lucy｜分數：________</div>
+        <div class="pw-submeta">題卷組成：${escapeHtml(subParts.join(' ＋ '))}（寫完請翻至最後一頁自行對答案！）</div>
+      </header>
+      <div class="pw-questions">${questionsHtml}</div>
+      <section class="pw-answer-page">
+        <header class="pw-header">
+          <h1>🔑 解答與精簡解析頁（Lucy 專屬弱點紙本特訓卷）</h1>
+          <div class="pw-meta">列印日期：${escapeHtml(dateStr)}｜共 ${items.length} 題｜家長／Lucy 核對專用</div>
+        </header>
+        <div class="pw-answers">${answersHtml}</div>
+      </section>
+    `;
+  }
+
   function renderStats() {
+    renderParentSprintRadar();
     // 1. Parent 5-Second Traffic Light Readiness Cards!
     const pWrap = document.getElementById('parent-readiness');
     pWrap.innerHTML = '';
@@ -3002,6 +3338,63 @@
     },
     confirmExitQuiz() {
       if (confirm('確定要離開目前的測驗返回首頁嗎？')) App.goHome();
+    },
+    startWeakestSubjectDrill(sid) {
+      const targetSid = (sid && window.EXAM_BANKS[sid]) ? sid : 'math';
+      const bank = window.EXAM_BANKS[targetSid];
+      const entries = getActiveMistakeEntries(targetSid);
+      if (entries.length >= 3) {
+        this.startMistakeQuiz(targetSid, true);
+        return;
+      }
+      // Fewer than 3 active mistakes: combine active mistakes (variant-first) + unseen/teacher-challenge questions up to 10!
+      const picked = [];
+      const used = new Set();
+      entries.forEach(({ key, rec, staticQ }) => {
+        if (staticQ) {
+          const v = findVariantForQuestion(staticQ, used);
+          if (v) { v._parentMistakeKey = key; used.add(v.id); picked.push(v); }
+          else if (!used.has(staticQ.id)) { used.add(staticQ.id); picked.push(staticQ); }
+        } else if (rec.generatorKey && window.MATH_GENERATOR) {
+          picked.push({ ...window.MATH_GENERATOR.generateByKey(rec.generatorKey), subjectId: 'math', subjectName: '數學', _parentMistakeKey: key, isVariant: true });
+        }
+      });
+      const records = state.progress.records || {};
+      const pool = bank.questions
+        .filter((q) => !used.has(q.id))
+        .map((q) => ({ ...q, subjectId: targetSid, subjectName: bank.name }));
+      const unseen = shuffle(pool.filter((q) => !records[q.id] || (records[q.id].attempts || 0) === 0));
+      const hardSeen = shuffle(pool.filter((q) => records[q.id] && records[q.id].attempts > 0 && (q.isTeacherChallenge || q.difficulty === 'hard')));
+      const rest = shuffle(pool.filter((q) => records[q.id] && records[q.id].attempts > 0 && !q.isTeacherChallenge && q.difficulty !== 'hard'));
+      unseen.concat(hardSeen, rest).slice(0, Math.max(0, 10 - picked.length)).forEach((q) => picked.push(q));
+
+      if (picked.length === 0) {
+        alert('這科目前沒有可出題的題目！');
+        return;
+      }
+      startSession(`🎯 攻克最弱科・${bank.name}特訓`, shuffle(picked), 'instant', targetSid, { forceShuffle: true });
+    },
+    printMistakeWorksheet() {
+      const container = document.getElementById('print-worksheet');
+      if (!container) { alert('找不到列印容器，請重新整理頁面後再試！'); return; }
+      const items = selectWorksheetQuestions();
+      if (items.length === 0) {
+        alert('目前題庫尚未載入完成，無法產生紙本考卷！');
+        return;
+      }
+      if (_worksheetPrintTimer) { clearTimeout(_worksheetPrintTimer); _worksheetPrintTimer = null; }
+      container.innerHTML = buildWorksheetHtml(items);
+      document.body.classList.add('printing-worksheet');
+      void container.offsetHeight; // Force synchronous layout for iPad Safari AirPrint
+
+      const cleanup = () => {
+        document.body.classList.remove('printing-worksheet');
+        window.removeEventListener('afterprint', cleanup);
+        if (_worksheetPrintTimer) { clearTimeout(_worksheetPrintTimer); _worksheetPrintTimer = null; }
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      _worksheetPrintTimer = setTimeout(cleanup, 1500);
+      window.print();
     },
     // Safari-safe export (DOM append + 10s delayed revoke!)
     exportProgress() {
