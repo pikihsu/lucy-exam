@@ -120,6 +120,7 @@
       id: 'boss_slime', lv: 5, name: '🟢 粗心史萊姆王', subtitle: '跳題與看錯單位的化身',
       color: '#10B981', accent: '#047857',
       hp: 520, def: 10, atk: 68, ultAtk: 135, ultEvery: 3, ultName: '粗心大跳躍',
+      weakLabel: '無（新手暖身關）', weakSkills: [],
       rewardCoins: 180, rewardTickets: 1, firstClearCoins: 150,
       firstClearDrop: { type: 'title', id: 'title_slime', label: '🛡️ 粗心剋星' }
     },
@@ -127,6 +128,7 @@
       id: 'boss_dragon_geo', lv: 12, name: '📐 等腰幾何巨龍', subtitle: '鎮守三角形與角度迷陣',
       color: '#2563EB', accent: '#1E3A8A',
       hp: 740, def: 20, atk: 102, ultAtk: 210, ultEvery: 3, ultName: '鈍角吐息炮',
+      weakLabel: '🦊 火狐／🦋 精靈蝶（高暴擊連擊 ×1.35）', weakSkills: ['fox_flare', 'fairy_flutter', 'unicorn_prism', 'celestial_fang'],
       rewardCoins: 300, rewardTickets: 1, firstClearCoins: 250,
       firstClearDrop: { type: 'title', id: 'title_geo', label: '📐 幾何馴龍師' }
     },
@@ -134,6 +136,7 @@
       id: 'boss_golem', lv: 18, name: '🧪 酸鹼實驗魔像', subtitle: '紫高麗菜汁與石蕊試紙守護者',
       color: '#7C3AED', accent: '#4C1D95',
       hp: 1220, def: 34, atk: 148, ultAtk: 320, ultEvery: 3, ultName: '酸鹼衝擊重拳',
+      weakLabel: '🦉 貓頭鷹博士／🐉 彩虹飛龍（破防必殺 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath'],
       rewardCoins: 480, rewardTickets: 1, firstClearCoins: 350,
       firstClearDrop: { type: 'title', id: 'title_golem', label: '🧪 鍊金破魔者' }
     },
@@ -141,6 +144,7 @@
       id: 'boss_phantom', lv: 25, name: '🌀 素養迷宮幻影', subtitle: '跨科長文閱讀與圖表陷阱大師',
       color: '#DB2777', accent: '#831843',
       hp: 2200, def: 56, atk: 215, ultAtk: 500, ultEvery: 3, ultName: '陷阱題海漩渦',
+      weakLabel: '🐍 翡翠小靈蛇／🌟 聖域神龍蛇（劇毒 ×1.35）', weakSkills: ['jade_fang', 'celestial_fang'],
       rewardCoins: 750, rewardTickets: 2, firstClearCoins: 500,
       firstClearDrop: { type: 'title', id: 'title_phantom', label: '🌀 素養破局者' }
     },
@@ -148,6 +152,7 @@
       id: 'boss_blackdragon', lv: 35, name: '🐉 期末考終極黑龍王', subtitle: '五科總決戰・終極守護魔王',
       color: '#0F172A', accent: '#DC2626',
       hp: 3800, def: 82, atk: 295, ultAtk: 720, ultEvery: 3, ultName: '終焉滿分審判焰',
+      weakLabel: '🐰 月光玉兔／🦄 獨角獸／🐱 奶油貓（療癒護盾 ×1.35）', weakSkills: ['cat_heal', 'moon_hop', 'unicorn_prism', 'jade_fang', 'celestial_fang'],
       rewardCoins: 1200, rewardTickets: 3, firstClearCoins: 800,
       firstClearDrop: { type: 'title', id: 'title_dragon', label: '👑 期末考屠龍至尊' }
     },
@@ -155,6 +160,7 @@
       id: 'boss_twins', lv: 42, name: '🌌 星界雙子試煉王', subtitle: '星辰引力與幾何雙星的隱藏守護者',
       color: '#312E81', accent: '#38BDF8',
       hp: 5800, def: 110, atk: 375, ultAtk: 940, ultEvery: 2, ultName: '雙星引力崩壞',
+      weakLabel: '🦉 貓頭鷹／🐶 柴犬／🐉 飛龍／🦄 獨角獸（破防增攻 ×1.35）', weakSkills: ['owl_insight', 'rainbow_breath', 'shiba_roar', 'unicorn_prism'],
       rewardCoins: 1600, rewardTickets: 3, firstClearCoins: 1000,
       firstClearDrop: { type: 'title', id: 'title_twins', label: '🌌 星界征服者' }
     },
@@ -162,8 +168,45 @@
       id: 'boss_genesis', lv: 50, name: '👑 滿分無雙創世神龍', subtitle: '凌駕五科之巔的終極創世聖龍',
       color: '#F59E0B', accent: '#7C3AED',
       hp: 8200, def: 138, atk: 445, ultAtk: 1150, ultEvery: 2, ultName: '創世滿分星河裁決',
+      weakLabel: '✨ 集滿 ≥2 組主題套裝共鳴（全傷害 ×1.25！）', weakSkills: [], weakSetCount: 2,
       rewardCoins: 2200, rewardTickets: 4, firstClearCoins: 1500,
       firstClearDrop: { type: 'title', id: 'title_genesis', label: '👑 滿分創世神話' }
+    }
+  ];
+
+  const MYTHIC_UNLOCK_OWNED = 12;
+  const MYTHIC_UNLOCK_LV = 28;
+
+  const SET_BONUSES = [
+    {
+      id: 'set_school', name: '🌸 校園學霸組',
+      items: ['outfit_sailor', 'hat_ribbon', 'wp_starwand', 'pet_cat'],
+      bonus: { hp: 60, crit: 4 },
+      desc: '❤️+60・💥+4% 暴擊'
+    },
+    {
+      id: 'set_detective', name: '🕵️‍♀️ 科學神探組',
+      items: ['outfit_labcoat', 'hat_cat', 'wp_telescope', 'pet_owl'],
+      bonus: { atk: 18, crit: 6 },
+      desc: '⚔️+18・💥+6% 暴擊'
+    },
+    {
+      id: 'set_star', name: '🌌 星穹魔法組',
+      items: ['outfit_star', 'hat_wizard', 'wp_book', 'bg_starry_tower'],
+      bonus: { startMp: 1, hp: 30 },
+      desc: '⚡開戰能量+1（首回合開大！）・❤️+30'
+    },
+    {
+      id: 'set_ocean', name: '🐚 夢幻海洋組',
+      items: ['outfit_mermaid', 'hat_butterfly', 'pet_butterfly', 'bg_coral_palace'],
+      bonus: { def: 18, hp: 80 },
+      desc: '🛡️+18・❤️+80'
+    },
+    {
+      id: 'set_serpent', name: '🐍 靈蛇櫻花組',
+      items: ['pet_snake', 'pet_bunny', 'outfit_sakura', 'bg_sakura_garden'],
+      bonus: { atk: 15, skillBoostPct: 0.20 },
+      desc: '⚔️+15・劇毒＆回血效果 +20%'
     }
   ];
 
@@ -299,46 +342,102 @@
     return list.find((x) => x.id === id) || list[0];
   }
 
+  function getCollectionInfo(rpg) {
+    const ownedSet = new Set((rpg && Array.isArray(rpg.owned)) ? rpg.owned : DEFAULT_OWNED);
+    const allItems = Object.values(CATALOG).reduce((acc, list) => acc.concat(list), []);
+    const ownedCount = allItems.filter((it) => ownedSet.has(it.id)).length;
+    const bonusItems = Math.max(0, ownedCount - DEFAULT_OWNED.length);
+    const sets = SET_BONUSES.map((s) => {
+      const have = s.items.filter((id) => ownedSet.has(id)).length;
+      return Object.assign({}, s, { have, total: s.items.length, active: have >= s.items.length });
+    });
+    const activeSets = sets.filter((s) => s.active);
+    const setHp = activeSets.reduce((sum, s) => sum + (s.bonus.hp || 0), 0);
+    const setAtk = activeSets.reduce((sum, s) => sum + (s.bonus.atk || 0), 0);
+    const setDef = activeSets.reduce((sum, s) => sum + (s.bonus.def || 0), 0);
+    const setCrit = activeSets.reduce((sum, s) => sum + (s.bonus.crit || 0), 0);
+    const startMp = activeSets.reduce((sum, s) => sum + (s.bonus.startMp || 0), 0);
+    const skillBoostPct = activeSets.reduce((sum, s) => sum + (s.bonus.skillBoostPct || 0), 0);
+    return {
+      ownedCount,
+      totalItems: allItems.length,
+      bonusItems,
+      colHp: bonusItems * 6,
+      colAtk: bonusItems * 2,
+      colDef: bonusItems * 1,
+      sets,
+      activeSets,
+      activeSetCount: activeSets.length,
+      setHp, setAtk, setDef, setCrit, startMp, skillBoostPct
+    };
+  }
+
+  function isMythicUnlocked(rpg) {
+    const col = getCollectionInfo(rpg);
+    const lv = getLevelInfo((rpg && rpg.xp) || 0).level;
+    return col.ownedCount >= MYTHIC_UNLOCK_OWNED || lv >= MYTHIC_UNLOCK_LV;
+  }
+
   function computeHeroStats(rpg) {
     const lv = getLevelInfo(rpg.xp).level;
     const eq = (rpg && rpg.equipped) || DEFAULT_EQUIPPED;
-    const outfit = findItem('outfit', eq.outfit);
-    const hat = findItem('hat', eq.hat);
-    const weapon = findItem('weapon', eq.weapon);
+    const ownedSet = new Set((rpg && Array.isArray(rpg.owned)) ? rpg.owned : DEFAULT_OWNED);
     const pet = findItem('pet', eq.pet);
-    const bg = findItem('bg', eq.bg);
-
-    const sOut = getStarMult(getStarLevel(rpg, outfit.id));
-    const sHat = getStarMult(getStarLevel(rpg, hat.id));
-    const sWp = getStarMult(getStarLevel(rpg, weapon.id));
     const petStar = getStarLevel(rpg, pet.id);
-    const sPet = getStarMult(petStar);
-    const sBg = getStarMult(getStarLevel(rpg, bg.id));
 
+    // Transmog / Closet Best-Stats Auto-Apply: Lucy can freely wear ANY cute outfit/hat/weapon/pet/bg without losing battle power!
+    const bestSlotStat = (cat, field) => {
+      let best = 0;
+      (CATALOG[cat] || []).forEach((it) => {
+        if (!ownedSet.has(it.id)) return;
+        const val = Math.round((it[field] || 0) * getStarMult(getStarLevel(rpg, it.id)));
+        if (val > best) best = val;
+      });
+      return best;
+    };
+
+    const col = getCollectionInfo(rpg);
     const maxHp = (100 + lv * 14)
-      + Math.round((outfit.hp || 0) * sOut)
-      + Math.round((hat.hp || 0) * sHat)
-      + Math.round((pet.hp || 0) * sPet)
-      + Math.round((bg.hp || 0) * sBg);
+      + bestSlotStat('outfit', 'hp')
+      + bestSlotStat('hat', 'hp')
+      + bestSlotStat('pet', 'hp')
+      + bestSlotStat('bg', 'hp')
+      + col.colHp + col.setHp;
 
     const atk = (18 + lv * 3)
-      + Math.round((weapon.atk || 0) * sWp)
-      + Math.round((pet.atk || 0) * sPet)
-      + Math.round((bg.atk || 0) * sBg);
+      + bestSlotStat('weapon', 'atk')
+      + bestSlotStat('pet', 'atk')
+      + bestSlotStat('bg', 'atk')
+      + col.colAtk + col.setAtk;
 
     const def = (6 + Math.floor(lv * 1.5))
-      + Math.round((outfit.def || 0) * sOut)
-      + Math.round((weapon.def || 0) * sWp)
-      + Math.round((pet.def || 0) * sPet)
-      + Math.round((bg.def || 0) * sBg);
+      + bestSlotStat('outfit', 'def')
+      + bestSlotStat('weapon', 'def')
+      + bestSlotStat('pet', 'def')
+      + bestSlotStat('bg', 'def')
+      + col.colDef + col.setDef;
 
     const crit = Math.min(85, 8
-      + Math.round((hat.crit || 0) * sHat)
-      + Math.round((weapon.crit || 0) * sWp)
-      + Math.round((pet.crit || 0) * sPet)
-      + Math.round((bg.crit || 0) * sBg));
+      + bestSlotStat('hat', 'crit')
+      + bestSlotStat('weapon', 'crit')
+      + bestSlotStat('pet', 'crit')
+      + bestSlotStat('bg', 'crit')
+      + col.setCrit);
 
-    return { level: lv, maxHp, atk, def, crit, pet, petStar, petSkillScale: getPetSkillMult(petStar) };
+    // Best pet star scale also honors owned strongest pet star so tactical counter-pets stay competitive!
+    let bestPetSkillScale = getPetSkillMult(petStar);
+    (CATALOG.pet || []).forEach((it) => {
+      if (ownedSet.has(it.id) && it.id !== 'pet_none') {
+        const sc = getPetSkillMult(getStarLevel(rpg, it.id));
+        if (sc > bestPetSkillScale) bestPetSkillScale = sc;
+      }
+    });
+
+    return {
+      level: lv, maxHp, atk, def, crit, pet, petStar,
+      petSkillScale: bestPetSkillScale,
+      collection: col
+    };
   }
 
   function formatDateKey(tsOrDate) {
@@ -1437,10 +1536,15 @@
 
     const preview = document.getElementById('rpg-shop-preview');
     if (preview) preview.innerHTML = renderAvatarSvg(rpg, 136);
+    const col = stats.collection;
+    const mythicOpen = isMythicUnlocked(rpg);
+    const setChipsHtml = col.sets.map((s) =>
+      `<span class="set-chip ${s.active ? 'is-active' : ''}" title="${escapeHtml(s.desc)}">${escapeHtml(s.name)} ${s.have}/${s.total}${s.active ? ' ✅ ' + escapeHtml(s.desc) : ''}</span>`
+    ).join('');
     const meta = document.getElementById('rpg-shop-meta');
     if (meta) {
       meta.innerHTML = `
-        <strong>Lv.${info.level} ${escapeHtml(info.title)}</strong>
+        <strong>Lv.${info.level} ${escapeHtml(getDisplayTitle(rpg, info))}</strong>
         <div class="rpg-shop-coins">🪙 ${rpg.coins} 金幣 ｜ ⚔️ ${rpg.bossTickets} 討伐券 ｜ 🔎 ${rpg.tickets} 破案券</div>
         <div class="rpg-stat-chips">
           <span>❤️ 生命 ${stats.maxHp}</span>
@@ -1448,7 +1552,11 @@
           <span>🛡️ 防禦 ${stats.def}</span>
           <span>💥 暴擊 ${stats.crit}%</span>
         </div>
-        <div class="muted" style="font-size:0.82rem;margin-top:4px;">已擁有的裝備＆神獸都能花金幣「⭐ 升星強化」（每星戰力 +20%）！</div>
+        <div class="shop-codex-bar">
+          <div>📚 <strong>衣櫃收藏加成（${col.ownedCount}/${col.totalItems}）</strong>：每多收 1 件永久 <strong>❤️+6 ⚔️+2 🛡️+1</strong>（目前已加成 ❤️+${col.colHp} ⚔️+${col.colAtk} 🛡️+${col.colDef}）</div>
+          <div>👗 <strong>自由穿搭不掉戰力</strong>：外觀隨心搭，系統自動套用衣櫃最強數值！（神獸穿搭決定攜帶必殺技）</div>
+          <div class="set-chip-row"><span style="font-weight:800;color:#4C1D95;">✨ 主題套裝共鳴（${col.activeSetCount}/${col.sets.length}）：</span>${setChipsHtml}</div>
+        </div>
       `;
     }
 
@@ -1463,7 +1571,8 @@
       const owned = rpg.owned.includes(item.id);
       const equipped = rpg.equipped[activeTab] === item.id;
       const isAchievementLocked = Boolean(item.achievementCases) && !owned;
-      const canBuy = !isAchievementLocked && rpg.coins >= item.price;
+      const isMythicLocked = Boolean(item.mythic) && !owned && !mythicOpen;
+      const canBuy = !isAchievementLocked && !isMythicLocked && rpg.coins >= item.price;
       const star = getStarLevel(rpg, item.id);
       const upgradable = owned && !NON_UPGRADABLE_IDS.has(item.id) && star < MAX_STAR;
       const upCost = upgradable ? STAR_COSTS[star - 1] : 0;
@@ -1471,20 +1580,25 @@
 
       const div = document.createElement('div');
       div.className = 'rpg-item-card'
-        + (equipped ? ' equipped' : owned ? ' owned' : isAchievementLocked ? ' locked-secret' : '')
+        + (equipped ? ' equipped' : owned ? ' owned' : (isAchievementLocked || isMythicLocked) ? ' locked-secret' : '')
         + (item.mythic ? ' is-mythic' : '');
 
       const starTag = owned && !NON_UPGRADABLE_IDS.has(item.id)
         ? `<span class="star-pill">${'★'.repeat(star)}${'☆'.repeat(MAX_STAR - star)}</span>`
         : (item.mythic ? '<span class="mythic-pill">✨ 傳說</span>' : '');
       const statLine = formatItemStats(item, star);
+      const setTagObj = SET_BONUSES.find((s) => s.items.includes(item.id));
+      const setTagHtml = setTagObj ? `<div class="set-item-tag">🧩 套裝：${escapeHtml(setTagObj.name)}</div>` : '';
       const skillLine = item.petSkill && item.id !== 'pet_none'
         ? `<div class="pet-skill-line">✨ 必殺：${escapeHtml(item.petSkill.name)}</div>` : '';
 
-      let btnLabel = equipped ? '✅ 穿戴中' : owned ? '👕 換上這個' : `🪙 ${item.price} 購買`;
+      let btnLabel = equipped ? '✅ 穿搭中' : owned ? '👗 換上外觀' : `🪙 ${item.price} 購買（+收藏戰力）`;
       let btnCls = equipped ? 'btn btn-sm btn-ghost' : owned ? 'btn btn-sm btn-primary' : (canBuy ? 'btn btn-sm btn-gold' : 'btn btn-sm btn-outline');
       if (isAchievementLocked) {
         btnLabel = `🔒 破滿 ${item.achievementCases} 案免費解鎖（${solvedCount}/${item.achievementCases}）`;
+        btnCls = 'btn btn-sm btn-outline';
+      } else if (isMythicLocked) {
+        btnLabel = `🔒 衣櫃滿 ${MYTHIC_UNLOCK_OWNED} 件（${col.ownedCount}/${MYTHIC_UNLOCK_OWNED}）或 Lv.${MYTHIC_UNLOCK_LV} 解鎖`;
         btnCls = 'btn btn-sm btn-outline';
       }
 
@@ -1497,6 +1611,7 @@
         <div>
           <div class="rpg-item-head"><span class="rpg-item-name">${escapeHtml(item.name)}</span>${starTag}</div>
           ${statLine ? `<div class="rpg-item-stats">${escapeHtml(statLine)}</div>` : ''}
+          ${setTagHtml}
           ${skillLine}
           <div class="muted" style="font-size:0.8rem;margin:4px 0 8px;">${escapeHtml(item.desc)}</div>
         </div>
@@ -1522,12 +1637,20 @@
 
     if (!rpg.owned.includes(item.id)) {
       if (item.achievementCases) return;
+      if (item.mythic && !isMythicUnlocked(rpg)) return;
       if (rpg.coins < item.price) return;
+      const beforeSets = getCollectionInfo(rpg).activeSetCount;
       rpg.coins -= item.price;
       rpg.owned.push(item.id);
-      showToast(`🛍️ 購買成功！獲得「${item.name}」並立刻裝備上啦！`, 'levelup');
+      const afterCol = getCollectionInfo(rpg);
+      if (afterCol.activeSetCount > beforeSets) {
+        const newSet = afterCol.activeSets[afterCol.activeSets.length - 1];
+        showToast(`🎉 買進「${item.name}」並集齊套裝【${newSet.name}】！永久獲得 ${newSet.desc}！`, 'levelup');
+      } else {
+        showToast(`🛍️ 購買成功！「${item.name}」已入櫃（永久收藏加成 ❤️+6 ⚔️+2 🛡️+1）！`, 'levelup');
+      }
     } else {
-      showToast(`✨ 已換上「${item.name}」！`, 'win');
+      showToast(`✨ 已換上「${item.name}」外觀（最強戰力自動保留）！`, 'win');
     }
     rpg.equipped[cat] = item.id;
     rpg.updatedAt = Date.now();
@@ -1665,6 +1788,7 @@
         <div class="det-case-title" style="margin:4px 0;">${escapeHtml(b.name)}</div>
         <div class="muted" style="font-size:0.8rem;">${escapeHtml(b.subtitle)}</div>
         <div class="boss-mini-stats">❤️ HP ${b.hp} ｜ ⚔️ ${b.atk} ｜ 💥 大招 ${b.ultAtk}</div>
+        ${b.weakLabel ? `<div class="boss-weak-line">🎯 弱點剋制：${escapeHtml(b.weakLabel)}</div>` : ''}
         <div class="muted" style="font-size:0.78rem;margin:4px 0 10px;">
           獎品：🪙${b.rewardCoins} ＋ 🔎+${b.rewardTickets}破案券${!cleared ? ` ＋ 首殺稱號【${escapeHtml(b.firstClearDrop.label)}】` : ''}
         </div>
@@ -1690,12 +1814,18 @@
     if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
 
     const stats = computeHeroStats(rpg);
+    const startMp = Math.min(3, 1 + (stats.collection ? stats.collection.startMp : 0));
+    const initLogs = [`⚔️ 遭遇【${boss.name}】（HP ${boss.hp}）！看準大招預警按 🛡️ 舉盾可觸發完美反擊！`];
+    if (startMp >= 2) initLogs.unshift('🌌 【星穹魔法組】套裝共鳴發動！開戰直接獲得 2 能量，首回合就能放必殺！');
+    if (boss.weakSetCount && stats.collection && stats.collection.activeSetCount >= boss.weakSetCount) {
+      initLogs.unshift(`✨ 集齊 ${stats.collection.activeSetCount} 組主題套裝共鳴！對【${boss.name}】全傷害 ×1.25！`);
+    }
     battle = {
       boss,
       hero: stats,
       heroHp: stats.maxHp,
       bossHp: boss.hp,
-      mp: 1,
+      mp: startMp,
       turn: 1,
       atkBuffTurns: 0,
       bossBreakTurns: 0,
@@ -1704,7 +1834,7 @@
       shieldPct: 0,
       ended: null, // 'win' | 'lose'
       summaryText: '',
-      logs: [`⚔️ 遭遇【${boss.name}】（HP ${boss.hp}）！看準大招預警按 🛡️ 舉盾可觸發完美反擊！`]
+      logs: initLogs
     };
     renderArena();
     resetModalScroll('arena-modal');
@@ -1722,9 +1852,11 @@
     const turnLogs = [];
     let isGuarding = false;
 
+    const setCounterMult = (boss.weakSetCount && hero.collection && hero.collection.activeSetCount >= boss.weakSetCount) ? 1.25 : 1.0;
+
     // 1. Player phase
     if (actionType === 'attack') {
-      const hit = calcHeroDmg(hero.atk, 1.0, boss.def, hero.crit, { atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
+      const hit = calcHeroDmg(hero.atk, 1.0 * setCounterMult, boss.def, hero.crit, { atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
       b.bossHp = Math.max(0, b.bossHp - hit.dmg);
       b.mp = Math.min(3, b.mp + 1);
       turnLogs.push(`⚔️ Lucy 揮出勇者斬擊！造成 ${hit.dmg} 傷害${hit.isCrit ? ' 💥暴擊！' : ''}（能量 +1）`);
@@ -1732,16 +1864,19 @@
       if (b.mp < 2) return;
       b.mp -= 2;
       const sk = hero.pet.petSkill;
-      const scaledMult = sk.mult * hero.petSkillScale;
+      const isWeakCounter = Array.isArray(boss.weakSkills) && boss.weakSkills.includes(sk.id);
+      const weakMult = isWeakCounter ? 1.35 : 1.0;
+      const scaledMult = sk.mult * hero.petSkillScale * weakMult * setCounterMult;
       const hit = calcHeroDmg(hero.atk, scaledMult, boss.def, hero.crit, {
         atkBuffTurns: b.atkBuffTurns,
         bossBreakTurns: b.bossBreakTurns,
         bonusCrit: sk.bonusCrit || 0
       });
       b.bossHp = Math.max(0, b.bossHp - hit.dmg);
-      let extraDesc = '';
+      let extraDesc = isWeakCounter ? ' 🎯弱點剋制×1.35！' : '';
+      const boostFactor = 1 + ((hero.collection && hero.collection.skillBoostPct) || 0);
       if (sk.healPct) {
-        const heal = Math.round(hero.maxHp * sk.healPct);
+        const heal = Math.round(hero.maxHp * sk.healPct * boostFactor);
         b.heroHp = Math.min(hero.maxHp, b.heroHp + heal);
         extraDesc += `・回血 +${heal}`;
       }
@@ -1750,7 +1885,7 @@
         extraDesc += `・展開 ${Math.round(sk.shieldPct * 100)}% 護盾`;
       }
       if (sk.poisonBase) {
-        b.poisonDmg = Math.round(sk.poisonBase * getStarMult(hero.petStar));
+        b.poisonDmg = Math.round(sk.poisonBase * getStarMult(hero.petStar) * boostFactor * (isWeakCounter ? 1.25 : 1.0));
         b.poisonTurns = sk.poisonTurns || 2;
         extraDesc += `・附帶劇毒(${b.poisonDmg}/回合)`;
       }
@@ -2260,6 +2395,7 @@
     BOSS_ROSTER,
     ACHIEVEMENT_GEAR,
     DAILY_QUESTS,
+    SET_BONUSES,
     STAR_COSTS,
     TICKET_PRICE,
     init,
@@ -2271,6 +2407,8 @@
     getLevelInfo,
     getDetectiveRank,
     getStarLevel,
+    getCollectionInfo,
+    isMythicUnlocked,
     computeHeroStats,
     getDailyQuestStatus,
     claimDailyQuest,

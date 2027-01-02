@@ -1520,6 +1520,27 @@ body.focus-mode .dq-reward { display: none !important; }
 .trophy-chip.is-clickable:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(245, 158, 11, 0.28); }
 .trophy-chip.is-equipped-title { background: linear-gradient(135deg, #4F46E5, #7C3AED); border-color: #4338CA; color: #FFFFFF; }
 .sum-dq-alert { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: #FEF3C7; border: 1.5px solid #F59E0B; color: #B45309; font-size: 0.82rem; font-weight: 900; }
+.shop-codex-bar {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #F5F3FF;
+  border: 1.5px solid #DDD6FE;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.set-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
+.set-chip {
+  padding: 2px 7px; border-radius: 999px; font-size: 0.73rem; font-weight: 800;
+  background: #FFFFFF; border: 1px solid #CBD5E1; color: #64748B;
+}
+.set-chip.is-active { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+.set-item-tag { font-size: 0.74rem; font-weight: 800; color: #6D28D9; margin: 2px 0; }
+.boss-weak-line { font-size: 0.76rem; font-weight: 800; color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 3px 7px; margin: 4px 0; }
 
 .rpg-toast {
   position: fixed;
