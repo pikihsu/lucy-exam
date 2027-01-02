@@ -1384,3 +1384,1027 @@ window.EXAM_BOOSTER_PACKS.push({
     ]
   }
 });
+
+window.EXAM_BOOSTER_PACKS.push({
+  packId: 'P03',
+  title: '四科高階素養＋自然大補血包（40 題全新極限挑戰）',
+  shortTitle: 'P03 素養＋自然大補血包',
+  date: '2027-01-02',
+  desc: '專為自然快全破、數學衝刺 98+ 分量身打造！自然大補血 16 題（含實驗變因表與 2 張光學圖解 SVG）、數學 12 題直擊昨晚實戰破口（含 3 張幾何／折線／長條圖 SVG）、國語 6 題長文反諷與教育部正音、社會 6 題跨單元週記除錯與原民老街大對決！',
+  items: {
+    chinese: [
+      {
+        id: 'p03-ch-001',
+        unit: 'L10',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '反諷主旨推理',
+        concept: '長文閱讀理解：海洋觀察反諷修辭與環保主旨推理',
+        conceptGroup: 'ch-L10-content',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【潮間帶的「彩色貝殼」】\n退潮後的礁岩間，遠看彷彿多了一批色彩鮮豔、永遠不會褪色的「新貝殼」。我好奇地蹲下身仔細一瞧，心卻猛地沉了下去——那些紅紅藍藍的「堅固新屋」，竟然全是被海浪打磨過的塑膠瓶蓋和破裂吸管。\n一隻小小的寄居蟹正吃力地背著藍色寶特瓶蓋在石縫間爬行，因為瓶蓋太輕、殼口又滑，海風一吹便讓牠翻了個跟斗。人類真是太「體貼」了，不但免費幫寄居蟹準備了亮麗新居，還附贈數不清的「百年不壞」塑膠玩具；只是不知道，當沙灘再也找不到真正的貝殼時，大海還能微笑多久？',
+        prompt: '仔細閱讀這篇短文，關於作者的寫作手法與文章主旨，下列哪一項推理「最準確」？',
+        options: [
+          '作者稱讚人類很「體貼」、贈送寄居蟹「百年不壞」的玩具，其實是運用「反諷（倒反）」手法，表面讚美、實際在嚴肅呼籲人類停止製造海洋塑膠垃圾',
+          '作者認為塑膠瓶蓋比天然貝殼更輕巧鮮豔，因此鼓勵遊客多把瓶蓋留在海灘上幫寄居蟹換新家',
+          '文中描寫寄居蟹背著藍色瓶蓋翻跟斗，主要是為了誇讚寄居蟹很會表演特技逗遊客開心',
+          '這篇文章的主旨是在教導大家如何到潮間帶撿拾彩色塑膠碎片回家做勞作'
+        ],
+        answer: 0,
+        explanation: '破解反諷修辭關鍵！作者前面先寫自己「心猛地沉了下去」以及寄居蟹背瓶蓋爬行吃力、被風吹翻的困境，後面刻意說人類「體貼」、送「百年不壞」玩具，這正是正話反說的「反諷（倒反）」手法，凸顯塑膠垃圾千年不腐、破壞海洋棲地的嚴重危機！'
+      },
+      {
+        id: 'p03-ch-002',
+        unit: 'L9',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '劇本心境轉折',
+        concept: '劇本舞臺指示功能與人物心境轉折深度推理',
+        conceptGroup: 'ch-L9-content',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【合唱比賽前夕（劇本節錄）】\n人物：小晴（伴奏）、大偉（低音部）、品潔（指揮）\n時間：比賽前一天午休\n地點：音樂教室\n（歌聲剛起，低音部突然搶拍，音樂被迫中斷。）\n大偉（低著頭捏緊歌譜，聲音越說越小）：對不起……副歌換氣的地方我又搶拍了，明天比賽我乾脆對嘴不要唱，免得拖累大家。\n品潔（放下指揮棒，走過去輕拍大偉的肩膀，語氣堅定而溫和）：少了一個人，和聲就缺了一角。剛才你不是不會唱，只是太緊張沒看見我的手勢。\n小晴（放慢速度彈了一遍副歌，微笑點頭）：來，我把前奏放慢一點，你只要在第二個重音抬頭看品潔的手勢，我們陪你多練三次！\n（大偉深吸一口氣，抬起頭展開笑顏，重新舉起歌譜。琴聲再起，三人的節奏終於完美合拍。）',
+        prompt: '讀完這段劇本後，下列哪一項解讀「最符合」劇本的舞臺指示與人物心境轉折？',
+        options: [
+          '大偉從起初「低著頭捏緊歌譜」到最後「深吸一口氣，抬起頭展開笑顏」，透過舞臺指示細膩呈現他從自責退縮轉為重拾自信的心境轉折',
+          '品潔「放下指揮棒」的動作代表她對大偉非常生氣，決定立刻取消明天的合唱比賽',
+          '小晴刻意放慢鋼琴速度是為了炫耀自己的彈琴技巧，與協助大偉抓準節拍沒有關係',
+          '劇本裡括號中的動作與神情說明只是給觀眾看的開場簡介，演員上臺時並不需要演出來'
+        ],
+        answer: 0,
+        explanation: '劇本中括號內的文字稱為「舞臺指示」，專門指引演員呈現動作、神情與情緒變化！大偉從「低著頭捏緊歌譜」（緊張自責）→ 在夥伴鼓勵與實際拆解練法後「深吸一口氣，抬起頭展開笑顏」（釋懷振作），完整展現團隊彼此扶持、不放棄夥伴的主旨。'
+      },
+      {
+        id: 'p03-ch-003',
+        unit: 'L11',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '現代詩細節推論',
+        concept: '現代詩比喻意象解析與文本細節精準比對',
+        conceptGroup: 'ch-L11-content',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【外婆的針線盒】\n打開鐵皮餅乾盒，\n裡面沒有酥脆的奶油香，\n卻藏著外婆一整座小小的工坊。\n\n銀亮的小針是勤勞的划船手，\n拉著彩色的棉線，\n在磨破的牛仔褲膝蓋上，\n縫出一朵不會凋謝的小花。\n\n鈕扣排隊躺在格子裡，\n有的像圓圓的滿月，有的像黑亮的眼睛；\n只要我的外套少了哪一顆，\n外婆戴上老花眼鏡，總能替它找到失散的兄弟。\n\n原來最珍貴的魔法，\n不是把舊東西通通丟進垃圾桶，\n而是用細細密密的針腳，\n把愛和珍惜，一針一線縫進日子裡。',
+        prompt: '仔細比對這首現代詩的細節與意涵，下列哪一項敘述與推論【完全正確】？',
+        options: [
+          '外婆的針線盒是把舊鐵皮餅乾盒再利用的，詩中將「銀針」比喻成「划船手」，生動描繪針線來回穿梭修補衣物的模樣',
+          '外婆把針線和奶油餅乾全部混裝在同一個鐵盒裡，所以一打開就會飄出濃濃的奶油香',
+          '外婆會縫補牛仔褲和鈕扣，是因為詩中的「我」討厭穿新衣服，規定家裡絕不能買新外套',
+          '最後一段提到的「魔法」，是指只要念出咒語，破掉的衣服就會自己變回全新，不必動手修補'
+        ],
+        answer: 0,
+        explanation: '細節比對零失誤！① 詩中明寫「打開鐵皮餅乾盒，裡面沒有酥脆的奶油香」，可知是把餅乾盒改當針線盒再利用（故第二選項錯）；② 將「銀亮的小針」譬喻為「勤勞的划船手」，生動寫出縫紉時來回穿梭的畫面；③ 最後一段的「魔法」象徵外婆惜物愛人、親手修補的心意，並非真的超自然咒語！'
+      },
+      {
+        id: 'p03-ch-004',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '教育部正音終極測',
+        concept: '臺灣教育部標準多音字「載、散、禁、惡」四詞全對辨析',
+        conceptGroup: 'ch-polyphone',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '依臺灣教育部《重編國語辭典修訂本》標準讀音，下列哪一個選項中「全部四個」引號字的注音都【完全正確】？',
+        options: [
+          '記「載」（ㄗㄞˇ） ／ 「散」文（ㄙㄢˇ） ／ 情不自「禁」（ㄐㄧㄣ） ／ 厭「惡」（ㄨˋ）',
+          '一年半「載」（ㄗㄞˇ） ／ 「散」步（ㄙㄢˋ） ／ 「禁」止（ㄐㄧㄣˋ） ／ 凶「惡」（ㄨˋ）',
+          '記「載」（ㄗㄞˋ） ／ 「散」文（ㄙㄢˇ） ／ 情不自「禁」（ㄐㄧㄣ） ／ 厭「惡」（ㄨˋ）',
+          '一年半「載」（ㄗㄞˋ） ／ 「散」步（ㄙㄢˇ） ／ 「禁」止（ㄐㄧㄣ） ／ 凶「惡」（ㄜˋ）'
+        ],
+        answer: 2,
+        explanation: '臺灣教育部四大魔王多音字一次記死：①「載」：記載（ㄗㄞˋ）、滿載而歸（ㄗㄞˋ）；指「年」才讀三聲，如一年半載（ㄗㄞˇ）。②「散」：散步（ㄙㄢˋ）、解散（ㄙㄢˋ）；散文（ㄙㄢˇ）、零散（ㄙㄢˇ）。③「禁」：情不自禁（ㄐㄧㄣ，忍不住）；禁止（ㄐㄧㄣˋ）。④「惡」：厭惡（ㄨˋ，討厭）；凶惡（ㄜˋ，兇狠）。只有第三組四個全對！'
+      },
+      {
+        id: 'p03-ch-005',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '同音詞多選除錯',
+        concept: '易混淆同音詞（啟事/啟示、必須/必需、反映/反應、在/再、做/作）語境多選',
+        conceptGroup: 'ch-typo',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '下列各句中引號內的易混淆詞語，哪些句子【全部用字正確無誤】？（複選，請逐詞檢查！）',
+        options: [
+          '這則故事給了我很大的「啟示」：想「做」好一件事，事前「必須」做好準備，才不會臨場手忙腳亂。',
+          '社區布告欄貼出一張停水「啟示」，提醒居民提前儲水，因為乾淨的水是生活「必須」品。',
+          '同學把操場積水的問題「反映」給學務處後，主任的「反應」很迅速，馬上請工友先「在」積水旁放警示牌，「再」安排修繕。',
+          '寫完回家「做」業後，請先檢查一遍「在」交給媽媽簽名，免得漏寫題目。'
+        ],
+        answer: [0, 2],
+        explanation: '揪出兩個選項裡的四個大錯字！① 第二句：「停水啟事」（公開聲明／公告，非啟示）、「生活必需品」（不可或缺的物品，非必須品）。② 第四句：「回家作業」（功課，非做業）、「再交給媽媽」（表先後順序「然後才」，非在）。第一、三句每個詞皆完全正確！'
+      },
+      {
+        id: 'p03-ch-006',
+        unit: 'L_ALL',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '成語＋關聯詞偵錯',
+        concept: '成語語境與複句關聯詞邏輯綜合偵錯',
+        conceptGroup: 'ch-idiom',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '化身國語小偵探！下列哪一個句子中，【複句關聯詞】與【成語意義】的使用「全部正確且邏輯通順」？',
+        options: [
+          '「雖然」這場科展實驗經過全組「齊心協力」反覆改良，「所以」最後終於獲得特優獎。',
+          '「因為」阿凱平時上課總是專心筆記、勤加練習，「所以」期末考前他才能顯得「手足無措」、從容應對。',
+          '「即使」前方困難重重，「只要」大家能「同心協力」、彼此扶持，就一定能順利度過難關。',
+          '「與其」整天坐在書桌前發呆，「而且」不如立刻拿起筆把這份作業「半途而廢」地完成。'
+        ],
+        answer: 2,
+        explanation: '逐句抓蟲！① 第一句：「雖然……所以……」關聯詞混搭錯誤，前後是因果關係，應改為「因為……所以……」。② 第二句：「手足無措」形容慌張不知如何是好，與「從容應對」語意完全矛盾！③ 第四句：「與其……不如……」多塞了「而且」，且「半途而廢」指做到一半就放棄，不能用來形容「完成」作業。只有第三句的「即使……只要……就……」與「同心協力」邏輯滿分！'
+      }
+    ],
+    math: [
+      {
+        id: 'p03-math-001',
+        unit: 'U6',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '直角＋等腰拼接',
+        concept: '直角三角形與等腰三角形共線拼接角度三步推理',
+        conceptGroup: 'math-u6-isosceles',
+        mathGeneratorKey: 'u6-isosceles-join',
+        source: '🔥 P03 高階素養魔王包',
+        svg: `<svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg" style="max-width:320px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="0" y="0" width="320" height="185" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <line x1="22" y1="150" x2="298" y2="150" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <polygon points="74,37 74,150 150,150" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+          <rect x="74" y="138" width="12" height="12" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+          <polygon points="150,150 244,150 197,39" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+          <line x1="168" y1="92" x2="179" y2="97" stroke="#DC2626" stroke-width="2.2"/>
+          <line x1="215" y1="97" x2="226" y2="92" stroke="#DC2626" stroke-width="2.2"/>
+          <path d="M 132,123 A 32,32 0 0,1 163,121" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+          <text x="64" y="34" font-size="12" font-weight="bold" fill="#1E3A8A">A</text>
+          <text x="64" y="165" font-size="12" font-weight="bold" fill="#1E3A8A">B</text>
+          <text x="150" y="166" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">C</text>
+          <text x="250" y="165" font-size="12" font-weight="bold" fill="#92400E">D</text>
+          <text x="197" y="30" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400E">E</text>
+          <text x="82" y="72" font-size="11.5" font-weight="bold" fill="#1D4ED8">34°</text>
+          <text x="197" y="70" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#92400E">46°</text>
+          <text x="148" y="110" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#DC2626">？°</text>
+          <text x="160" y="179" font-size="10" text-anchor="middle" fill="#64748B">點 B、C、D 在同一直線上，∠B ＝ 90°，線段 CE ＝ 線段 DE</text>
+        </svg>`,
+        prompt: '如圖，點 B、C、D 在同一條直線上（平角 180°）。左邊的三角形 ABC 是「直角三角形」，∠B ＝ 90°、∠A ＝ 34°；右邊的三角形 CDE 是「等腰三角形」（線段 CE ＝ 線段 DE），頂角 ∠E ＝ 46°。請問夾在兩個三角形中間的 ∠ACE 是多少度？',
+        inputMode: 'numeric',
+        placeholder: '輸入度數',
+        answer: ['57', '57度', '57°'],
+        explanation: '三步驟精準解題！① 直角三角形 ABC 中，∠ACB ＝ 180° － 90° － 34° ＝ 56°。② 等腰三角形 CDE 中，因為 CE ＝ DE，頂角是 ∠E ＝ 46°，所以底角 ∠ECD ＝ (180° － 46°) ÷ 2 ＝ 134° ÷ 2 ＝ 67°。③ B－C－D 在同一直線上（180°），所以 ∠ACE ＝ 180° － 56° － 67° ＝ 57°！（驗算：56 ＋ 57 ＋ 67 ＝ 180°）'
+      },
+      {
+        id: 'p03-math-002',
+        unit: 'U6',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '鈍角vs銳角等腰',
+        concept: '鈍角等腰唯一解與銳角等腰雙解反推辨析',
+        conceptGroup: 'math-u6-isosceles',
+        mathGeneratorKey: 'u6-isosceles-angle',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '老師出了兩道等腰三角形推理題，刻意不告訴你是頂角還是底角：\n• 甲是一個「鈍角等腰三角形」，其中一個內角是 108°。\n• 乙是一個「銳角等腰三角形」，其中一個內角是 74°。\n請問下列關於甲、乙另外兩個內角的敘述，哪一個【完全正確】？',
+        options: [
+          '甲的另外兩個角一定是 36° 和 36°；但乙沒有說明 74° 是頂角還是底角，因此乙的另外兩角有「53°、53°」或「74°、32°」兩種可能',
+          '甲的另外兩個角可能是 108° 和 36°，而乙的另外兩個角一定是 53° 和 53°',
+          '因為 74° 已經是銳角，所以乙的 74° 只能當作底角，頂角一定是 32°',
+          '甲的 108° 可以當底角也可以當頂角，所以甲和乙一樣都有兩種可能'
+        ],
+        answer: 0,
+        explanation: '① 甲的 108° 是鈍角，若當底角則 108°×2＝216°＞180° 不可能成立，所以 108°「只能當頂角」，兩底角唯一解 ＝ (180°－108°) ÷ 2 ＝ 36°。② 乙的 74° 既可當頂角（底角＝(180°－74°)÷2＝53°，三角 74°、53°、53° 全為銳角），也可當底角（頂角＝180°－74°×2＝32°，三角 74°、74°、32° 也全為銳角），所以乙有兩種可能！'
+      },
+      {
+        id: 'p03-math-003',
+        unit: 'U7',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '雙門檻小數找零',
+        concept: '二位小數雙優惠門檻判斷、已售完干擾品與整數借位找零',
+        conceptGroup: 'math-u7-decimal-calc',
+        mathGeneratorKey: 'u7-decimal-bill',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【免稅商店文具專區價目表（單位：美元）】\n• 星空鋼筆組：14.6 美元\n• 動物造型印章：8.75 美元\n• 限量燙金筆記本：16.85 美元（已售完）\n• 滿額折抵活動（依實際結帳小計擇一適用）：\n  — 滿 20 美元現折 1.8 美元\n  — 滿 30 美元現折 3.5 美元',
+        prompt: '媽媽帶了一張 50 美元鈔票，買了 1 組星空鋼筆組和 1 個動物造型印章（限量燙金筆記本已售完沒買）。結帳套用符合條件的滿額折扣後，店員應該「找回」幾美元？',
+        inputMode: 'decimal',
+        placeholder: '輸入金額（美元）',
+        answer: ['28.45', '28.45美元', '28.45元'],
+        explanation: '破解三大關卡！① 筆記本已售完不計入。② 先補 0 對齊算小計：14.60 ＋ 8.75 ＝ 23.35（美元）。③ 判斷門檻：23.35 美元「已滿 20 美元但未滿 30 美元」，只能折 1.8 美元！實付 ＝ 23.35 － 1.80 ＝ 21.55（美元）。④ 整數補 0 借位找零：50.00 － 21.55 ＝ 28.45（美元）！（驗算：28.45 ＋ 21.55 ＝ 50.00）'
+      },
+      {
+        id: 'p03-math-004',
+        unit: 'U7',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '混單位反敘述',
+        concept: '公尺公分混單位補0陷阱與四人反敘述連鎖比較',
+        conceptGroup: 'math-u7-decimal-word',
+        mathGeneratorKey: 'u7-decimal-compare-chain',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【運動會四年級沙坑跳遠成績紀錄】\n• 小萱跳了 1 公尺 36 公分\n• 小萱比凱翔「少」跳了 0.27 公尺\n• 語彤比凱翔「少」跳了 18 公分\n• 柏宇跳了 1 公尺 8 公分',
+        prompt: '請將四位同學的跳遠成績全部統一換成「公尺」後再比較，請問跳得「最遠」的同學比「最近」的同學多跳了幾公尺？（請以小數作答）',
+        inputMode: 'decimal',
+        placeholder: '輸入小數（公尺）',
+        answer: ['0.55', '0.55公尺', '0.55m'],
+        explanation: '統一換成公尺並閃過補 0 與反敘述陷阱！① 小萱 ＝ 1.36 公尺。② 小萱比凱翔「少」0.27 公尺 → 凱翔比較遠：1.36 ＋ 0.27 ＝ 1.63（公尺）。③ 18 公分 ＝ 0.18 公尺，語彤 ＝ 1.63 － 0.18 ＝ 1.45（公尺）。④ 補 0 陷阱！1 公尺 8 公分 ＝ 1.08 公尺（絕不是 1.8！）。排序：凱翔 1.63 ＞ 語彤 1.45 ＞ 小萱 1.36 ＞ 柏宇 1.08。相差 ＝ 1.63 － 1.08 ＝ 0.55（公尺）！'
+      },
+      {
+        id: 'p03-math-005',
+        unit: 'U7',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '空格小數推理',
+        concept: '含未知數空格之二位小數不等式範圍與極值推理',
+        conceptGroup: 'math-u7-decimal-compare',
+        mathGeneratorKey: 'u7-decimal-blank',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '已知二位小數的大小關係為「 3.47 ＜ 3.□5 ＜ 3.82 」，其中 □ 只能填入 0～9 的一個整數數字。請問下列哪些推論「正確」？（複選）',
+        options: [
+          '□ 裡面「不能」填入 4，因為 3.45 比 3.47 還要小',
+          '□ 裡面「可以」填入 8，因為十分位同樣是 8，沒有超過 3.82',
+          '所有符合條件的數字只有 5、6、7，一共有 3 種填法',
+          '把符合條件的最大二位小數減去最小二位小數，結果剛好等於 0.2'
+        ],
+        answer: [0, 2, 3],
+        explanation: '逐一檢驗兩端邊界！① 填 4 得 3.45，比 3.47 小，不行（對）。② 填 8 得 3.85，十分位雖同為 8，但百分位 5＞2，所以 3.85＞3.82 超出範圍，不行（錯）。③ 因此 □ 只能填 5、6、7，對應 3.55、3.65、3.75 共 3 種（對）。④ 最大減最小：3.75 － 3.55 ＝ 0.20 ＝ 0.2（對）！'
+      },
+      {
+        id: 'p03-math-006',
+        unit: 'U8',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '未滿門檻＋加購',
+        concept: '團體票未滿門檻、全票干擾數字與另購手冊兩步驟應用題',
+        conceptGroup: 'math-u8-word',
+        mathGeneratorKey: 'u8-group-ticket-distractor',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【海洋生態館售票公告】\n• 成人全票：每人 320 元\n• 學生票：每人 190 元\n• 學生團體優惠：學生票單次購買「滿 20 張（含）以上」，每張折價 25 元\n• 展場導覽手冊：每本 65 元（自由加購，無折扣）\n• 語音導覽機租借：每臺 80 元',
+        prompt: '⚠️ 看清楚人數有沒有滿門檻！四年甲班有 16 位學生一起買學生票入館，並合買了 4 本展場導覽手冊（沒有成人同行，也沒有租借語音導覽機）。請問一共要付幾元？',
+        inputMode: 'numeric',
+        placeholder: '輸入總金額（元）',
+        answer: ['3300', '3300元'],
+        explanation: '三重干擾一次排雷！① 成人全票 320 元與導覽機 80 元沒用到，直接劃掉。② 16 位學生「未滿 20 張」，不能折價 25 元，每張照原價 190 元計算：190 × 16 ＝ 3040（元）。③ 加上 4 本導覽手冊：65 × 4 ＝ 260（元）。總金額 ＝ 3040 ＋ 260 ＝ 3300（元）！'
+      },
+      {
+        id: 'p03-math-007',
+        unit: 'U8',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '連除括號等價',
+        concept: '連除與連減去括號併式等價規則多選辨析',
+        conceptGroup: 'math-u8-bracket-rule',
+        mathGeneratorKey: 'u8-equiv-rule',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '請運用「連除、連減與去括號」的四則運算規則判斷，下列哪些等式的左右兩邊計算結果【完全相等】？（複選）',
+        options: [
+          '720 ÷ (8 × 9) ＝ 720 ÷ 8 ÷ 9',
+          '720 ÷ (8 × 9) ＝ 720 ÷ 8 × 9',
+          '600 ÷ 12 ÷ 5 ＝ 600 ÷ (12 × 5)',
+          '540 － (180 ＋ 60) ＝ 540 － 180 － 60'
+        ],
+        answer: [0, 2, 3],
+        explanation: '必背黃金法則：「A ÷ (B × C) ＝ A ÷ B ÷ C」與「A － (B ＋ C) ＝ A － B － C」！① 720÷72＝10，720÷8÷9＝90÷9＝10（等價）。② 720÷8×9＝90×9＝810≠10（去括號忘記變號的大陷阱！）。③ 600÷12÷5＝50÷5＝10，600÷60＝10（等價）。④ 540－240＝300，540－180－60＝360－60＝300（等價）！'
+      },
+      {
+        id: 'p03-math-008',
+        unit: 'U8',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '順序陷阱診斷',
+        concept: '連減與同級乘除由左而右計算順序陷阱診斷',
+        conceptGroup: 'math-u8-order-ops',
+        mathGeneratorKey: 'u8-order-ops',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '小晴計算下面四道整數四則運算題時，有「三道」因為弄錯運算順序而算錯，只有「一道」算得完全正確！請問哪一道算式【完全正確】？',
+        options: [
+          '400 － 160 － 40 ＝ 400 － 120 ＝ 280',
+          '240 ÷ 6 × 4 ＝ 240 ÷ 24 ＝ 10',
+          '180 － 72 ÷ 8 × 5 ＝ 180 － 9 × 5 ＝ 180 － 45 ＝ 135',
+          '120 ＋ 80 × 3 ＝ 200 × 3 ＝ 600'
+        ],
+        answer: 2,
+        explanation: '揪出三大經典順序錯誤：① 連減要由左而右：400－160－40 ＝ 240－40 ＝ 200（不可先算 160－40！）。② 乘除同級要由左而右：240÷6×4 ＝ 40×4 ＝ 160（不可先算 6×4！）。③ 先乘除後加減，且 72÷8×5 由左而右先算 72÷8＝9，再 9×5＝45，最後 180－45＝135（完全正確！）。④ 應先算 80×3＝240，再加 120 得 360！'
+      },
+      {
+        id: 'p03-math-009',
+        unit: 'U9',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '分數乘整數雙借位',
+        concept: '分數乘整數、補進加法與兩次帶分數借位減法情境',
+        conceptGroup: 'math-u9-frac-sub',
+        mathGeneratorKey: 'u9-mul-borrow',
+        source: '🔥 P03 高階素養魔王包',
+        passage: '【園遊會百香果綠茶銷售紀錄】\n• 開攤時，大茶桶裡原本裝滿 11 公升百香果綠茶\n• 上午賣出 3 大壺，每大壺裝 1又4/7 公升\n• 中午休息時，老師又往桶裡補倒進 1又1/7 公升\n• 下午賣出 5 小杯，每小杯裝 5/7 公升',
+        prompt: '請問收攤時，大茶桶裡最後還「剩下」幾公升百香果綠茶？（請將結果寫成最簡【帶分數】）',
+        inputMode: 'fraction',
+        placeholder: '輸入帶分數（整數又分子/分母）',
+        answer: ['3又6/7', '3 6/7'],
+        explanation: '步步仔細借位！① 上午賣出：1又4/7 × 3 ＝ 11/7 × 3 ＝ 33/7 ＝ 4又5/7（公升）。② 上午剩（第 1 次借位）：11 － 4又5/7 ＝ 10又7/7 － 4又5/7 ＝ 6又2/7（公升）。③ 中午補倒後：6又2/7 ＋ 1又1/7 ＝ 7又3/7（公升）。④ 下午賣出：5/7 × 5 ＝ 25/7 ＝ 3又4/7（公升）。⑤ 最後剩（第 2 次借位）：7又3/7 － 3又4/7 ＝ 6又10/7 － 3又4/7 ＝ 3又6/7（公升）！'
+      },
+      {
+        id: 'p03-math-010',
+        unit: 'U9',
+        difficulty: 'hard',
+        type: 'fill',
+        isTeacherChallenge: true,
+        teacherTag: '混合端點假分數',
+        concept: '半開區間（不含下界、含上界）假分數篩選與總和',
+        conceptGroup: 'math-u9-frac-type',
+        mathGeneratorKey: 'u9-frac-range',
+        source: '🔥 P03 高階素養魔王包',
+        prompt: '⚠️ 眼睛睜大看端點有沒有「等於」！\n分母是 7 的所有假分數中，「大於 1又5/7（不含），且小於或等於 2又2/7（含）」的分數全部加起來是多少？\n請將結果寫成【假分數】（格式：分子/分母）！',
+        inputMode: 'fraction',
+        placeholder: '輸入假分數（分子/分母）',
+        answer: ['58/7'],
+        explanation: '先把兩端都換成分母 7 的假分數：1又5/7 ＝ 12/7（不含），2又2/7 ＝ 16/7（包含！）。符合條件的假分數有：13/7、14/7（＝2 也是假分數，不能漏算！）、15/7、16/7，共 4 個。分子總和 ＝ 13 ＋ 14 ＋ 15 ＋ 16 ＝ 58，所以寫成假分數就是 58/7！'
+      },
+      {
+        id: 'p03-math-011',
+        unit: 'U10',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '省略軸＋百人雙折線',
+        concept: '含省略符號與百人單位之雙折線圖視覺兩倍陷阱與總和比較',
+        conceptGroup: 'math-u10-line-chart',
+        mathGeneratorKey: 'u10-omitted-dual-line',
+        source: '🔥 P03 高階素養魔王包',
+        svg: `<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="0" y="0" width="340" height="220" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="170" y="16" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0F172A">博物館 A、B 兩展館 5～8 月參觀人數折線圖</text>
+          <text x="10" y="30" font-size="9.5" font-weight="bold" fill="#DC2626">(百人)</text>
+          <line x1="50" y1="26" x2="320" y2="26" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="50" y1="46" x2="320" y2="46" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="50" y1="66" x2="320" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="50" y1="86" x2="320" y2="86" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="50" y1="106" x2="320" y2="106" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="50" y1="126" x2="320" y2="126" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="50" y1="146" x2="320" y2="146" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="50" y1="24" x2="50" y2="154" stroke="#334155" stroke-width="1.6"/>
+          <path d="M 45,158 Q 50,154 55,158 Q 50,162 45,166" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+          <line x1="50" y1="166" x2="50" y2="180" stroke="#334155" stroke-width="1.6"/>
+          <line x1="50" y1="180" x2="320" y2="180" stroke="#334155" stroke-width="1.6"/>
+          <text x="43" y="30" font-size="10" text-anchor="end" fill="#334155">70</text>
+          <text x="43" y="50" font-size="9.5" text-anchor="end" fill="#64748B">65</text>
+          <text x="43" y="70" font-size="10" text-anchor="end" fill="#334155">60</text>
+          <text x="43" y="90" font-size="9.5" text-anchor="end" fill="#64748B">55</text>
+          <text x="43" y="110" font-size="10" text-anchor="end" fill="#334155">50</text>
+          <text x="43" y="130" font-size="9.5" text-anchor="end" fill="#64748B">45</text>
+          <text x="43" y="150" font-size="10" text-anchor="end" fill="#334155">40</text>
+          <text x="43" y="183" font-size="10" text-anchor="end" fill="#334155">0</text>
+          <text x="85" y="194" font-size="10.5" text-anchor="middle" fill="#334155">5月</text>
+          <text x="155" y="194" font-size="10.5" text-anchor="middle" fill="#334155">6月</text>
+          <text x="225" y="194" font-size="10.5" text-anchor="middle" fill="#334155">7月</text>
+          <text x="295" y="194" font-size="10.5" text-anchor="middle" fill="#334155">8月</text>
+          <polyline points="85,126 155,86 225,106 295,46" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+          <polyline points="85,66 155,86 225,126 295,106" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <circle cx="85" cy="126" r="4" fill="#2563EB"/>
+          <circle cx="155" cy="86" r="4" fill="#2563EB"/>
+          <circle cx="225" cy="106" r="4" fill="#2563EB"/>
+          <circle cx="295" cy="46" r="4" fill="#2563EB"/>
+          <rect x="81" y="62" width="8" height="8" fill="#EA580C"/>
+          <rect x="151" y="82" width="8" height="8" fill="#EA580C" fill-opacity="0.75"/>
+          <rect x="221" y="122" width="8" height="8" fill="#EA580C"/>
+          <rect x="291" y="102" width="8" height="8" fill="#EA580C"/>
+          <text x="85" y="140" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">45</text>
+          <text x="155" y="77" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0F172A">55</text>
+          <text x="225" y="98" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">50</text>
+          <text x="295" y="38" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1D4ED8">65</text>
+          <text x="85" y="58" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#C2410C">60</text>
+          <text x="225" y="140" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#C2410C">45</text>
+          <text x="295" y="120" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#C2410C">50</text>
+          <line x1="76" y1="208" x2="98" y2="208" stroke="#2563EB" stroke-width="2.4"/>
+          <circle cx="87" cy="208" r="3" fill="#2563EB"/>
+          <text x="104" y="212" font-size="10" fill="#1E3A8A">A館（實線）</text>
+          <line x1="188" y1="208" x2="210" y2="208" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <rect x="196" y="205" width="6" height="6" fill="#EA580C"/>
+          <text x="216" y="212" font-size="10" fill="#9A3412">B館（虛線）</text>
+        </svg>`,
+        prompt: '仔細觀察上方雙折線圖（務必盯緊縱軸單位「百人」與省略符號！），下列哪些敘述「正確」？（複選）',
+        options: [
+          '8 月時，A 館的參觀人數比 B 館多了 1500 人（不是 15 人）',
+          '5 月到 8 月這四個月的總參觀人數，A 館一共比 B 館多 500 人',
+          '圖上 8 月 A 館的點離橫軸高度超過 7 月 B 館的兩倍，所以 8 月 A 館參觀人數超過 7 月 B 館的兩倍',
+          'A 館從 7 月到 8 月增加 1500 人，與 B 館從 6 月到 7 月減少 1000 人相比，A 館這段的單月變化幅度更大'
+        ],
+        answer: [0, 1, 3],
+        explanation: '雙折線圖兩大魔王陷阱全解析！① 單位是「百人」：8 月 A 館 6500 人 － B 館 5000 人 ＝ 1500 人（對）。② 四個月總和：A 館 ＝ (45＋55＋50＋65) × 100 ＝ 21500 人；B 館 ＝ (60＋55＋45＋50) × 100 ＝ 21000 人，A 館多 500 人（對）。③ 省略符號視覺陷阱！8 月 A 館是 6500 人、7 月 B 館是 4500 人，4500 × 2 ＝ 9000 人，6500 根本不到兩倍（錯）。④ A 館 7→8 月增加 1500 人 ＞ B 館 6→7 月減少 1000 人（對）！'
+      },
+      {
+        id: 'p03-math-012',
+        unit: 'U10',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '總分vs單科誘答',
+        concept: '複式長條圖兩科總分計算與單科最高分誘答辨析',
+        conceptGroup: 'math-u10-bar-chart',
+        mathGeneratorKey: 'u10-chart-svg',
+        source: '🔥 P03 高階素養魔王包',
+        svg: `<svg viewBox="0 0 340 215" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="0" y="0" width="340" height="215" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="170" y="16" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0F172A">四位同學國語與數學期末考分數複式長條圖</text>
+          <text x="12" y="28" font-size="9.5" font-weight="bold" fill="#475569">(分)</text>
+          <line x1="46" y1="30" x2="322" y2="30" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="46" y1="55" x2="322" y2="55" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="46" y1="80" x2="322" y2="80" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="46" y1="105" x2="322" y2="105" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="46" y1="130" x2="322" y2="130" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="46" y1="26" x2="46" y2="142" stroke="#334155" stroke-width="1.6"/>
+          <path d="M 41,146 Q 46,142 51,146 Q 46,150 41,154" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+          <line x1="46" y1="154" x2="46" y2="168" stroke="#334155" stroke-width="1.6"/>
+          <line x1="46" y1="168" x2="322" y2="168" stroke="#334155" stroke-width="1.6"/>
+          <text x="40" y="34" font-size="9.5" text-anchor="end" fill="#334155">100</text>
+          <text x="40" y="59" font-size="9.5" text-anchor="end" fill="#64748B">95</text>
+          <text x="40" y="84" font-size="9.5" text-anchor="end" fill="#334155">90</text>
+          <text x="40" y="109" font-size="9.5" text-anchor="end" fill="#64748B">85</text>
+          <text x="40" y="134" font-size="9.5" text-anchor="end" fill="#334155">80</text>
+          <text x="40" y="171" font-size="9.5" text-anchor="end" fill="#334155">0</text>
+          <rect x="64" y="40" width="20" height="128" fill="#3B82F6"/>
+          <rect x="86" y="120" width="20" height="48" fill="#F97316"/>
+          <text x="74" y="37" font-size="9" font-weight="bold" text-anchor="middle" fill="#1D4ED8">98</text>
+          <text x="96" y="117" font-size="9" font-weight="bold" text-anchor="middle" fill="#C2410C">82</text>
+          <text x="85" y="182" font-size="10.5" text-anchor="middle" fill="#0F172A">小晴</text>
+          <rect x="132" y="90" width="20" height="78" fill="#3B82F6"/>
+          <rect x="154" y="50" width="20" height="118" fill="#F97316"/>
+          <text x="142" y="87" font-size="9" font-weight="bold" text-anchor="middle" fill="#1D4ED8">88</text>
+          <text x="164" y="47" font-size="9" font-weight="bold" text-anchor="middle" fill="#C2410C">96</text>
+          <text x="153" y="182" font-size="10.5" text-anchor="middle" fill="#0F172A">阿哲</text>
+          <rect x="200" y="65" width="20" height="103" fill="#3B82F6"/>
+          <rect x="222" y="60" width="20" height="108" fill="#F97316"/>
+          <text x="210" y="62" font-size="9" font-weight="bold" text-anchor="middle" fill="#1D4ED8">93</text>
+          <text x="232" y="57" font-size="9" font-weight="bold" text-anchor="middle" fill="#C2410C">94</text>
+          <text x="221" y="182" font-size="10.5" text-anchor="middle" fill="#0F172A">語彤</text>
+          <rect x="268" y="110" width="20" height="58" fill="#3B82F6"/>
+          <rect x="290" y="35" width="20" height="133" fill="#F97316"/>
+          <text x="278" y="107" font-size="9" font-weight="bold" text-anchor="middle" fill="#1D4ED8">84</text>
+          <text x="300" y="32" font-size="9" font-weight="bold" text-anchor="middle" fill="#C2410C">99</text>
+          <text x="289" y="182" font-size="10.5" text-anchor="middle" fill="#0F172A">承宇</text>
+          <rect x="108" y="194" width="11" height="11" fill="#3B82F6"/>
+          <text x="124" y="203" font-size="10" fill="#1E3A8A">國語</text>
+          <rect x="184" y="194" width="11" height="11" fill="#F97316"/>
+          <text x="200" y="203" font-size="10" fill="#9A3412">數學</text>
+        </svg>`,
+        prompt: '仔細觀察上方複式長條圖，比較四位同學的單科成績與「國語＋數學」兩科總分，請問下列哪一項敘述【完全正確】？',
+        options: [
+          '承宇考出全圖最高的數學 99 分，所以他的兩科總分也是四人之中最高的',
+          '小晴國語考 98 分全班最高，所以她的兩科總分比阿哲還要高',
+          '語彤雖然國語和數學都沒有拿到單科第一名，但她的兩科總分 187 分是四人之中最高的，比總分最低的小晴多出 7 分',
+          '四位同學中，國語和數學兩科分數相差最少的是阿哲（相差 8 分）'
+        ],
+        answer: 2,
+        explanation: '千萬別被最高的單根長條騙了，一定要算出每人兩科總分！① 小晴 ＝ 98 ＋ 82 ＝ 180 分（最低，兩科差 16 分）。② 阿哲 ＝ 88 ＋ 96 ＝ 184 分（兩科差 8 分）。③ 語彤 ＝ 93 ＋ 94 ＝ 187 分（總分最高！兩科只差 1 分，比小晴多 187 － 180 ＝ 7 分）。④ 承宇 ＝ 84 ＋ 99 ＝ 183 分（單科最高 99 分卻排總分第三，兩科差 15 分）！'
+      }
+    ],
+    science: [
+      {
+        id: 'p03-sci-001',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '可逆實驗表',
+        concept: '多物品受熱與冷卻後形態與性質可逆／不可逆實驗判讀',
+        conceptGroup: 'sci-temp-reversible',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【溫度改變對物質影響實驗表】\n小晴準備了 4 種常見物品，先觀察它們受熱升溫後的變化，再靜置冷卻（甲放入冷凍庫、乙丙丁放回室溫或冷藏），紀錄如下：\n• 甲（冰塊）：升溫後融化成液態水 → 再放回冷凍庫後，重新結成固態冰塊\n• 乙（固態奶油）：隔水加熱後融化成金黃液體 → 放回冰箱冷藏後，重新凝固成固態奶油\n• 丙（生雞蛋）：下鍋加熱後蛋白變白凝固、蛋黃變硬 → 放回室溫與冰箱冷卻後，依然是熟蛋\n• 丁（白吐司）：放進烤箱烤到表面焦黃酥脆並飄出香氣 → 放涼後依然保持焦黃酥脆',
+        prompt: '根據實驗表分析「受熱變化能否回復原狀」，下列哪一項科學結論「最正確」？',
+        options: [
+          '只要受熱後變成液體，就一定屬於無法回復原狀的不可逆變化',
+          '甲（冰塊）與乙（奶油）降回原本溫度後可恢復原來的固態與性質，屬於可逆變化；丙（雞蛋）與丁（烤吐司）受熱後性質已永久改變，降溫也無法回復，屬於不可逆變化',
+          '乙（奶油）受熱融化後就再也變不回固體，所以和生雞蛋一樣屬於不可逆變化',
+          '四種物品只要通通放進冷凍庫冰一天，就都能恢復成加熱前的原本模樣'
+        ],
+        answer: 1,
+        explanation: '判斷溫度變化是否可逆，關鍵在於「降回原來溫度後，能不能恢復原本的性質與狀態」！冰塊與奶油只是固態與液態的形態改變，冷卻即可回復（可逆）；生雞蛋煎熟與白吐司烤焦後本質已經改變，降溫也變不回生蛋和白吐司（不可逆）！'
+      },
+      {
+        id: 'p03-sci-002',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '食材可逆複選',
+        concept: '巧克力、奶油、冰塊冷卻回復 vs 雞蛋、爆米花、烤吐司不可逆綜合辨析',
+        conceptGroup: 'sci-temp-reversible',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '在點心科學課上，同學們加熱並觀察了六種食材：巧克力塊、奶油、冰塊、生雞蛋、乾燥玉米粒（爆米花）、白吐司。下列關於這些物質變化的敘述，哪些「正確」？（複選）',
+        options: [
+          '巧克力塊、奶油和冰塊受熱融化成液體後，只要放涼或放回冰箱冷卻，就能再次凝固回復固態性質，皆屬於可回復原狀的變化',
+          '乾燥玉米粒受熱爆開成蓬鬆爆米花後，只要用力壓扁再放進冰箱降溫，就能變回原來硬硬的小玉米粒',
+          '生雞蛋煮熟、白吐司烤焦，以及玉米粒爆成爆米花，三者皆因受熱導致物質性質改變，冷卻後無法回復原狀',
+          '判斷物質受熱是否可逆，不能只看外觀有沒有變軟或變形，必須檢查溫度回復後是否能回到原本的物質狀態與性質'
+        ],
+        answer: [0, 2, 3],
+        explanation: '巧克力塊、奶油、冰塊皆為冷卻可回復的「可逆變化」；生雞蛋煮熟、烤吐司、爆米花則因性質永久改變，就算壓扁或冰凍也無法回復原本的樣子，屬於「不可逆變化」！'
+      },
+      {
+        id: 'p03-sci-003',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '三變因實驗表',
+        concept: '酵母菌發酵溫度、糖分、水量對照實驗（操作變因 vs 控制變因）',
+        conceptGroup: 'sci-u3-variable-lab',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【酵母菌發酵「氣球膨脹」三變因實驗表】\n老師在 4 支完全相同的寶特瓶中各加入 1 匙酵母粉，依下表加入不同條件的水與砂糖，再於瓶口套上同款氣球，靜置 40 分鐘測量氣球寬度：\n• 甲瓶：35℃ 溫水 100 mL ＋ 砂糖 2 匙 → 氣球膨脹很大（直徑 14 公分）\n• 乙瓶：35℃ 溫水 100 mL ＋ 砂糖 0 匙 → 氣球微微鼓起（直徑 5 公分）\n• 丙瓶：8℃ 冰水 100 mL ＋ 砂糖 2 匙 → 氣球幾乎沒膨脹（直徑 1 公分）\n• 丁瓶：35℃ 溫水 15 mL ＋ 砂糖 2 匙 → 氣球膨脹較小（直徑 7 公分）',
+        prompt: '依據「操作變因（唯一刻意改變的條件）」與「控制變因（保持完全相同的條件）」的實驗原則，下列哪一項分析「完全正確」？',
+        options: [
+          '想單獨驗證「水溫高低」對酵母菌發酵的影響，應比較【乙瓶與丙瓶】，因為兩瓶氣球大小差很多',
+          '想單獨驗證「水量多寡」對酵母菌發酵的影響，應比較【丙瓶與丁瓶】，其中唯一不同的是水量',
+          '想單獨驗證「有沒有加糖」的影響，應比較【甲瓶與乙瓶】，此時「砂糖量」是操作變因，而水溫（35℃）、水量（100 mL）與酵母粉量皆為控制變因',
+          '比較甲瓶與丁瓶可知，水量越少反而能讓酵母菌產生越多氣體、把氣球吹得越大'
+        ],
+        answer: 2,
+        explanation: '單一變因對照原則：要測「糖分」→ 選甲 vs 乙（水溫、水量、酵母粉都相同，只改糖分）；要測「溫度」→ 選甲 vs 丙；要測「水量」→ 選甲 vs 丁（且甲水量充足氣球更大）。乙 vs 丙同時改了水溫與糖分，丙 vs 丁同時改了水溫與水量，都不符合單一操作變因原則！'
+      },
+      {
+        id: 'p03-sci-004',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '五組生鏽比較',
+        concept: '純水、食鹽水、酸性醋、隔油、乾燥劑對鐵生鏽快慢之綜合推理',
+        conceptGroup: 'sci-u3-variable-lab',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【五種環境鐵片生鏽快慢觀察表】\n將 5 片完全相同、磨亮的鐵片分別放入玻璃瓶中觀察 4 天：\n• 1 號瓶：放入乾燥劑並鎖緊瓶蓋（無水、有空氣）→ 表面依然光亮，沒生鏽\n• 2 號瓶：浸入煮沸冷卻的開水，水面封厚食用油並加蓋（有水、隔絕空氣）→ 幾乎沒生鏽\n• 3 號瓶：一半浸入純水、不加蓋（有水、有空氣）→ 出現紅褐色鏽斑\n• 4 號瓶：一半浸入食鹽水、不加蓋 → 鏽斑明顯比 3 號瓶多且出現更快\n• 5 號瓶：一半浸入食用白醋、不加蓋 → 鏽斑擴散最快、生鏽最嚴重',
+        prompt: '綜合觀察這五組對照實驗，下列哪一項科學推論「最準確」？',
+        options: [
+          '1 號瓶與 2 號瓶都沒有生鏽，代表水和空氣對鐵生鏽其實完全沒有影響',
+          '比較 3、4、5 號瓶可知，食鹽水與白醋能有效保護鐵片、讓生鏽速度變慢',
+          '只要鐵片碰到水，即使把空氣完全隔絕也一定會像 5 號瓶一樣嚴重生鏽',
+          '鐵生鏽必須同時接觸「水」與「空氣」（缺一即能大幅防鏽）；在同時接觸空氣與液體時，食鹽水與酸性白醋都會比純水更快加速鐵片生鏽'
+        ],
+        answer: 3,
+        explanation: '1 號瓶缺水、2 號瓶隔油缺空氣，兩者皆幾乎沒生鏽，證明水與空氣是生鏽的雙重必要條件；3、4、5 號瓶對照則清楚顯示，食鹽水（如海邊含鹽分水氣）與酸性白醋都會大幅加快鐵的生鏽速度！'
+      },
+      {
+        id: 'p03-sci-005',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '未知液體偵探',
+        concept: '紫色高麗菜汁與紅藍石蕊試紙交叉推理（含單試紙不變色陷阱）',
+        conceptGroup: 'sci-u3-variable-lab',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【未知液體雙指示劑交叉推理表】\n實驗桌上擺著 4 杯無色透明液體，紀錄表有兩格被水滴弄糊，標記為 ？（一） 與 ？（二）：\n• 甲液：紅石蕊試紙（不變色）｜藍石蕊試紙（變紅色）｜紫色高麗菜汁（ ？（一） ）\n• 乙液：紅石蕊試紙（不變色）｜藍石蕊試紙（不變色）｜紫色高麗菜汁（維持紫色）\n• 丙液：紅石蕊試紙（ ？（二） ）｜藍石蕊試紙（不變色）｜紫色高麗菜汁（變藍綠色）\n• 丁液：只先用「藍色石蕊試紙」沾了一下，試紙「沒有變色」，尚未進行其他檢測',
+        prompt: '化身實驗室偵探！根據酸鹼指示劑的檢驗規則，下列哪一項推理「完全正確」？',
+        options: [
+          '？（一）應為紅色或粉紅色系（甲為酸性）、？（二）應為變藍色（丙為鹼性）；且丁液只憑藍色試紙沒變色，還不能確定是中性還是鹼性，必須再測紅色試紙或紫色高麗菜汁',
+          '？（一）應為藍綠色、？（二）應為不變色，而且丁液已經能百分之百確定是中性食鹽水',
+          '只要藍色石蕊試紙沒有變色，就能直接斷定丁液一定是鹼性的小蘇打水',
+          '乙液讓紅、藍石蕊試紙都不變色，表示乙液是酸性最強的檸檬酸溶液'
+        ],
+        answer: 0,
+        explanation: '高階實驗思維陷阱！藍色石蕊試紙遇到「中性」和「鹼性」時都會保持藍色（不變色），所以只測一張藍色試紙沒變色，無法區分中性與鹼性，一定要搭配紅色試紙或紫色高麗菜汁交叉確認！甲液讓藍試紙變紅＝酸性（高麗菜汁變紅／粉紅）；乙液皆不變色＝中性；丙液高麗菜汁變藍綠＝鹼性（紅試紙變藍）。'
+      },
+      {
+        id: 'p03-sci-006',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '酸鹼清潔安全',
+        concept: '酸鹼對症清潔、酸鹼中和迷思與強酸強鹼安全處置複選',
+        conceptGroup: 'sci-acid-base-clean',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '關於居家生活中「酸鹼對症清潔」與「酸鹼中和安全」的觀念，下列哪些敘述「正確」？（複選）',
+        options: [
+          '打掃廚房時，把酸性檸檬酸和鹼性小蘇打水全倒進同一桶混合使用，會因為「酸鹼中和」讓去汙清潔力自動加倍',
+          '水龍頭和電熱水壺底部的白色水垢屬於鹼性汙垢，適合選用酸性的檸檬酸水或白醋來溶解清除',
+          '抽油煙機濾網與瓦斯爐上的厚重油汙，適合使用鹼性的小蘇打水或肥皂水協助分解清潔',
+          '使用市售強酸或強鹼清潔劑時應戴手套並保持通風；若皮膚不慎沾到，應立刻以大量流動清水沖洗並請大人協助，絕不可自行倒另一種清潔劑在皮膚上嘗試中和'
+        ],
+        answer: [1, 2, 3],
+        explanation: '酸鹼混合發生「酸鹼中和」會讓彼此原本的酸鹼性質互相抵銷減弱，所以清潔力反而變差，且隨意混合市售清潔劑還可能產生有毒氣體或發熱噴濺！萬一皮膚誤觸強酸強鹼清潔劑，正確急救是立刻「大量清水沖洗」並就醫，切勿在皮膚上進行酸鹼中和！'
+      },
+      {
+        id: 'p03-sci-007',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '廚房變化歸因',
+        concept: '酸鹼變色、發酵產氣、塗油防鏽與受熱不可逆跨情境綜合辨析',
+        conceptGroup: 'sci-matter-cause',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '週末小晴在廚房觀察到四種現象：① 把紫色高麗菜汁滴入檸檬汁，液體立刻變成亮粉紅色；② 麵團加入酵母菌、溫水與少許糖靜置後膨脹且內部充滿氣孔；③ 鑄鐵鍋洗淨後立刻擦乾，再塗抹一層薄食用油；④ 生魚片放進熱鍋煎熟變白。關於這四種現象的科學分析，下列哪一項「完全正確」？',
+        options: [
+          '現象 ① 是因為檸檬汁溫度太高把高麗菜燙熟，與水溶液的酸鹼性質完全無關',
+          '現象 ② 麵團膨脹是因為麵粉和鐵鍋接觸發生了生鏽反應，冰起來就能回復成原本的麵粉',
+          '現象 ③ 擦乾並塗油能同時隔絕水分與空氣來防止鐵鍋生鏽；現象 ④ 魚肉受熱煎熟後性質已改變，屬於不可逆的溫度變化',
+          '這四種現象全都是只要放回常溫靜置一天，就會自動恢復原狀的可逆變化'
+        ],
+        answer: 2,
+        explanation: '① 是紫高麗菜汁（天然酸鹼指示劑）遇酸性檸檬汁變色；② 是酵母菌在溫暖有糖環境下發酵產生氣體（不可逆）；③ 擦乾除水＋塗油隔絕空氣＝經典生活防鏽法；④ 魚肉受熱煎熟性質改變＝受熱不可逆變化！'
+      },
+      {
+        id: 'p03-sci-008',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'match',
+        isTeacherChallenge: true,
+        teacherTag: '防鏽安全配對',
+        concept: '生活防鏽原理、未知液體檢驗與酸鹼應用安全精準配對',
+        conceptGroup: 'sci-acid-base-clean',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '請將左邊四種生活防鏽或酸鹼實驗情境，與右邊最正確的「科學原理或安全作法」配對：',
+        matchLeft: [
+          '腳踏車鐵鏈條定期擦乾並上潤滑油、公園鐵欄杆定期塗上油漆',
+          '在自然教室發現一瓶標籤脫落的未知無色透明液體，想判斷其酸鹼性',
+          '早餐店老闆在溫熱無糖豆漿裡加入適量白醋，讓豆漿結塊變成鹹豆漿',
+          '刷洗浴室時同時面對水垢與油垢，準備拿出兩種不同清潔劑'
+        ],
+        matchRight: [
+          '絕不可用嘴巴品嘗或直接用手觸摸，應利用石蕊試紙或紫色高麗菜汁等指示劑檢驗',
+          '應分開步驟清潔、戴手套並保持通風，絕不隨意混倒不同酸鹼清潔劑以免失效或產生危險氣體',
+          '在鐵器表面形成隔絕保護層，阻擋空氣與水分同時接觸以防止生鏽',
+          '利用酸性水溶液與豆漿成分作用產生凝結的物質變化'
+        ],
+        answer: [2, 0, 3, 1],
+        explanation: '上油／刷漆→隔絕水與空氣防鏽；未知液體→絕不嘗摸，用指示劑檢驗；溫豆漿＋白醋→酸性使豆漿凝結；不同清潔劑→分開使用、戴手套保持通風、絕不混用！'
+      },
+      {
+        id: 'p03-sci-009',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '振動響度實驗',
+        concept: '物體振動產生聲音、振動幅度與響度大小（綠豆與音叉水花實驗）',
+        conceptGroup: 'sci-sound-medium',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【物體振動與聲音大小（響度）實驗紀錄表】\n四年甲班進行了兩項聲音觀察實驗：\n• 實驗甲（大鼓撒綠豆）：輕敲鼓面 → 綠豆微微跳動、鼓聲較小；用力重敲鼓面 → 綠豆跳得很高、鼓聲很大；敲響後立刻用手掌緊按鼓面 → 綠豆瞬間停住、聲音同時消失。\n• 實驗乙（音叉觸水面）：輕敲音叉後輕碰水面 → 水面濺起小小波紋；重敲音叉後輕碰水面 → 水花四處飛濺、聽到的嗡嗡聲也明顯變大。',
+        prompt: '綜合實驗甲與實驗乙的觀察結果，下列哪一項科學結論「最正確」？',
+        options: [
+          '實驗甲中綠豆會跳起來，是因為綠豆自己聽見聲音後產生彈性，與鼓面有沒有振動無關',
+          '聲音是由物體「振動」產生的；敲擊用力越大、物體振動幅度越大，聲音的響度就越大聲；只要停止振動，聲音就會立刻停止',
+          '實驗乙中音叉敲得越大力，濺起的水花就會越小，代表聲音越安靜',
+          '用手緊按發聲中的鼓面時，雖然綠豆停住了，但鼓聲仍然會持續響亮一分鐘以上'
+        ],
+        answer: 1,
+        explanation: '綠豆跳動與水花飛濺都是用來「讓肉眼看不清的微小振動現形」！用力越大→振動幅度越大→綠豆跳越高、水花濺越大→聲音響度越大；手按住鼓面讓振動停止，聲音也跟著消失！'
+      },
+      {
+        id: 'p03-sci-010',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '動物發聲護耳',
+        concept: '蟬、蟋蟀、青蛙、鳥類發聲構造與生活噪音護耳素養複選',
+        conceptGroup: 'sci-sound-light-app',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '關於自然界中「動物的發聲方式」與日常生活中的「噪音防護」，下列哪些敘述「正確」？（複選）',
+        options: [
+          '夏天樹上的雄蟬是靠腹部特化的發聲膜快速振動鳴叫；蟋蟀則是靠左右前翅互相摩擦振動發出聲音',
+          '雄青蛙鳴叫時會鼓起「鳴囊」幫助共鳴放大聲音；鳥類則是透過體內的「鳴管」振動發出悅耳鳴聲',
+          '搭乘捷運或走在車水馬龍的大馬路旁時，應該把耳機音量調到最大聲來蓋過環境噪音，這樣最保護耳朵',
+          '長期暴露在高分貝噪音中會傷害聽力，因此可採取遠離噪音源、配戴耳塞或耳罩，以及在道路旁架設隔音牆等方式減少噪音傷害'
+        ],
+        answer: [0, 1, 3],
+        explanation: '動物發聲各有絕招：蟬（腹部發聲膜）、蟋蟀（左右前翅摩擦）、青蛙（鳴囊共鳴）、鳥類（鳴管）。保護聽力切忌在吵雜環境把耳機音量越開越大，應遠離噪音源或使用耳塞、耳罩與隔音設施！'
+      },
+      {
+        id: 'p03-sci-011',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '真空vs介質傳聲',
+        concept: '固體、液體、氣體傳播聲音與太空真空無法傳聲之情境推理',
+        conceptGroup: 'sci-sound-medium',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【月球漫步的聲音奇遇】\n月球表面幾乎沒有空氣，處於「真空」狀態。兩位太空人站在月球表面相距 2 公尺面對面大聲喊叫，卻完全聽不到彼此的聲音，平時只能仰賴無線電通話。但有一次無線電短暫故障，兩位太空人把彼此的頭盔外殼「緊緊貼在一起」說話，竟然聽見了微微的對話聲！',
+        prompt: '運用「聲音傳播」的科學原理，為什麼兩位太空人在月球上隔空大喊聽不見，頭盔貼在一起卻能聽見聲音？',
+        options: [
+          '因為月球上氣溫太低，喊出來的聲音飛在半空中就結冰掉到地上了',
+          '因為聲音只能透過固體傳播，在地球的空氣（氣體）和游泳池的水（液體）中都無法傳聲',
+          '因為聲音必須依靠物質（固體、液體或氣體）傳播，無法在沒有空氣的「真空」中傳遞；當頭盔緊貼時，振動便能經由固體頭盔與頭盔內的空氣傳到對方的耳朵',
+          '因為在真空環境中，光線和聲音兩者都完全無法傳播，所以兩人在頭盔貼在一起之前也完全看不見彼此'
+        ],
+        answer: 2,
+        explanation: '聲音必須靠物質（固體、液體、氣體）傳播，在沒有空氣的真空中（如外太空與月球表面）完全無法傳聲（但光線可以穿過真空，所以兩人仍看得見彼此）！頭盔緊貼時，就如同「土電話的拉緊棉線」或「耳朵貼長木桌」，讓聲音透過固體頭盔順利傳遞！'
+      },
+      {
+        id: 'p03-sci-012',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '全黑密室測驗',
+        concept: '真光源與反光物體辨識（全黑密室單獨檢驗推理）',
+        conceptGroup: 'sci-light-source',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【全黑密室大考驗】\n科學館打造了一間「完全遮光、沒有一絲外來光線」的全黑密室。研究員把 6 樣物品分別「單獨」放進這間全黑密室裡觀察：\n① 燃燒中的蠟燭　② 開啟電源的手電筒　③ 發亮中的螢火蟲\n④ 擦得極亮的平面鏡　⑤ 切工精美的閃亮鑽石　⑥ 交通指揮員的反光背心',
+        prompt: '當每一樣物品被「單獨」放進這間完全沒有外來光線的全黑密室時，請問哪些物品能被我們的眼睛看見，原因為何？',
+        options: [
+          '全部 6 樣都看得見，因為鏡子、鑽石和反光背心平時亮晶晶的，自己也會發光',
+          '只有 ① 蠟燭與 ② 手電筒看得見，因為生物（螢火蟲）不可能靠自己發光',
+          '只有 ④ 平面鏡與 ⑥ 反光背心看得見，因為它們會在全黑環境中主動發射強光',
+          '只有 ① 燃燒的蠟燭、② 開啟的手電筒與 ③ 發亮的螢火蟲看得見，因為它們屬於能自行發光的「光源」；其餘三樣（和滿月一樣）只能反射外來光線，在全黑中完全看不見'
+        ],
+        answer: 3,
+        explanation: '判斷是不是「光源」的終極絕招就是「全黑密室測驗」！能自己發光的才是光源（太陽、燃燒的蠟燭、開啟的手電筒、發亮的螢火蟲）；平面鏡、鑽石、反光背心和夜晚的月亮都只是反射別處來的光，一旦沒有光源照射，在全黑中就會完全看不見！'
+      },
+      {
+        id: 'p03-sci-013',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '光線影子圖解',
+        concept: '光沿直線前進、影子位置方向與物體移動造成影子大小變化（附圖）',
+        conceptGroup: 'sci-light-straight',
+        source: '🔥 P03 高階素養＋自然補血包',
+        svg: `<svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" style="max-width:360px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="0" y="0" width="360" height="185" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="180" y="18" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0F172A">光直線前進與不透明木板移動示意圖</text>
+          <rect x="16" y="83" width="34" height="22" rx="4" fill="#475569"/>
+          <polygon points="50,83 60,77 60,111 50,105" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/>
+          <circle cx="58" cy="94" r="3.5" fill="#FEF08A"/>
+          <text x="36" y="122" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400E">手電筒(光源)</text>
+          <polygon points="58,94 320,33 320,155" fill="#FEF9C3" fill-opacity="0.45"/>
+          <line x1="58" y1="94" x2="320" y2="33" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <line x1="58" y1="94" x2="320" y2="155" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <rect x="131" y="76" width="8" height="36" rx="2" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.4"/>
+          <text x="135" y="130" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1E3A8A">位置 A</text>
+          <text x="135" y="143" font-size="9.5" text-anchor="middle" fill="#475569">（近光源）</text>
+          <line x1="150" y1="94" x2="222" y2="94" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="228,94 218,89 218,99" fill="#DC2626"/>
+          <text x="188" y="87" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#DC2626">向右移動</text>
+          <rect x="236" y="76" width="8" height="36" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <text x="240" y="130" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#2563EB">位置 B</text>
+          <text x="240" y="143" font-size="9.5" text-anchor="middle" fill="#475569">（近布幕）</text>
+          <rect x="320" y="26" width="8" height="136" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+          <rect x="321" y="33" width="6" height="122" fill="#334155"/>
+          <text x="324" y="176" font-size="10" font-weight="bold" text-anchor="middle" fill="#334155">白布幕(影子)</text>
+          <text x="165" y="176" font-size="9.5" text-anchor="middle" fill="#64748B">兩位置木板高度完全相同，手電筒與布幕固定不動</text>
+        </svg>`,
+        prompt: '仔細觀察上方示意圖！手電筒（光源）與右側白布幕都固定不動，若把不透明木板從「位置 A」向右移動到更靠近白布幕的「位置 B」，請問布幕上的影子以及光的性質會如何表現？',
+        options: [
+          '因為光沿直線前進，木板移到較遠離光源、較靠近布幕的「位置 B」時，擋住的光線角度變窄，布幕上的影子會【變小】，且影子依然落在與手電筒相反的一側',
+          '木板移到「位置 B」時，因為離布幕更近了，布幕上的影子會變得比在位置 A 時還要【更大】',
+          '只要木板本身的高度沒有改變，不論移到位置 A 或位置 B，布幕上的影子大小永遠一模一樣',
+          '如果在戶外清晨陽光從東方照來，操場旗桿的影子會落在旗桿的東方（與太陽同一側）'
+        ],
+        answer: 0,
+        explanation: '光沿直線前進，被不透明物體擋住就會在光源「相反側」形成影子（清晨太陽在東，旗桿影子在西）！口訣：「物體越靠近光源，擋光角度越寬、影子越大；越遠離光源（越靠近布幕），擋光角度越窄、影子越小」！所以從 A 移到 B，影子會明顯變小！'
+      },
+      {
+        id: 'p03-sci-014',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '雙反射對照圖',
+        concept: '平滑面鏡面反射 vs 粗糙面漫反射光路對照與生活應用（附圖）',
+        conceptGroup: 'sci-light-reflect',
+        source: '🔥 P03 高階素養＋自然補血包',
+        svg: `<svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" style="max-width:360px;width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="0" y="0" width="360" height="175" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <rect x="10" y="10" width="164" height="140" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <rect x="186" y="10" width="164" height="140" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="92" y="28" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E3A8A">圖（一）平滑表面</text>
+          <text x="268" y="28" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#9A3412">圖（二）粗糙表面</text>
+          <rect x="22" y="128" width="140" height="10" fill="#CBD5E1"/>
+          <line x1="22" y1="128" x2="162" y2="128" stroke="#334155" stroke-width="2.4"/>
+          <line x1="28" y1="50" x2="60" y2="128" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="58" y1="50" x2="90" y2="128" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="88" y1="50" x2="120" y2="128" stroke="#F59E0B" stroke-width="2"/>
+          <polygon points="48,99 41,92 49,89" fill="#F59E0B"/>
+          <polygon points="78,99 71,92 79,89" fill="#F59E0B"/>
+          <polygon points="108,99 101,92 109,89" fill="#F59E0B"/>
+          <line x1="60" y1="128" x2="92" y2="50" stroke="#2563EB" stroke-width="2"/>
+          <line x1="90" y1="128" x2="122" y2="50" stroke="#2563EB" stroke-width="2"/>
+          <line x1="120" y1="128" x2="152" y2="50" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="92,50 85,57 93,60" fill="#2563EB"/>
+          <polygon points="122,50 115,57 123,60" fill="#2563EB"/>
+          <polygon points="152,50 145,57 153,60" fill="#2563EB"/>
+          <polygon points="198,138 198,128 212,122 226,131 240,121 254,132 268,123 282,130 296,120 310,131 324,124 338,130 338,138" fill="#CBD5E1"/>
+          <polyline points="198,128 212,122 226,131 240,121 254,132 268,123 282,130 296,120 310,131 324,124 338,130" fill="none" stroke="#334155" stroke-width="2.2"/>
+          <line x1="204" y1="50" x2="234" y2="125" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="234" y1="50" x2="264" y2="125" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="264" y1="50" x2="294" y2="122" stroke="#F59E0B" stroke-width="2"/>
+          <polygon points="223,97 216,90 224,87" fill="#F59E0B"/>
+          <polygon points="253,97 246,90 254,87" fill="#F59E0B"/>
+          <polygon points="283,95 276,88 284,85" fill="#F59E0B"/>
+          <line x1="234" y1="125" x2="216" y2="52" stroke="#2563EB" stroke-width="2"/>
+          <line x1="264" y1="125" x2="276" y2="48" stroke="#2563EB" stroke-width="2"/>
+          <line x1="294" y1="122" x2="342" y2="74" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="216,52 214,61 222,59" fill="#2563EB"/>
+          <polygon points="276,48 270,56 279,57" fill="#2563EB"/>
+          <polygon points="342,74 333,77 339,83" fill="#2563EB"/>
+          <line x1="108" y1="163" x2="132" y2="163" stroke="#F59E0B" stroke-width="2.4"/>
+          <text x="137" y="167" font-size="10" font-weight="bold" fill="#92400E">平行入射光</text>
+          <line x1="204" y1="163" x2="228" y2="163" stroke="#2563EB" stroke-width="2.4"/>
+          <text x="233" y="167" font-size="10" font-weight="bold" fill="#1D4ED8">反射光方向</text>
+        </svg>`,
+        prompt: '觀察上方圖（一）與圖（二）兩種反射示意圖，將原理對應到生活現象，請問下列哪一項分析「完全正確」？',
+        options: [
+          '圖（一）代表粗糙表面的漫反射，所以教室黑板和投影布幕應該做成最光滑的鏡面，大家從各個座位看才不會刺眼',
+          '圖（一）是平滑表面的鏡面反射，平靜無波的湖面就像圖（一）能照出清晰倒影；一旦丟入石頭激起凹凸漣漪，水面就會轉為類似圖（二）的漫反射，導致倒影碎裂模糊',
+          '圖（二）代表光線全部被粗糙表面吸收消失了，所以我們在教室裡從各個角度都無法看見霧面白紙上的文字',
+          '平面鏡與全新不鏽鋼亮面餐盤屬於圖（二）的漫反射；而白紙與毛巾屬於圖（一）的鏡面反射'
+        ],
+        answer: 1,
+        explanation: '圖（一）平滑表面讓平行光整齊朝固定方向反射（鏡面反射），如平面鏡、平靜湖面可照出清晰倒影；圖（二）粗糙表面因微小凹凸把光向四面八方分散反射（漫反射），如霧面黑板、投影布幕、白紙或起漣漪的水面，所以各角度都看得見物體但不刺眼、也無法形成清晰倒影！'
+      },
+      {
+        id: 'p03-sci-015',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '反射器材複選',
+        concept: '潛望鏡、後照鏡、轉角反光鏡與牙醫口鏡之光線反射應用複選',
+        conceptGroup: 'sci-light-reflect',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '人類善用「光的反射」原理發明了許多生活器材。下列關於潛望鏡、後照鏡、轉角反光鏡與牙醫口鏡的敘述，哪些「正確」？（複選）',
+        options: [
+          '簡易潛望鏡內部裝有兩片互相平行、與鏡身呈 45° 斜放的平面鏡，讓光線經過兩次反射進入眼睛，幫助看見障礙物後方的景物',
+          '牙醫檢查牙齒背面用的小口鏡，以及汽機車上的後照鏡，都是運用鏡面反射光線來觀察視線死角',
+          '山路或巷口轉彎處架設的大型反光鏡，能反射對向來車的光線，提醒駕駛提早注意轉彎安全',
+          '潛望鏡能讓我們躲在圍牆後面看到牆外風景，是因為光線遇到圍牆時自己會轉彎繞路，跟裡面的鏡子無關'
+        ],
+        answer: [0, 1, 2],
+        explanation: '光線只會沿直線前進，不會自己轉彎！潛望鏡靠內部兩片 45° 平行平面鏡把光「反射兩次」進眼睛；牙醫口鏡、後照鏡與轉角反光鏡也全都是運用「光的反射」幫助看見視線死角！'
+      },
+      {
+        id: 'p03-sci-016',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'match',
+        isTeacherChallenge: true,
+        teacherTag: '聲光通訊配對',
+        concept: '聲音與光線在生活警示、交通安全與通訊之綜合應用配對',
+        conceptGroup: 'sci-sound-light-app',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '聲音與光線是日常生活中不可或缺的警示與通訊工具。請將左邊四種生活情境與右邊最正確的「聲光應用與目的」配對：',
+        matchLeft: [
+          '救護車與消防車執行緊急任務時，同時鳴放高響度警笛並閃爍警示燈',
+          '夜間騎乘腳踏車時，車尾裝設反光片並在車把加裝車鈴',
+          '海岸邊的燈塔在夜晚射出旋轉強光，起濃霧時再搭配低沉霧笛',
+          '鐵路平交道在火車通過前，響起「噹噹噹」警鈴並讓紅燈交替閃爍'
+        ],
+        matchRight: [
+          '在能見度低的黑夜與濃霧中，結合強光光源與聲音為海上船隻指引方向、避開暗礁',
+          '利用反光片反射後方來車車燈標示位置，並以清脆鈴聲提醒前方行人注意安全',
+          '透過聽覺警鈴與視覺紅光雙重警示，通知用路人立刻停在柵欄外等候火車通過',
+          '運用響亮警笛與醒目閃光雙重提醒，請周圍車輛與行人迅速禮讓緊急救援通道'
+        ],
+        answer: [3, 1, 0, 2],
+        explanation: '救護消防車→雙重提醒禮讓救援通道；夜間自行車→反光片反射車燈＋車鈴提醒行人；燈塔→夜間強光與濃霧霧笛指引船隻；平交道→警鈴與閃爍紅燈提醒停等火車！'
+      }
+    ],
+    social: [
+      {
+        id: 'p03-soc-001',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '跨單元長文閱讀',
+        concept: '廟宇社會功能與環保轉型、老街市集演變與多元文化街道素養推理',
+        conceptGroup: 'soc-belief-temple',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【從廟口市集到多元新街景——家鄉街道的時代變身】\n走進臺灣許多歷史悠久的老街，往往會在街頭或中心看見一座香火延續百年的廟宇（例如土地公廟或媽祖廟）。早年先民開墾辛苦，常在廟埕向神明祈福、交換農作消息與商討村裡事務，聚集的人潮吸引商販擺攤，逐漸形成熱鬧的市集與老街。\n隨著時代演進，現今許多廟宇推動「減香、雙手合十、以米代金或以功代金」，兼顧虔誠信仰與空氣品質；同時，在臺北北平西路等車站周邊街區，因許多東南亞新住民與移工來臺打拚生活，聚集了販售印尼薑黃飯、異國香料與日常用品的特色商店，為家鄉街景注入嶄新的多元活力。',
+        prompt: '閱讀這篇社區踏查報導後，下列哪一項分析「最深刻且正確」？',
+        options: [
+          '現代廟宇改推減香與以米代金，代表人們已經完全不需要心靈寄託，廟宇很快就會失去凝聚社區的功能',
+          '為了維持家鄉的歷史原貌，街道上只能出現早期漢人商店，新住民開設的東南亞特色商店會破壞社區和諧',
+          '從早期廟宇帶動老街市集、現代廟宇推動環保祭祀轉型，到車站街區出現東南亞多元商店，皆展現了家鄉文化順應時代與尊重包容多元的生命力',
+          '臺灣早期的老街全都是政府先蓋好現代化百貨商場後，才請廟宇搬進商場旁邊吸引香客'
+        ],
+        answer: 2,
+        explanation: '早期廟宇既是信仰中心也是居民聚會交流場所，進而帶動周邊市集與老街繁榮；現代「減香、以米代金」是在保留信仰精神下響應環保；臺北北平西路等街區出現印尼與東南亞商店，則是我們認識與欣賞多元文化共融的最佳典範！'
+      },
+      {
+        id: 'p03-soc-002',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '跨單元週記除錯',
+        concept: '湖口／橋南老街成因、廟宇功能與二十四節氣（清明／冬至依國曆）除錯',
+        conceptGroup: 'soc-calendar-lunar',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【阿傑的老街與節氣探索週記（藏有兩處錯誤！）】\n① 星期六我走訪「新竹湖口老街」，筆記裡寫著：它早年很繁榮，後來因為「河港泥沙淤積」才沒落，而且早期的廟宇只能拜拜，居民從不在廟口聚會聊天。\n② 星期天奶奶教我認識「二十四節氣」：這是先民觀察太陽運行與四季氣候變化整理出的農事指南，像是「清明節」就是依國曆節氣推算（約國曆 4 月 4 日或 5 日），而非固定農曆日期。\n③ 晚上吃湯圓時我寫道：「冬至和端午節、中秋節一樣，都是看月亮圓缺決定的固定農曆節日，而且現代科技發達，已經沒有人在過節氣相關的習俗了。」\n④ 最後我整理出心得：漢人傳統節慶（除夕、春節、端午、中秋）多依農曆安排，並搭配二十四節氣耕作；現代生活雖以國曆為主，但許多傳統節慶與節氣飲食（如冬至湯圓、清明潤餅）仍延續至今。',
+        prompt: '化身社會科小偵探！請仔細逐段檢查，找出阿傑週記中敘述【錯誤】的段落？（複選）',
+        options: [
+          '第 ① 段（湖口老街因河港泥沙淤積沒落，且早期廟宇居民從不聚會聊天）',
+          '第 ② 段（二十四節氣依太陽運行與氣候歸納，清明節依國曆節氣而非固定農曆）',
+          '第 ③ 段（冬至是看月亮圓缺的固定農曆節日，且現代已無人保留節氣習俗）',
+          '第 ④ 段（漢人傳統節慶多依農曆並配合節氣耕作，現代雖以國曆為主但仍延續許多習俗）'
+        ],
+        answer: [0, 2],
+        explanation: '精準抓出兩大跨單元陷阱！① 第 ① 段錯：新竹湖口老街是因「鐵路改道」沒落（河港淤積是臺南鹽水橋南老街），且早期廟宇兼具信仰與居民聚會交流功能！② 第 ③ 段錯：「冬至」與「清明」一樣是依太陽運行的「國曆二十四節氣」（約國曆 12/21 或 12/22），不是固定農曆日期，且現代人冬至依然會吃湯圓！'
+      },
+      {
+        id: 'p03-soc-003',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'single',
+        isTeacherChallenge: true,
+        teacherTag: '原民曆法智慧',
+        concept: '布農族板曆與打耳祭、達悟族飛魚三祭、魯凱族冬季狩獵、鄒族戰祭比較',
+        conceptGroup: 'soc-festival-indigenous',
+        source: '🔥 P03 高階素養＋自然補血包',
+        passage: '【臺灣原住民族生態與祭典採訪卡】\n• 採訪卡甲（布農族）：以圖形符號刻畫在木板上製作「木刻畫曆（板曆）」，清楚標示整年開墾、播種與「打耳祭」等重要時程。\n• 採訪卡乙（達悟族）：在蘭嶼依飛魚洄游季節嚴格舉行「招魚祭 → 收藏祭 → 終食祭」，終食祭後便不再食用飛魚，讓海洋資源休養生息。\n• 採訪卡丙（魯凱族）：挑選「冬季」氣溫較低時進行傳統狩獵，使獵物不易腐壞而利於保存。\n• 採訪卡丁（鄒族）：透過莊嚴的「戰祭」，凝聚族群團結並祈求戰神庇佑族人平安。',
+        prompt: '結合四張採訪卡與課本所學的原住民族文化，下列哪一項跨族群分析「完全正確」？',
+        options: [
+          '布農族的「木刻畫曆」是專門用來記錄蘭嶼捕撈飛魚的日期，與農事和打耳祭無關',
+          '無論是布農族以板曆安排農事祭典、達悟族用飛魚三祭守護海洋生態，或魯凱族順應冬季低溫打獵保存食物，皆展現原住民族順應自然、與環境共生的生活智慧',
+          '達悟族的飛魚三祭順序是「終食祭 → 招魚祭 → 收藏祭」，代表族人一年四季都可以無限量捕撈與食用飛魚',
+          '魯凱族習慣選在最炎熱的夏天打獵保存獵物，而鄒族的戰祭則是慶祝農曆三月播種發芽的春季活動'
+        ],
+        answer: 1,
+        explanation: '布農族木刻畫曆記錄的是農事與打耳祭等重要祭期；達悟族飛魚三祭順序是「招魚祭→收藏祭→終食祭」，終食祭後禁食飛魚以落實海洋永續；魯凱族是在「冬季」氣溫低時狩獵利於保存；農曆三月播種祭是「邵族」而非鄒族！因此第二項最正確！'
+      },
+      {
+        id: 'p03-soc-004',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'match',
+        isTeacherChallenge: true,
+        teacherTag: '四族祭典配對',
+        concept: '邵族、阿美族、賽夏族、布農族季節與祭典內涵精準配對',
+        conceptGroup: 'soc-festival-indigenous',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '臺灣各原住民族在不同季節各有代表性祭典與傳統智慧。請將左邊四個原住民族與右邊最正確的「季節與文化特色」配對：',
+        matchLeft: [
+          '邵族',
+          '阿美族',
+          '賽夏族',
+          '布農族'
+        ],
+        matchRight: [
+          '舉辦莊嚴慎重的「矮靈祭」，藉祭歌與儀式表達對傳說的敬畏、懺悔與祈福',
+          '每年農曆三月春季舉辦「播種祭」，祈求新的一年農作物順利發芽與豐收',
+          '運用「木刻畫曆（板曆）」安排農事與祭典，並舉辦「打耳祭」傳承狩獵技藝與團結精神',
+          '夏季農作收成後舉辦「豐年祭」，族人歌舞聯歡、感恩祖靈並分享豐收喜悅'
+        ],
+        answer: [1, 3, 0, 2],
+        explanation: '精準對應四族特色：邵族→農曆三月春季播種祭；阿美族→夏季豐年祭；賽夏族→莊嚴慎重的矮靈祭；布農族→木刻畫曆（板曆）與打耳祭！'
+      },
+      {
+        id: 'p03-soc-005',
+        unit: 'U3',
+        difficulty: 'hard',
+        type: 'multi',
+        isTeacherChallenge: true,
+        teacherTag: '五大老街複選',
+        concept: '鹿港、三峽、湖口、鹽水橋南、南屯五大老街特色與變遷跨區比較',
+        conceptGroup: 'soc-oldstreet-compare',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '綜合比較臺灣五大特色老街（彰化鹿港、新北三峽、新竹湖口、臺南鹽水橋南、臺中南屯）的風貌與歷史變遷，下列哪些分析「正確」？（複選）',
+        options: [
+          '彰化鹿港老街昔因河港航運繁榮、鄰近天后宮，保有閩南風格紅磚斜屋頂街屋與牛舌餅；新北三峽老街則以紅磚拱廊騎樓、藍染工藝與金牛角聞名',
+          '新竹湖口老街曾因「鐵路改道」一度沒落，臺南鹽水橋南老街則因「港口淤積」使商港榮景轉淡，可見交通路線與港口條件改變會深刻影響老街興衰',
+          '臺中南屯老街早年以販賣犁頭、鐮刀等打鐵農具聞名，現今為了保留古早味，整條街嚴格禁止開設任何現代新商店',
+          '無論是湖口與三峽轉型文化觀光、南屯呈現新舊商家並存，或是橋南保存古樸打鐵鋪，都是認識家鄉歷史變遷的重要窗口'
+        ],
+        answer: [0, 1, 3],
+        explanation: '第三項是經典陷阱！臺中南屯老街早年雖多打鐵農具老店，但現今展現的是「傳統老店與現代新興商店並存」的活力，並非禁止開新店！其餘三項精準歸納了五大老街特色與交通變遷的因果關係！'
+      },
+      {
+        id: 'p03-soc-006',
+        unit: 'U4',
+        difficulty: 'hard',
+        type: 'match',
+        isTeacherChallenge: true,
+        teacherTag: '跨國節慶配對',
+        concept: '泰國潑水節、越南雄王節與中秋、印尼開齋節與現代國曆節日綜合辨析',
+        conceptGroup: 'soc-modern-holiday',
+        source: '🔥 P03 高階素養＋自然補血包',
+        prompt: '現代臺灣除了多樣的國曆節日，也因多元文化交流而常見東南亞國家的傳統節慶。請將左邊四組節慶與右邊最正確的「文化內涵與分類特色」配對：',
+        matchLeft: [
+          '泰國「潑水節」',
+          '越南「雄王節與中秋節」',
+          '印尼「開齋節」',
+          '臺灣現代國曆「議題倡導與各行各業節日」'
+        ],
+        matchRight: [
+          '既有紀念開國祖先的「雄王節」，也會在農曆八月十五讓孩童提燈籠、吃月餅歡度團圓夜',
+          '如 4/22 世界地球日、4/23 世界閱讀日推廣環保與閱讀，以及 5/1 勞動節、9/28 教師節向各行業致敬',
+          '多在每年國曆四月舉行，人們互相潑水象徵洗去過去厄運、祝福新年平安健康',
+          '穆斯林在齋戒月結束後歡慶的重要宗教節慶，家人好友相聚祈禱、互相祝賀並共享佳餚'
+        ],
+        answer: [2, 0, 3, 1],
+        explanation: '跨國節慶一次通關：泰國潑水節（國曆 4 月潑水除厄迎新）、越南（紀念祖先雄王節＋中秋提燈籠吃月餅）、印尼開齋節（穆斯林齋戒月結束歡慶）、臺灣現代國曆節日（4/22 地球日、4/23 閱讀日屬議題倡導；5/1 勞動節、9/28 教師節屬各行各業節日）！'
+      }
+    ]
+  }
+});

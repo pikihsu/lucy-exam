@@ -30,7 +30,8 @@ window.EXAM_CHEATSHEET = [
       { key: '公尺與公分換算小數', secret: '1 公分＝0.01 公尺。例如 10 公尺 7 公分＝10.07 公尺（不是 10.7！十分位要補 0）。', conceptGroup: 'math-u7-unit-decimal' },
       { key: '一位小數減二位小數 / 整數減小數', secret: '先「補 0」對齊小數點再借位！例如 20－7.56 要看成 20.00－7.56＝12.44。', conceptGroup: 'math-u7-decimal-calc' },
       { key: '連減與連除去括號口訣', secret: 'a－(b＋c)＝a－b－c（減和＝連減）；a÷(b×c)＝a÷b÷c（除積＝連除）！括號在除數時一定要先算括號內。', conceptGroup: 'math-u8-bracket-rule' },
-      { key: '「比…短」反敘述與時間換算', secret: '「黑線比白線短」→ 白線比較長（用加法）！看到「一年」記得乘 12 個月、「一星期」乘 7 天。', conceptGroup: 'math-u7-decimal-word' }
+      { key: '「比…短」反敘述與時間換算', secret: '「黑線比白線短」→ 白線比較長（用加法）！看到「一年」記得乘 12 個月、「一星期」乘 7 天。', conceptGroup: 'math-u7-decimal-word' },
+      { key: '團體票與門票「干擾資訊」排雷法', secret: '讀題先圈「票種、人數、有無持卡」：① 全是學生直接畫掉全票價 ② 人數未達團體門檻（如未滿 20 人）直接把團體折扣打叉 ③ 合買 1 本手冊只加 1 次，別誤乘人數！', conceptGroup: 'math-u8-word' }
     ]
   },
   {
@@ -42,7 +43,8 @@ window.EXAM_CHEATSHEET = [
     rows: [
       { key: '真分數 vs 假分數陷阱', secret: '分子＜分母才是真分數；分子 ≥ 分母全是「假分數」（所以 19/19、7/7 都是假分數！）。', conceptGroup: 'math-u9-frac-type' },
       { key: '帶分數借位減法 ＆ 乘整數', secret: '分子不夠減向整數借 1 化成「分母/分母」；分數乘整數「分母不變，分子乘整數」，結果為假分數要換帶分數。', conceptGroup: 'math-u9-frac-sub' },
-      { key: '統計圖三大失分陷阱', secret: '① 看清縱軸單位（是否寫「百個」要×100！）② 看清「省略符號 ~」與每小格刻度 ③ 堆疊長條圖算上段要用「頂端減下段」。', conceptGroup: 'math-u10-line-chart' }
+      { key: '統計圖三大失分陷阱', secret: '① 看清縱軸單位（是否寫「百個」要×100！）② 看清「省略符號 ~」與每小格刻度 ③ 堆疊長條圖算上段要用「頂端減下段」。', conceptGroup: 'math-u10-line-chart' },
+      { key: '省略軸「兩倍高度」視覺陷阱＆百元單位', secret: '看到縱軸有波浪省略符號「～」時，柱高看起來是 2 倍「絕不代表」數值是 2 倍！務必讀出實際刻度數字再相除；另先圈縱軸單位（看到「百元／百個」記得 ×100）！', conceptGroup: 'math-u10-line-chart' }
     ]
   },
 
@@ -59,7 +61,8 @@ window.EXAM_CHEATSHEET = [
       { key: '紫色高麗菜汁變色表', secret: '酸性→「紅色系」（檸檬汁、醋、汽水、乳酸飲料）；中性→「紫色」（白開水、鹽水、糖水）；鹼性→「藍綠色系」（小蘇打水、肥皂水、鹼水）。', conceptGroup: 'sci-acid-base-indicator' },
       { key: '受熱「可逆」vs「不可逆」', secret: '可逆（降溫可回復）：冰塊、奶油、巧克力、蠟燭融化。不可逆（性質改變）：爆米花、煎荷包蛋、烤肉、麵團發酵烤熟、無字天書顯字。', conceptGroup: 'sci-temp-reversible' },
       { key: '鐵生鏽 ＆ 麵團發酵條件', secret: '鐵生鏽需同時有「水和空氣」（不可逆）；麵團膨脹是「酵母菌」在 25℃～30℃ 溫暖環境下發酵（非酸鹼變化）。', conceptGroup: 'sci-matter-rust' },
-      { key: '酸鹼生活應用（食與潔）', secret: '溫豆漿加醋（酸）變塊狀；鹼粽加鹼水（鹼）變黃Q彈；「檸檬酸除水垢、小蘇打去油汙」。', conceptGroup: 'sci-acid-base-clean' }
+      { key: '酸鹼生活應用（食與潔）', secret: '溫豆漿加醋（酸）變塊狀；鹼粽加鹼水（鹼）變黃Q彈；「檸檬酸除水垢、小蘇打去油汙」。', conceptGroup: 'sci-acid-base-clean' },
+      { key: '單一操作變因判斷口訣（實驗表必勝）', secret: '口訣「要測什麼，就只改什麼；其他條件全部鎖死一樣」！測水分→找「空氣相同、只差有無水」；測溫度→找「酵母與糖相同、只差溫度」。一次改兩項就無法判斷！', conceptGroup: 'sci-u3-variable-lab' }
     ]
   },
   {
@@ -102,7 +105,8 @@ window.EXAM_CHEATSHEET = [
       { key: '布農族', secret: '「木刻畫曆（板曆）」刻圖形符號記錄農事祭典（不是魯凱族！）、打耳祭。', conceptGroup: 'soc-calendar-bunun' },
       { key: '達悟族（雅美族）', secret: '蘭嶼飛魚季（2～6 月）：招魚祭 → 飛魚收藏祭 →「飛魚終食祭」（永續海洋智慧）。', conceptGroup: 'soc-festival-indigenous' },
       { key: '泰雅族 ／ 魯凱族', secret: '泰雅族＝「彩虹橋祖靈信仰」（非自然神靈）；魯凱族＝「冬天打獵」（天冷獵物易保存）。', conceptGroup: 'soc-indigenous-belief' },
-      { key: '排灣／卑南／阿美／鄒／邵／太魯閣', secret: '排灣「五年祭」、卑南「大獵祭」、阿美「豐年祭」、鄒族「戰祭」、邵族「播種祭（農曆3月春季）」、太魯閣「祖靈祭（收成後祈來年豐收）」。', conceptGroup: 'soc-festival-indigenous' }
+      { key: '排灣／卑南／阿美／鄒／邵／太魯閣', secret: '排灣「五年祭」、卑南「大獵祭」、阿美「豐年祭」、鄒族「戰祭」、邵族「播種祭（農曆3月春季）」、太魯閣「祖靈祭（收成後祈來年豐收）」。', conceptGroup: 'soc-festival-indigenous' },
+      { key: '布農板曆 vs 達悟飛魚三祭防混口訣', secret: '口訣「布農木板刻打耳，達悟飛魚招→收→終」！布農族＝木刻畫曆（板曆）＋打耳祭（非魯凱族）；達悟族依序「招魚祭→收藏祭→終食祭」，終食祭後即不再吃飛魚！', conceptGroup: 'soc-calendar-bunun' }
     ]
   },
   {
@@ -131,7 +135,7 @@ window.EXAM_CHEATSHEET = [
       { key: '擇／譯／澤 ｜ 祈／折', secret: '選「擇」(手部)、翻「譯」(言部)、沼「澤」(水部)；「祈」求(示部，禱告)、將功「折」罪(手部)。', conceptGroup: 'ch-confusable-1' },
       { key: '傅／博 ｜ 澡／藻 ｜ 豚／逐', secret: '師「傅」(人部) vs 「博」學多聞(十部)；泡「澡」(水部) vs 海「藻」(艸部)；海「豚」(月部) vs 「逐」漸(辶部)。', conceptGroup: 'ch-confusable-2' },
       { key: '惱／腦 ｜ 措／錯 ｜ 賓／爐', secret: '「惱」「腦」皆含部件「囟」；不知所「措」(手部) vs 差「錯」(金部)；嘉「賓」(貝部)、出「爐」(火部)；協尋「啟事」(公告，非啟示)。', conceptGroup: 'ch-typo' },
-      { key: '必考多音字（載／沒／縫／鑽／間／鮮）', secret: '一年半載(ㄗㄞˇ) vs 載運(ㄗㄞˋ)；沉沒(ㄇㄛˋ) vs 沒有(ㄇㄟˊ)；縫合(ㄈㄥˊ) vs 門縫(ㄈㄥˋ)；鑽研(ㄗㄨㄢ) vs 鑽石(ㄗㄨㄢˋ)；離間(ㄐㄧㄢˋ) vs 房間(ㄐㄧㄢ)；新鮮(ㄒㄧㄢ) vs 鮮為人知(ㄒㄧㄢˇ)。', conceptGroup: 'ch-polyphone' }
+      { key: '必考多音字（載／散／禁／沒／縫／鑽）', secret: '一年半載(ㄗㄞˇ) vs 記載・載運(ㄗㄞˋ)；散步(ㄙㄢˋ) vs 散文(ㄙㄢˇ)；情不自禁(ㄐㄧㄣ) vs 禁止(ㄐㄧㄣˋ)；沉沒(ㄇㄛˋ) vs 沒有(ㄇㄟˊ)；縫合(ㄈㄥˊ) vs 門縫(ㄈㄥˋ)；鑽研(ㄗㄨㄢ) vs 鑽石(ㄗㄨㄢˋ)。', conceptGroup: 'ch-polyphone' }
     ]
   },
   {
@@ -143,7 +147,8 @@ window.EXAM_CHEATSHEET = [
     rows: [
       { key: 'L7～L9 課文重點', secret: 'L7《松鼠先生的麵包》徵「麵包試吃員」、失敗是逗號；L8《平凡的大俠》騎樓躲雨姐姐借傘；L9《王子折箭》劇本文體、4位王子（可強/可忠/可仁/可智）體會團結合作。', conceptGroup: 'ch-L9-content' },
       { key: 'L10～L12 海洋單元', secret: 'L10《海中的熱帶雨林》「珊瑚是動物非植物！」；L11《美食島》反諷海洋垃圾、繩子纏住生物、「從來」表強調；L12《寧靜的音樂會》魚兒唱友愛快樂（無悲傷）、作者唱歌跳舞回應。', conceptGroup: 'ch-L10-content' },
-      { key: '期末高頻成語', secret: '膽小如鼠(極膽小)、息息相關(關係極密)、暴跳如雷(大怒)、易如反掌(極容易)、淚如雨下(大哭)、忠心不二(極忠誠)、異口同聲(說法一致)、不知所措(慌亂無計)。', conceptGroup: 'ch-idiom' }
+      { key: '期末高頻成語', secret: '膽小如鼠(極膽小)、息息相關(關係極密)、暴跳如雷(大怒)、易如反掌(極容易)、淚如雨下(大哭)、忠心不二(極忠誠)、異口同聲(說法一致)、不知所措(慌亂無計)。', conceptGroup: 'ch-idiom' },
+      { key: '反諷修辭（L11）＆ 劇本舞臺指示（L9）', secret: '① 反諷（倒反）：故意說反話（把海洋垃圾稱「美食島／豪華點心」），表面讚美、實際嚴肅批判汙染！② 劇本括號是「舞臺指示」（交代動作、神情與場景），常暗藏人物心境轉折，讀題絕不可跳過！', conceptGroup: 'ch-L11-content' }
     ]
   },
 

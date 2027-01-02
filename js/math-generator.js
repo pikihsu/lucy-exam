@@ -729,6 +729,96 @@
     };
   }
 
+  function fmtCents(c, forceTwo) {
+    const whole = Math.floor(c / 100);
+    const frac = c % 100;
+    const frac2 = String(frac).padStart(2, '0');
+    if (forceTwo) return `${whole}.${frac2}`;
+    if (frac === 0) return String(whole);
+    if (frac % 10 === 0) return `${whole}.${Math.floor(frac / 10)}`;
+    return `${whole}.${frac2}`;
+  }
+
+  function genU7DecimalBill() {
+    const mode = pick(['usd20', 'usd50', 'twd500', 'twd1000']);
+    let unit, billCents, p1Cents, p2Cents, soldOutCents, threshCents, discCents, items;
+    if (mode === 'usd20') {
+      unit = '美元'; billCents = 2000; threshCents = 1000;
+      p1Cents = randInt(5, 8) * 100 + randInt(1, 9) * 10;
+      p2Cents = randInt(5, 7) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      soldOutCents = randInt(3, 9) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      discCents = pick([150, 200, 250]);
+      items = pick([['精裝繪本', '彩繪筆記本', '限量貼紙組'], ['手工餅乾', '無糖堅果罐', '焦糖布丁']]);
+    } else if (mode === 'usd50') {
+      unit = '美元'; billCents = 5000; threshCents = 2000;
+      p1Cents = randInt(12, 20) * 100 + randInt(1, 9) * 10;
+      p2Cents = randInt(11, 18) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      soldOutCents = randInt(8, 19) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      discCents = pick([250, 300, 350, 450]);
+      items = pick([['保溫水壺', '帆布書包', '運動護腕'], ['益智拼圖', '科學積木盒', '放大鏡套組']]);
+    } else if (mode === 'twd500') {
+      unit = '元'; billCents = 50000; threshCents = 20000;
+      p1Cents = randInt(120, 210) * 100 + randInt(1, 9) * 10;
+      p2Cents = randInt(110, 190) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      soldOutCents = randInt(85, 165) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      discCents = pick([2550, 3000, 3550, 4000]);
+      items = pick([['進口櫻桃（秤重）', '綜合莓果（秤重）', '麝香葡萄（秤重）'], ['核桃仁（秤重）', '腰果乾（秤重）', '杏仁片（秤重）']]);
+    } else {
+      unit = '元'; billCents = 100000; threshCents = 50000;
+      p1Cents = randInt(260, 410) * 100 + randInt(1, 9) * 10;
+      p2Cents = randInt(250, 380) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      soldOutCents = randInt(150, 290) * 100 + randInt(1, 9) * 10 + randInt(1, 9);
+      discCents = pick([5000, 6550, 7500, 8050]);
+      items = pick([['進口鮭魚切片（秤重）', '有機酪梨袋（秤重）', '北海道干貝（秤重）'], ['綜合堅果禮盒', '冷壓橄欖油', '野生蜂蜜罐']]);
+    }
+    const subCents = p1Cents + p2Cents;
+    const payCents = subCents - discCents;
+    const changeCents = billCents - payCents;
+    const p1Str = fmtCents(p1Cents, false);
+    const p2Str = fmtCents(p2Cents, true);
+    const soldStr = fmtCents(soldOutCents, true);
+    const discStr = fmtCents(discCents, false);
+    const billStr = fmtCents(billCents, false);
+    const threshStr = fmtCents(threshCents, false);
+    const ansExact = fmtCents(changeCents, true);
+    const ansTrim = fmtCents(changeCents, false);
+    return {
+      id: uid('dyn-u7bill'), unit: 'U7', difficulty: 'hard', type: 'fill', inputMode: 'decimal',
+      concept: '小數購物帳單與找零（動態變形）', conceptGroup: 'math-u7-decimal-word',
+      mathGeneratorKey: 'u7-decimal-bill', isTeacherChallenge: true, teacherTag: '小數帳單',
+      source: '🎲 動態隨機變形題', isDynamic: true, isVariant: true,
+      prompt: `【商店結帳價目表】\n• ${items[0]}：${p1Str} ${unit}\n• ${items[1]}：${p2Str} ${unit}\n• ${items[2]}：${soldStr} ${unit}（已售完）\n★ 優惠活動：消費滿 ${threshStr} ${unit}，結帳現折 ${discStr} ${unit}。\n\n小晴買了「${items[0]}」和「${items[1]}」各 1 份，拿出一張 ${billStr} ${unit}大鈔付款，請問店員應「找回」多少${unit}？（只需填數字）`,
+      placeholder: '輸入找回金額',
+      answer: Array.from(new Set([ansExact, ansTrim])),
+      explanation: `先排除「已售完」的${items[2]}！① 補 0 對齊相加：${fmtCents(p1Cents, true)} ＋ ${p2Str} ＝ ${fmtCents(subCents, true)} ${unit}（已滿 ${threshStr} ${unit}）。② 扣滿額現折：${fmtCents(subCents, true)} － ${fmtCents(discCents, true)} ＝ ${fmtCents(payCents, true)} ${unit}。③ 大鈔找零：${fmtCents(billCents, true)} － ${fmtCents(payCents, true)} ＝ ${ansExact} ${unit}！`
+    };
+  }
+
+  function genU8GroupTicketDistractor() {
+    const venue = pick(['海洋生態館', '科學探索館', '森林動物園', '恐龍特展館']);
+    const cardName = pick(['兒童卡', '市民卡', '圖書借閱證', '校園優惠卡']);
+    const who = pick(['小晴', '阿凱', '小宇', '安安']);
+    const adultPrice = pick([240, 260, 280, 300, 320, 350]);
+    const studentPrice = pick([140, 150, 160, 180, 200]);
+    const groupMin = pick([15, 20, 25, 30]);
+    const groupDisc = pick([25, 30, 35, 40]);
+    const cardDisc = pick([15, 20, 25, 30].filter((d) => d !== groupDisc));
+    const guidePrice = pick([65, 75, 80, 85, 90, 95, 110, 120]);
+    const students = randInt(4, 9);
+    const perTicket = studentPrice - cardDisc;
+    const total = perTicket * students + guidePrice;
+    return {
+      id: uid('dyn-u8tkt'), unit: 'U8', difficulty: 'hard', type: 'fill', inputMode: 'numeric',
+      concept: '門票干擾資訊排雷兩步驟四則（動態變形）', conceptGroup: 'math-u8-word',
+      mathGeneratorKey: 'u8-group-ticket-distractor', isTeacherChallenge: true, teacherTag: '干擾排雷',
+      source: '🎲 動態隨機變形題', isDynamic: true, isVariant: true,
+      prompt: `【${venue}售票公告】\n• 全票：每張 ${adultPrice} 元\n• 學生票：每張 ${studentPrice} 元\n• 團體優惠：滿 ${groupMin} 人以上，每張再折 ${groupDisc} 元\n• 持卡優惠：持「${cardName}」買學生票，每張現折 ${cardDisc} 元\n• 園區導覽手冊：每本 ${guidePrice} 元\n\n${who}和同學一行共 ${students} 位小學生，每人都帶有「${cardName}」，一起買學生票入場，並「合買 1 本」導覽手冊。請問一共要付多少元？（只需填數字）`,
+      placeholder: '輸入總金額',
+      answer: [String(total), `${total}元`],
+      explanation: `先排雷：① 都是學生，排除全票 ${adultPrice} 元；② 只有 ${students} 人未滿 ${groupMin} 人，排除團體折扣 ${groupDisc} 元！列成併式：(${studentPrice} － ${cardDisc}) × ${students} ＋ ${guidePrice} ＝ ${perTicket} × ${students} ＋ ${guidePrice} ＝ ${perTicket * students} ＋ ${guidePrice} ＝ ${total}（元）！`
+    };
+  }
+
   const GENERATORS = {
     'u6-congruent': genU6Congruent,
     'u6-triangle-type': genU6TriangleType,
@@ -741,10 +831,12 @@
     'u7-decimal-compare-chain': genU7DecimalCompareChain,
     'u7-decimal-blank': genU7DecimalBlank,
     'u7-decimal-word': genU7DecimalWord,
+    'u7-decimal-bill': genU7DecimalBill,
     'u8-order-ops': genU8OrderOps,
     'u8-equiv-rule': genU8EquivRule,
     'u8-word-bracket': genU8WordBracket,
     'u8-word-save': genU8WordSave,
+    'u8-group-ticket-distractor': genU8GroupTicketDistractor,
     'u9-fraction-borrow': genU9FractionBorrow,
     'u9-mul-borrow': genU9MulBorrow,
     'u9-paper-overlap': genU9PaperOverlap,
@@ -760,8 +852,8 @@
 
   const UNIT_TO_KEYS = {
     U6: ['u6-congruent', 'u6-triangle-type', 'u6-isosceles-angle', 'u6-isosceles-join', 'u6-isosceles-perim'],
-    U7: ['u7-decimal-unit', 'u7-decimal-compose', 'u7-decimal-sub', 'u7-decimal-compare-chain', 'u7-decimal-blank', 'u7-decimal-word'],
-    U8: ['u8-order-ops', 'u8-equiv-rule', 'u8-word-bracket', 'u8-word-save'],
+    U7: ['u7-decimal-unit', 'u7-decimal-compose', 'u7-decimal-sub', 'u7-decimal-compare-chain', 'u7-decimal-blank', 'u7-decimal-word', 'u7-decimal-bill'],
+    U8: ['u8-order-ops', 'u8-equiv-rule', 'u8-word-bracket', 'u8-word-save', 'u8-group-ticket-distractor'],
     U9: ['u9-fraction-borrow', 'u9-mul-borrow', 'u9-paper-overlap', 'u9-frac-compare', 'u9-fraction-mul', 'u9-frac-range', 'u9-frac-convert', 'u9-frac-reverse'],
     U10: ['u10-chart-svg', 'u10-line-svg', 'u10-omitted-dual-line']
   };

@@ -732,6 +732,180 @@
     };
   }
 
+  // === v5.4 新增：自然 U3 三合一控制變因＆雙指示劑推理生成器（鐵生鏽／酵母發酵／紫高麗菜＋石蕊） ===
+  function genSciU3VariableLab() {
+    const mode = pick(['rust', 'yeast', 'indicator']);
+    const labels = ['甲組', '乙組', '丙組'];
+    if (mode === 'rust') {
+      const target = pick(['water', 'air', 'acid']);
+      let title, rows, askText, whyText;
+      if (target === 'water') {
+        title = '【鐵釘生鏽控制變因實驗表】';
+        rows = [
+          { key: 'A', text: '浸一半白開水、試管開口（有水＋有空氣）→ 明顯生鏽' },
+          { key: 'B', text: '放入乾燥劑保持乾燥、有空氣（無水＋有空氣）→ 沒有生鏽' },
+          { key: 'C', text: '完全浸入煮沸冷卻水並滴油隔絕空氣（有水＋無空氣）→ 幾乎沒生鏽' }
+        ];
+        askText = '如果想驗證「水分是不是影響鐵釘生鏽的因素」，依照一次只能改變一個變因的原則，應該比較哪兩組？';
+        whyText = '兩組都必須維持「有空氣」，只改變「有沒有水」，因此應選擇該兩組對照！';
+      } else if (target === 'air') {
+        title = '【鐵釘生鏽控制變因實驗表】';
+        rows = [
+          { key: 'A', text: '浸一半白開水、試管開口（有水＋有空氣）→ 明顯生鏽' },
+          { key: 'B', text: '完全浸入煮沸冷卻水、水面滴油並塞緊（有水＋無空氣）→ 幾乎沒生鏽' },
+          { key: 'C', text: '乾燥試管不加水、開口（無水＋有空氣）→ 沒有生鏽' }
+        ];
+        askText = '如果想驗證「空氣是不是影響鐵釘生鏽的因素」，應該選擇哪兩組進行對照？';
+        whyText = '兩組都必須維持「有水」，只改變「有沒有接觸空氣（滴油隔絕）」，才能單獨驗證空氣的影響！';
+      } else {
+        title = '【鐵釘生鏽與液體酸鹼實驗表】';
+        rows = [
+          { key: 'A', text: '浸一半中性白開水、開口（中性液體＋有空氣）→ 輕微生鏽' },
+          { key: 'B', text: '浸一半食用白醋、開口（酸性液體＋有空氣）→ 嚴重且快速生鏽' },
+          { key: 'C', text: '乾燥試管放乾燥劑、不加液體（無液體＋有空氣）→ 沒有生鏽' }
+        ];
+        askText = '如果想驗證「酸性液體會不會讓鐵釘生鏽得更快」，應該選擇哪兩組進行對照？';
+        whyText = '兩組都必須同時有「液體與空氣」，只改變「中性水 vs 酸性白醋」，才能驗證酸鹼對生鏽速度的影響！';
+      }
+      const order = shuffle(rows);
+      const labelOf = {};
+      order.forEach((r, i) => { labelOf[r.key] = labels[i]; });
+      const passage = title + '\n' + order.map((r, i) => `• ${labels[i]}：${r.text}`).join('\n');
+      const pairAB = [labelOf.A, labelOf.B].sort().join('和');
+      const pairAC = [labelOf.A, labelOf.C].sort().join('和');
+      const pairBC = [labelOf.B, labelOf.C].sort().join('和');
+      const opts = shuffle([
+        { t: `${pairAB}（其他條件相同，只改變要測量的單一變因）`, ok: true },
+        { t: `${pairAC}（因為兩組現象都與生鏽有關）`, ok: false },
+        { t: `${pairBC}（同時改變兩個條件更能加快實驗）`, ok: false },
+        { t: '任選一組單獨觀察即可，不需要對照組', ok: false }
+      ]);
+      return {
+        id: uid('dyn-sci-u3v'), subjectId: 'science', subjectName: '自然',
+        unit: 'U3', difficulty: 'hard', type: 'single',
+        concept: 'U3 鐵生鏽單一操作變因推理（動態變形）', conceptGroup: 'sci-u3-variable-lab',
+        isTeacherChallenge: true, teacherTag: '控制變因',
+        source: '🎲 自然 U3 動態實驗題', isDynamic: true, isVariant: true,
+        passage, prompt: askText,
+        options: opts.map((x) => x.t),
+        answer: opts.findIndex((x) => x.ok),
+        explanation: `正確對照為「${pairAB}」。${whyText}`
+      };
+    }
+
+    if (mode === 'yeast') {
+      const target = pick(['temp', 'sugar', 'yeastOnly']);
+      let rows, askText, whyText;
+      if (target === 'temp') {
+        const extremeTemp = pick([
+          '5℃ 冰水 ＋ 酵母菌 ＋ 少許糖 → 幾乎沒膨脹',
+          '95℃ 滾水 ＋ 酵母菌 ＋ 少許糖 → 完全沒膨脹'
+        ]);
+        rows = [
+          { key: 'A', text: '28℃ 溫水 ＋ 酵母菌 ＋ 少許糖 → 大幅膨脹、氣孔多' },
+          { key: 'B', text: extremeTemp },
+          { key: 'C', text: '28℃ 溫水 ＋ 酵母菌 ＋ 不加糖 → 有膨脹，但體積較小' }
+        ];
+        askText = '如果想驗證「水溫高低會不會影響酵母菌發酵讓麵團膨脹」，應該比較哪兩組？';
+        whyText = '兩組都維持「加酵母菌＋加少許糖」，只有「水溫」不同，才能準確驗證溫度的影響！';
+      } else if (target === 'sugar') {
+        rows = [
+          { key: 'A', text: '30℃ 溫水 ＋ 酵母菌 ＋ 少許糖 → 膨脹得最大、氣孔最多' },
+          { key: 'B', text: '30℃ 溫水 ＋ 酵母菌 ＋ 不加糖 → 有膨脹，但比加糖組小' },
+          { key: 'C', text: '5℃ 冰水 ＋ 酵母菌 ＋ 少許糖 → 幾乎沒膨脹' }
+        ];
+        askText = '如果想驗證「加入少許糖是否有助於酵母菌發酵膨脹」，應該比較哪兩組？';
+        whyText = '兩組都控制「30℃ 溫水＋加酵母菌」，唯一不同的是「有沒有加糖」，最符合單一操作變因原則！';
+      } else {
+        rows = [
+          { key: 'A', text: '28℃ 溫水 ＋ 酵母菌 ＋ 少許糖 → 麵團明顯膨脹' },
+          { key: 'B', text: '28℃ 溫水 ＋ 不加酵母菌 ＋ 少許糖 → 完全沒膨脹' },
+          { key: 'C', text: '5℃ 冰水 ＋ 酵母菌 ＋ 少許糖 → 幾乎沒膨脹' }
+        ];
+        askText = '如果想驗證「麵團膨脹是不是因為加入酵母菌所引起」，應該比較哪兩組？';
+        whyText = '兩組都控制「28℃ 溫水＋少許糖」，只改變「有沒有加酵母菌」，才能證實酵母菌的作用！';
+      }
+      const order = shuffle(rows);
+      const labelOf = {};
+      order.forEach((r, i) => { labelOf[r.key] = labels[i]; });
+      const passage = '【麵團酵母菌發酵對照實驗表】\n' + order.map((r, i) => `• ${labels[i]}：${r.text}`).join('\n');
+      const pairAB = [labelOf.A, labelOf.B].sort().join('和');
+      const pairAC = [labelOf.A, labelOf.C].sort().join('和');
+      const pairBC = [labelOf.B, labelOf.C].sort().join('和');
+      const opts = shuffle([
+        { t: `${pairAB}（其餘條件固定，只改變要測驗的單一條件）`, ok: true },
+        { t: `${pairAC}（比較不同項目的膨脹程度）`, ok: false },
+        { t: `${pairBC}（同時改變兩個條件比較效果）`, ok: false },
+        { t: '三組條件都不同，無法從表內找出任何對照組', ok: false }
+      ]);
+      return {
+        id: uid('dyn-sci-u3v'), subjectId: 'science', subjectName: '自然',
+        unit: 'U3', difficulty: 'hard', type: 'single',
+        concept: 'U3 酵母菌發酵控制變因推理（動態變形）', conceptGroup: 'sci-u3-variable-lab',
+        isTeacherChallenge: true, teacherTag: '控制變因',
+        source: '🎲 自然 U3 動態實驗題', isDynamic: true, isVariant: true,
+        passage, prompt: askText,
+        options: opts.map((x) => x.t),
+        answer: opts.findIndex((x) => x.ok),
+        explanation: `正確對照為「${pairAB}」。${whyText}`
+      };
+    }
+
+    const acid = pick(ACID_ITEMS);
+    const neut = pick(NEUTRAL_ITEMS);
+    const base = pick(BASE_ITEMS);
+    const trio = shuffle([
+      { kind: 'acid', name: acid.name, clue: '使藍色石蕊試紙變紅；滴入紫色高麗菜汁變紅色（或粉紅色系）' },
+      { kind: 'neut', name: neut.name, clue: '紅、藍石蕊試紙都不變色；滴入紫色高麗菜汁維持紫色' },
+      { kind: 'base', name: base.name, clue: '使紅色石蕊試紙變藍；滴入紫色高麗菜汁變藍綠色系' }
+    ]);
+    const cupLabels = ['甲液', '乙液', '丙液'];
+    const passage = '【雙指示劑（石蕊試紙＋紫色高麗菜汁）檢驗表】\n' +
+      trio.map((x, i) => `• ${cupLabels[i]}：${x.clue}`).join('\n');
+
+    if (Math.random() < 0.55) {
+      const okStr = `甲液是${trio[0].name}、乙液是${trio[1].name}、丙液是${trio[2].name}`;
+      const w1 = `甲液是${trio[1].name}、乙液是${trio[0].name}、丙液是${trio[2].name}`;
+      const w2 = `甲液是${trio[0].name}、乙液是${trio[2].name}、丙液是${trio[1].name}`;
+      const w3 = `甲液是${trio[2].name}、乙液是${trio[0].name}、丙液是${trio[1].name}`;
+      const opts = shuffle([okStr, w1, w2, w3]);
+      return {
+        id: uid('dyn-sci-u3v'), subjectId: 'science', subjectName: '自然',
+        unit: 'U3', difficulty: 'hard', type: 'single',
+        concept: 'U3 紫高麗菜汁＋石蕊試紙雙重推理（動態變形）', conceptGroup: 'sci-u3-variable-lab',
+        isTeacherChallenge: true, teacherTag: '雙指示劑',
+        source: '🎲 自然 U3 動態實驗題', isDynamic: true, isVariant: true,
+        passage,
+        prompt: '根據雙指示劑的檢驗結果，下列哪一組「甲液、乙液、丙液」的物質推測完全正確？',
+        options: opts,
+        answer: opts.indexOf(okStr),
+        explanation: `藍石蕊變紅＋紫高麗菜汁變紅＝酸性（${acid.name}）；皆不變色＋維持紫＝中性（${neut.name}）；紅石蕊變藍＋變藍綠＝鹼性（${base.name}）。故為「${okStr}」！`
+      };
+    }
+
+    const acidCup = cupLabels[trio.findIndex((x) => x.kind === 'acid')];
+    const neutCup = cupLabels[trio.findIndex((x) => x.kind === 'neut')];
+    const baseCup = cupLabels[trio.findIndex((x) => x.kind === 'base')];
+    const opts = shuffle([
+      { t: `用「${acidCup}」去除熱水瓶水垢，用「${baseCup}」清潔瓦斯爐油汙`, ok: true },
+      { t: `用「${baseCup}」去除熱水瓶水垢，用「${acidCup}」清潔瓦斯爐油汙`, ok: false },
+      { t: `用「${neutCup}」去除熱水瓶水垢，用「${acidCup}」清潔瓦斯爐油汙`, ok: false },
+      { t: `把「${acidCup}」和「${baseCup}」混在一起使用，清潔效果會加倍`, ok: false }
+    ]);
+    return {
+      id: uid('dyn-sci-u3v'), subjectId: 'science', subjectName: '自然',
+      unit: 'U3', difficulty: 'hard', type: 'single',
+      concept: 'U3 雙指示劑判別與居家酸鹼清潔（動態變形）', conceptGroup: 'sci-u3-variable-lab',
+      isTeacherChallenge: true, teacherTag: '雙指示劑',
+      source: '🎲 自然 U3 動態實驗題', isDynamic: true, isVariant: true,
+      passage,
+      prompt: '依據檢驗結果，如果要分別「去除熱水瓶內壁水垢」與「清除瓦斯爐油汙」，哪一種做法最正確？',
+      options: opts.map((x) => x.t),
+      answer: opts.findIndex((x) => x.ok),
+      explanation: `口訣「酸除水垢、鹼去油汙，且酸鹼不可隨意混用」！${acidCup}為酸性（除水垢）、${baseCup}為鹼性（去油汙）。`
+    };
+  }
+
   // Track each generator's unit so generateBatch respects selected unitIds!
   const SUBJECT_GENERATORS = {
     science: [
@@ -739,6 +913,7 @@
       { unit: 'U3', fn: genSciTempReversible },
       { unit: 'U3', fn: genSciMatterCause },
       { unit: 'U3', fn: genSciLabVariable },
+      { unit: 'U3', fn: genSciU3VariableLab },
       { unit: 'U4', fn: genSciSoundLight },
       { unit: 'U4', fn: genSciSoundMedium },
       { unit: 'U4', fn: genSciLightSource }
@@ -775,6 +950,7 @@
     'sci-matter-rust': genSciLabVariable,
     'sci-matter-yeast': genSciLabVariable,
     'sci-lab-variable': genSciLabVariable,
+    'sci-u3-variable-lab': genSciU3VariableLab,
     'sci-temp-reversible': genSciTempReversible,
     'sci-light-reflect': genSciSoundLight,
     'sci-light-straight': genSciSoundLight,
