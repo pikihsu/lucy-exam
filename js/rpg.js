@@ -15,7 +15,8 @@
   const DAILY_QUESTS = [
     { id: 'dq_15', title: '暖身 15 題', shortLabel: '今日作答 15 題', coins: 150, bossTickets: 1, tickets: 0, rewardText: '🪙150＋⚔️1' },
     { id: 'dq_high', title: '90分高分卷', shortLabel: '今日 ≥90分 1 場', coins: 200, bossTickets: 0, tickets: 1, rewardText: '🪙200＋🔎1' },
-    { id: 'dq_master', title: '攻克錯題/35題', shortLabel: '錯題2畢業或35題', coins: 250, bossTickets: 0, tickets: 1, rewardText: '🪙250＋🔎1' }
+    { id: 'dq_master', title: '攻克錯題/35題', shortLabel: '錯題2畢業或35題', coins: 250, bossTickets: 0, tickets: 1, rewardText: '🪙250＋🔎1' },
+    { id: 'dq_sprint', title: '80題/滿貫衝刺', shortLabel: '今日 80 題或前 3 任務全滿', coins: 300, bossTickets: 1, tickets: 0, rewardText: '🪙300＋⚔️1' }
   ];
 
   const CATALOG = {
@@ -139,28 +140,28 @@
     {
       id: 'boss_phantom', lv: 25, name: '🌀 素養迷宮幻影', subtitle: '跨科長文閱讀與圖表陷阱大師',
       color: '#DB2777', accent: '#831843',
-      hp: 1950, def: 52, atk: 198, ultAtk: 460, ultEvery: 2, ultName: '陷阱題海漩渦',
+      hp: 2200, def: 56, atk: 215, ultAtk: 500, ultEvery: 3, ultName: '陷阱題海漩渦',
       rewardCoins: 750, rewardTickets: 2, firstClearCoins: 500,
       firstClearDrop: { type: 'title', id: 'title_phantom', label: '🌀 素養破局者' }
     },
     {
       id: 'boss_blackdragon', lv: 35, name: '🐉 期末考終極黑龍王', subtitle: '五科總決戰・終極守護魔王',
       color: '#0F172A', accent: '#DC2626',
-      hp: 2850, def: 72, atk: 248, ultAtk: 620, ultEvery: 2, ultName: '終焉滿分審判焰',
+      hp: 3800, def: 82, atk: 295, ultAtk: 720, ultEvery: 3, ultName: '終焉滿分審判焰',
       rewardCoins: 1200, rewardTickets: 3, firstClearCoins: 800,
       firstClearDrop: { type: 'title', id: 'title_dragon', label: '👑 期末考屠龍至尊' }
     },
     {
       id: 'boss_twins', lv: 42, name: '🌌 星界雙子試煉王', subtitle: '星辰引力與幾何雙星的隱藏守護者',
       color: '#312E81', accent: '#38BDF8',
-      hp: 3650, def: 86, atk: 295, ultAtk: 740, ultEvery: 2, ultName: '雙星引力崩壞',
+      hp: 5800, def: 110, atk: 375, ultAtk: 940, ultEvery: 2, ultName: '雙星引力崩壞',
       rewardCoins: 1600, rewardTickets: 3, firstClearCoins: 1000,
       firstClearDrop: { type: 'title', id: 'title_twins', label: '🌌 星界征服者' }
     },
     {
       id: 'boss_genesis', lv: 50, name: '👑 滿分無雙創世神龍', subtitle: '凌駕五科之巔的終極創世聖龍',
       color: '#F59E0B', accent: '#7C3AED',
-      hp: 4600, def: 102, atk: 345, ultAtk: 880, ultEvery: 2, ultName: '創世滿分星河裁決',
+      hp: 8200, def: 138, atk: 445, ultAtk: 1150, ultEvery: 2, ultName: '創世滿分星河裁決',
       rewardCoins: 2200, rewardTickets: 4, firstClearCoins: 1500,
       firstClearDrop: { type: 'title', id: 'title_genesis', label: '👑 滿分創世神話' }
     }
@@ -177,6 +178,11 @@
   const DEFAULT_EQUIPPED = { outfit: 'outfit_novice', hat: 'hat_none', weapon: 'wp_pencil', pet: 'pet_none', bg: 'bg_meadow' };
 
   const TITLES = [
+    { minLv: 48, title: '👑 創世五科無雙帝王' },
+    { minLv: 42, title: '🌌 星界滿分神話' },
+    { minLv: 36, title: '🐉 蒼穹屠龍大賢者' },
+    { minLv: 30, title: '⚡ 雷霆五科宗師' },
+    { minLv: 25, title: '🌠 星穹解題導師' },
     { minLv: 19, title: '👑 期末考無雙勇者王' },
     { minLv: 15, title: '🌟 傳說滿分大賢者' },
     { minLv: 11, title: '💎 鑽石學霸導師' },
@@ -236,7 +242,7 @@
     let xp = Math.max(0, Math.floor(Number(totalXp) || 0));
     let lv = 1;
     let need = xpNeedForLevel(lv);
-    while (xp >= need && lv < 50) {
+    while (xp >= need && lv < 60) {
       xp -= need;
       lv += 1;
       need = xpNeedForLevel(lv);
@@ -247,8 +253,23 @@
       title: titleObj.title,
       inLevelXp: xp,
       nextNeedXp: need,
-      pct: Math.min(100, Math.round((xp / Math.max(1, need)) * 100))
+      isMax: lv >= 60,
+      pct: lv >= 60 ? 100 : Math.min(100, Math.round((xp / Math.max(1, need)) * 100))
     };
+  }
+
+  function getDisplayTitle(rpg, info) {
+    const tId = rpg && rpg.equipped && rpg.equipped.title;
+    if (tId && Array.isArray(rpg.bossCleared)) {
+      const b = BOSS_ROSTER.find((x) => x.firstClearDrop && x.firstClearDrop.id === tId && rpg.bossCleared.includes(x.id));
+      if (b) return b.firstClearDrop.label;
+    }
+    return (info || getLevelInfo((rpg && rpg.xp) || 0)).title;
+  }
+
+  function resetModalScroll(modalId) {
+    const card = document.querySelector(`#${modalId} .sync-card`);
+    if (card) card.scrollTop = 0;
   }
 
   function getDetectiveRank(solvedCount) {
@@ -342,8 +363,14 @@
   }
 
   // ================= 🎯 FOCUS EXAM MODE =================
+  let focusMem = null;
+
   function isFocusMode() {
-    try { return localStorage.getItem(FOCUS_STORAGE_KEY) === '1'; } catch (_) { return false; }
+    try {
+      const val = localStorage.getItem(FOCUS_STORAGE_KEY);
+      if (val === '1' || val === '0') return val === '1';
+    } catch (_) {}
+    return Boolean(focusMem);
   }
 
   function applyFocusMode() {
@@ -362,6 +389,7 @@
   }
 
   function setFocusMode(flag) {
+    focusMem = Boolean(flag);
     try { localStorage.setItem(FOCUS_STORAGE_KEY, flag ? '1' : '0'); } catch (_) {}
     applyFocusMode();
     const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
@@ -1152,10 +1180,11 @@
     const totalCases = getAllCases().length;
     const solvedCount = rpg.solvedCases.length;
 
+    const displayTitle = getDisplayTitle(rpg, info);
     const avHome = document.getElementById('rpg-avatar-home');
     if (avHome) avHome.innerHTML = renderAvatarSvg(rpg, 94);
     const lvEl = document.getElementById('rpg-level-badge');
-    if (lvEl) lvEl.textContent = `Lv.${info.level} ${info.title}`;
+    if (lvEl) lvEl.textContent = `Lv.${info.level} ${displayTitle}`;
     const coinEl = document.getElementById('rpg-coins-num');
     if (coinEl) coinEl.textContent = `🪙 ${rpg.coins} 金幣`;
     const tkHome = document.getElementById('rpg-tickets-num');
@@ -1163,15 +1192,17 @@
     const btkHome = document.getElementById('rpg-bosstk-num');
     if (btkHome) btkHome.textContent = `⚔️ ${rpg.bossTickets} 討伐券`;
     const expTxt = document.getElementById('rpg-exp-text');
-    if (expTxt) expTxt.textContent = `EXP ${info.inLevelXp}/${info.nextNeedXp} ｜ 戰力 ❤️${stats.maxHp} ⚔️${stats.atk} 🛡️${stats.def} 💥${stats.crit}%`;
+    if (expTxt) expTxt.textContent = `${info.isMax ? 'Lv.MAX' : `EXP ${info.inLevelXp}/${info.nextNeedXp}`} ｜ 戰力 ❤️${stats.maxHp} ⚔️${stats.atk} 🛡️${stats.def} 💥${stats.crit}%`;
     const expFill = document.getElementById('rpg-exp-fill');
     if (expFill) expFill.style.width = `${info.pct}%`;
     const petBadge = document.getElementById('rpg-pet-label');
     if (petBadge) {
       const petStarStr = petObj.id === 'pet_none' ? '' : ` ★${getStarLevel(rpg, petObj.id)}`;
+      const ownedCount = Object.values(CATALOG).reduce((acc, list) => acc + list.filter((x) => rpg.owned.includes(x.id)).length, 0);
+      const totalGear = Object.values(CATALOG).reduce((acc, list) => acc + list.length, 0);
       petBadge.textContent = petObj.id === 'pet_none'
-        ? `🐾 快去商店挑神獸（有 🐍 翡翠小靈蛇）｜ 已擊破 ${rpg.bossCleared.length}/${BOSS_ROSTER.length} 階魔王`
-        : `伴行：${petObj.name}${petStarStr} ｜ 已擊破 ${rpg.bossCleared.length}/${BOSS_ROSTER.length} 階魔王・破案 ${solvedCount}/${totalCases}`;
+        ? `🐾 快去商店挑神獸（有 🐍 翡翠小靈蛇）｜ 🏆 魔王 ${rpg.bossCleared.length}/${BOSS_ROSTER.length}・破案 ${solvedCount}/${totalCases}・收藏 ${ownedCount}/${totalGear}`
+        : `伴行：${petObj.name}${petStarStr} ｜ 🏆 魔王 ${rpg.bossCleared.length}/${BOSS_ROSTER.length}・破案 ${solvedCount}/${totalCases}・收藏 ${ownedCount}/${totalGear}`;
     }
 
     const navCoins = document.getElementById('btn-rpg-shop');
@@ -1202,20 +1233,31 @@
     }).length;
     const claimedSet = new Set((rpg && rpg.dailyClaims && rpg.dailyClaims[tKey]) || []);
 
+    const baseDone = {
+      dq_15: answered >= 15,
+      dq_high: highExams >= 1,
+      dq_master: mastered >= 2 || answered >= 35
+    };
+    const allBaseDone = baseDone.dq_15 && baseDone.dq_high && baseDone.dq_master;
+
     const quests = DAILY_QUESTS.map((q) => {
       let done = false;
       let progressText = '';
       if (q.id === 'dq_15') {
-        done = answered >= 15;
+        done = baseDone.dq_15;
         progressText = `${Math.min(15, answered)}/15題`;
       } else if (q.id === 'dq_high') {
-        done = highExams >= 1;
+        done = baseDone.dq_high;
         progressText = `${Math.min(1, highExams)}/1場`;
       } else if (q.id === 'dq_master') {
-        done = mastered >= 2 || answered >= 35;
+        done = baseDone.dq_master;
         if (mastered >= 2) progressText = '2/2錯題';
         else if (answered >= 35) progressText = '35/35題';
         else progressText = mastered > 0 ? `錯題${mastered}/2` : `${Math.min(35, answered)}/35題`;
+      } else if (q.id === 'dq_sprint') {
+        done = answered >= 80 || allBaseDone;
+        if (allBaseDone) progressText = '3/3任務全滿';
+        else progressText = `${Math.min(80, answered)}/80題`;
       }
       const claimed = claimedSet.has(q.id);
       return Object.assign({}, q, { done, claimed, claimable: done && !claimed, progressText });
@@ -1295,11 +1337,13 @@
     const ownedSet = new Set(rpg.owned || []);
     const ownedCount = allGearIds.filter((id) => ownedSet.has(id)).length;
     const totalGear = allGearIds.length;
-    const totalCases = getAllCases().length || 16;
+    const totalCases = getAllCases().length || 20;
     const solvedCount = (rpg.solvedCases || []).length;
     const clearedSet = new Set(rpg.bossCleared || []);
+    const equippedTitleId = (rpg.equipped && rpg.equipped.title) || '';
     const bossBadges = BOSS_ROSTER.map((b) => ({
-      id: b.id, name: b.name, label: b.firstClearDrop.label, cleared: clearedSet.has(b.id)
+      id: b.id, name: b.name, titleId: b.firstClearDrop.id, label: b.firstClearDrop.label,
+      cleared: clearedSet.has(b.id), equipped: equippedTitleId === b.firstClearDrop.id
     }));
     const milestones = ACHIEVEMENT_GEAR.slice().sort((a, b) => a.cases - b.cases).map((g) => ({
       cases: g.cases, id: g.id, name: g.name,
@@ -1315,11 +1359,31 @@
     };
   }
 
+  function equipBossTitle(titleId) {
+    const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
+    if (!progress) return false;
+    const rpg = ensureRpgState(progress);
+    const boss = BOSS_ROSTER.find((b) => b.firstClearDrop && b.firstClearDrop.id === titleId);
+    if (!boss || !rpg.bossCleared.includes(boss.id)) return false;
+    if (rpg.equipped.title === titleId) {
+      delete rpg.equipped.title;
+      showToast('✨ 已切回等級預設稱號！', 'win');
+    } else {
+      rpg.equipped.title = titleId;
+      showToast(`👑 已裝備首殺榮譽稱號【${boss.firstClearDrop.label}】！`, 'levelup');
+    }
+    rpg.updatedAt = Date.now();
+    if (window.App && typeof window.App.saveAndRefreshRpg === 'function') window.App.saveAndRefreshRpg();
+    renderArena();
+    return true;
+  }
+
   function renderTrophyCodexHtml(rpg) {
     const c = getTrophyCodexSummary(rpg);
-    const bossWall = c.bossBadges.map((b) =>
-      `<span class="trophy-chip ${b.cleared ? 'is-earned' : 'is-locked'}">${b.cleared ? escapeHtml(b.label) : '🔒 ' + escapeHtml(b.label)}</span>`
-    ).join('');
+    const bossWall = c.bossBadges.map((b) => {
+      if (!b.cleared) return `<span class="trophy-chip is-locked">🔒 ${escapeHtml(b.label)}</span>`;
+      return `<button type="button" class="trophy-chip is-earned is-clickable ${b.equipped ? 'is-equipped-title' : ''}" onclick="LucyRPG.equipBossTitle('${b.titleId}')" title="${b.equipped ? '點擊切回等級稱號' : '點擊裝備到首頁勇者徽章'}">${b.equipped ? '★ ' : ''}${escapeHtml(b.label)}</button>`;
+    }).join('');
     const gearTrack = c.milestones.map((m) =>
       `<span class="trophy-chip ${m.unlocked ? 'is-earned' : 'is-locked'}">${m.unlocked ? '✅' : `🔒破${m.cases}案`} ${escapeHtml(m.name)}</span>`
     ).join('');
@@ -1334,7 +1398,7 @@
           <span class="trophy-kpis">🎒 裝備 ${c.ownedCount}/${c.totalGear} ｜ 🔎 破案 ${c.solvedCount}/${c.totalCases} ｜ ⚔️ 首殺稱號 ${c.bossClearedCount}/${c.bossTotal}</span>
         </summary>
         <div class="trophy-body">
-          <div class="trophy-row"><span class="trophy-lbl">👑 魔王首殺稱號牆：</span>${bossWall}</div>
+          <div class="trophy-row"><span class="trophy-lbl">👑 魔王首殺稱號牆（點已獲得稱號可配戴）：</span>${bossWall}</div>
           <div class="trophy-row"><span class="trophy-lbl">🎁 隱藏限定裝進度：</span>${gearTrack}</div>
           <div class="muted" style="font-size:0.78rem;margin-top:4px;">${nextHint}</div>
         </div>
@@ -1350,6 +1414,17 @@
     if (item.hp) parts.push(`❤️+${Math.round(item.hp * mult)}`);
     if (item.crit) parts.push(`💥+${Math.round(item.crit * mult)}%`);
     return parts.join(' ');
+  }
+
+  function formatUpgradeDelta(item, curStar) {
+    const curM = getStarMult(curStar);
+    const nxtM = getStarMult(curStar + 1);
+    const parts = [];
+    if (item.atk) parts.push(`⚔️+${Math.round(item.atk * nxtM) - Math.round(item.atk * curM)}`);
+    if (item.def) parts.push(`🛡️+${Math.round(item.def * nxtM) - Math.round(item.def * curM)}`);
+    if (item.hp) parts.push(`❤️+${Math.round(item.hp * nxtM) - Math.round(item.hp * curM)}`);
+    if (item.crit) parts.push(`💥+${Math.round(item.crit * nxtM) - Math.round(item.crit * curM)}%`);
+    return parts.length ? `（${parts.join(' ')}）` : '';
   }
 
   function renderShop() {
@@ -1413,8 +1488,9 @@
         btnCls = 'btn btn-sm btn-outline';
       }
 
+      const upDelta = upgradable ? formatUpgradeDelta(item, star) : '';
       const upBtnHtml = upgradable
-        ? `<button type="button" class="btn btn-sm ${canUpgrade ? 'btn-accent' : 'btn-outline'} btn-upgrade" ${canUpgrade ? '' : 'disabled'}>⭐ 升至 ★${star + 1}（🪙${upCost}）</button>`
+        ? `<button type="button" class="btn btn-sm ${canUpgrade ? 'btn-accent' : 'btn-outline'} btn-upgrade" ${canUpgrade ? '' : 'disabled'}>⭐ 升至 ★${star + 1} 🪙${upCost}${escapeHtml(upDelta)}</button>`
         : (owned && !NON_UPGRADABLE_IDS.has(item.id) ? '<span class="star-max-pill">🌟 已滿星 MAX</span>' : '');
 
       div.innerHTML = `
@@ -1496,6 +1572,7 @@
     if (!CATALOG[cat]) return;
     activeTab = cat;
     renderShop();
+    resetModalScroll('rpg-modal');
   }
 
   // ================= ⚔️ BOSS BATTLE ARENA (STRICTLY TICKET-GATED, 20-30s TACTICAL) =================
@@ -1510,11 +1587,12 @@
     return { dmg: Math.round(base * variance * critMult * breakMult), isCrit };
   }
 
-  function calcBossDmg(rawBossAtk, heroDef, isGuarding, petShieldPct) {
+  function calcBossDmg(rawBossAtk, heroDef, guardMode, petShieldPct) {
     const variance = 0.95 + Math.random() * 0.10;
     const mitigated = Math.max(Math.round(rawBossAtk * 0.18), rawBossAtk - heroDef * 0.85);
     let dmg = mitigated * variance;
-    if (isGuarding) dmg *= 0.25;
+    if (guardMode === 'ult') dmg *= 0.25;
+    else if (guardMode === 'normal') dmg *= 0.45;
     if (petShieldPct > 0) dmg *= (1 - petShieldPct);
     return Math.max(5, Math.round(dmg));
   }
@@ -1527,15 +1605,18 @@
 
     const statusEl = document.getElementById('arena-status-bar');
     if (statusEl) {
-      statusEl.innerHTML = `
-        <div class="det-stat-top">
-          <span class="rpg-lv-pill">Lv.${stats.level} 戰力 ❤️${stats.maxHp} ⚔️${stats.atk} 🛡️${stats.def} 💥${stats.crit}%</span>
-          <span class="arena-tk-pill">⚔️ 討伐券：${rpg.bossTickets} 張</span>
-          <span class="pill pill-unit">已擊破 ${rpg.bossCleared.length} / ${BOSS_ROSTER.length} 階魔王</span>
-        </div>
-        <div class="muted" style="margin-top:6px;">考打分離規則：每完成 1 份 ≥80 分考卷（5題以上）自動存 +1 張討伐券（「👹 素養魔王專攻」或 40 題大考存 +2 張）！討伐券無法用金幣購買。</div>
-        ${renderTrophyCodexHtml(rpg)}
-      `;
+      statusEl.classList.toggle('hidden', Boolean(battle));
+      if (!battle) {
+        statusEl.innerHTML = `
+          <div class="det-stat-top">
+            <span class="rpg-lv-pill">Lv.${stats.level} 戰力 ❤️${stats.maxHp} ⚔️${stats.atk} 🛡️${stats.def} 💥${stats.crit}%</span>
+            <span class="arena-tk-pill">⚔️ 討伐券：${rpg.bossTickets} 張</span>
+            <span class="pill pill-unit">已擊破 ${rpg.bossCleared.length} / ${BOSS_ROSTER.length} 階魔王</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">考打分離規則：每完成 1 份 ≥80 分考卷（5題以上）自動存 +1 張討伐券（「👹 素養魔王專攻」或 40 題大考存 +2 張）！討伐券無法用金幣購買。</div>
+          ${renderTrophyCodexHtml(rpg)}
+        `;
+      }
     }
 
     const listEl = document.getElementById('arena-list-view');
@@ -1553,19 +1634,33 @@
     }
   }
 
+  function isBossUnlocked(rpg, bossIdx) {
+    if (bossIdx <= 0) return true;
+    const prev = BOSS_ROSTER[bossIdx - 1];
+    return Boolean(prev && Array.isArray(rpg.bossCleared) && rpg.bossCleared.includes(prev.id));
+  }
+
   function renderArenaRoster(container, rpg) {
     container.innerHTML = '';
     const grid = document.createElement('div');
     grid.className = 'det-case-grid';
-    BOSS_ROSTER.forEach((b) => {
+    BOSS_ROSTER.forEach((b, idx) => {
       const cleared = rpg.bossCleared.includes(b.id);
-      const canFight = rpg.bossTickets >= 1;
+      const unlocked = isBossUnlocked(rpg, idx);
+      const canFight = unlocked && rpg.bossTickets >= 1;
+      const prevBoss = idx > 0 ? BOSS_ROSTER[idx - 1] : null;
       const card = document.createElement('div');
       card.className = 'det-case-card boss-roster-card' + (cleared ? ' is-solved' : '');
+      const statusBadge = cleared
+        ? '<span class="pill pill-unit">✅ 已討伐</span>'
+        : (unlocked ? '<span class="pill pill-concept">🔥 挑戰中</span>' : '<span class="pill">🔒 待解鎖</span>');
+      const btnText = !unlocked
+        ? `🔒 先擊敗【${escapeHtml(prevBoss ? prevBoss.name : '前階魔王')}】解鎖`
+        : (canFight ? '⚔️ 消耗 1 張討伐券開戰！' : '🔒 寫完考卷（≥80分）領討伐券');
       card.innerHTML = `
         <div class="det-case-top">
           <span class="pill pill-hard">Lv.${b.lv} 魔王</span>
-          <span class="pill ${cleared ? 'pill-unit' : 'pill-concept'}">${cleared ? '✅ 已討伐' : '🔥 挑戰中'}</span>
+          ${statusBadge}
         </div>
         <div class="det-case-title" style="margin:4px 0;">${escapeHtml(b.name)}</div>
         <div class="muted" style="font-size:0.8rem;">${escapeHtml(b.subtitle)}</div>
@@ -1574,7 +1669,7 @@
           獎品：🪙${b.rewardCoins} ＋ 🔎+${b.rewardTickets}破案券${!cleared ? ` ＋ 首殺稱號【${escapeHtml(b.firstClearDrop.label)}】` : ''}
         </div>
         <button type="button" class="btn btn-sm ${canFight ? 'btn-danger' : 'btn-outline'}" ${canFight ? '' : 'disabled'} onclick="LucyRPG.startBossBattle('${b.id}')">
-          ${canFight ? '⚔️ 消耗 1 張討伐券開戰！' : '🔒 寫完考卷（≥80分）領討伐券'}
+          ${btnText}
         </button>
       `;
       grid.appendChild(card);
@@ -1586,8 +1681,9 @@
     const progress = window.App && window.App.getProgress ? window.App.getProgress() : null;
     if (!progress) return;
     const rpg = ensureRpgState(progress);
-    const boss = BOSS_ROSTER.find((b) => b.id === bossId);
-    if (!boss || rpg.bossTickets < 1) return;
+    const bossIdx = BOSS_ROSTER.findIndex((b) => b.id === bossId);
+    const boss = bossIdx >= 0 ? BOSS_ROSTER[bossIdx] : null;
+    if (!boss || !isBossUnlocked(rpg, bossIdx) || rpg.bossTickets < 1) return;
 
     rpg.bossTickets -= 1;
     rpg.updatedAt = Date.now();
@@ -1611,6 +1707,7 @@
       logs: [`⚔️ 遭遇【${boss.name}】（HP ${boss.hp}）！看準大招預警按 🛡️ 舉盾可觸發完美反擊！`]
     };
     renderArena();
+    resetModalScroll('arena-modal');
   }
 
   function arenaAction(actionType) {
@@ -1669,7 +1766,7 @@
       turnLogs.push(`✨ 發動【${sk.name}】${hitTag}！轟出 ${hit.dmg} 傷害${hit.isCrit ? ' 💥超級暴擊！' : ''}${extraDesc}`);
     } else if (actionType === 'guard') {
       isGuarding = true;
-      turnLogs.push('🛡️ Lucy 舉起滿分聖盾嚴陣以待（減傷 75%）！');
+      turnLogs.push(isUltTurn ? '🛡️ Lucy 看準大招舉起滿分聖盾（減傷 75% 準備完美反擊）！' : '🛡️ Lucy 舉起滿分聖盾防禦（減傷 55%）！');
     } else {
       return;
     }
@@ -1689,7 +1786,8 @@
 
     // 2. Boss phase
     const rawAtk = isUltTurn ? boss.ultAtk : boss.atk;
-    const bossDmg = calcBossDmg(rawAtk, hero.def, isGuarding, b.shieldPct);
+    const guardMode = isGuarding ? (isUltTurn ? 'ult' : 'normal') : '';
+    const bossDmg = calcBossDmg(rawAtk, hero.def, guardMode, b.shieldPct);
     b.shieldPct = 0; // shield consumed on hit
     b.heroHp = Math.max(0, b.heroHp - bossDmg);
     if (isUltTurn) {
@@ -1703,15 +1801,15 @@
       if (isUltTurn) {
         const counter = calcHeroDmg(hero.atk, 1.35, boss.def, hero.crit, { forceCrit: true, atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
         b.bossHp = Math.max(0, b.bossHp - counter.dmg);
-        const heal = Math.round(hero.maxHp * 0.10);
+        const heal = Math.round(hero.maxHp * 0.06);
         b.heroHp = Math.min(hero.maxHp, b.heroHp + heal);
         b.mp = Math.min(3, b.mp + 2);
         turnLogs.push(`⚡ 完美格擋大招！必暴擊反擊 ${counter.dmg} 傷害 ＋ 回血 ${heal} ＋ 能量 +2！`);
       } else {
-        const counter = calcHeroDmg(hero.atk, 0.65, boss.def, hero.crit, { atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
+        const counter = calcHeroDmg(hero.atk, 0.25, boss.def, hero.crit, { atkBuffTurns: b.atkBuffTurns, bossBreakTurns: b.bossBreakTurns });
         b.bossHp = Math.max(0, b.bossHp - counter.dmg);
         b.mp = Math.min(3, b.mp + 1);
-        turnLogs.push(`↩️ 順勢反擊！造成 ${counter.dmg} 傷害（能量 +1）`);
+        turnLogs.push(`↩️ 順勢小反擊！造成 ${counter.dmg} 傷害（能量 +1）`);
       }
     }
 
@@ -1790,7 +1888,7 @@
       : `<div class="arena-actions">
            <button type="button" class="btn btn-primary" onclick="LucyRPG.arenaAction('attack')">⚔️ 勇者斬擊<br><small>普攻＋能量 +1</small></button>
            <button type="button" class="btn btn-gold" ${b.mp < 2 ? 'disabled' : ''} onclick="LucyRPG.arenaAction('skill')">✨ ${escapeHtml(sk.name)}<br><small>耗 2 能量（目前 ${b.mp}/3）</small></button>
-           <button type="button" class="btn btn-accent" onclick="LucyRPG.arenaAction('guard')">🛡️ 聖盾防禦<br><small>${isUltNow ? '⭐ 擋大招必暴反擊！' : '減傷 75%＋反擊'}</small></button>
+           <button type="button" class="btn btn-accent" onclick="LucyRPG.arenaAction('guard')">🛡️ 聖盾防禦<br><small>${isUltNow ? '⭐ 擋大招75%必暴反擊！' : '減傷 55%＋反擊'}</small></button>
          </div>`;
 
     container.innerHTML = `
@@ -1822,8 +1920,10 @@
   }
 
   function exitBossFight() {
+    if (battle && !battle.ended && !confirm('戰鬥還在進行中！現在撤退會結束本場討伐且不退還討伐券喔，確定要返回嗎？')) return;
     battle = null;
     renderArena();
+    resetModalScroll('arena-modal');
   }
 
   function openArena() {
@@ -2060,6 +2160,7 @@
     if (stageProgress[caseId] == null) stageProgress[caseId] = 0;
     caseFeedback = null;
     renderDetective();
+    resetModalScroll('detective-modal');
   }
 
   function flipClue(caseId, idx) {
@@ -2126,6 +2227,7 @@
     activeCaseId = null;
     caseFeedback = null;
     renderDetective();
+    resetModalScroll('detective-modal');
   }
 
   function openDetective(caseId) {
@@ -2175,6 +2277,7 @@
     renderDailyQuests,
     getTrophyCodexSummary,
     renderTrophyCodexHtml,
+    equipBossTitle,
     renderAvatarSvg,
     renderBossSvg,
     renderHomeBar,

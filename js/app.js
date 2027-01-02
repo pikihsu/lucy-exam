@@ -147,7 +147,8 @@
       records: (raw.records && typeof raw.records === 'object' && !Array.isArray(raw.records)) ? raw.records : {},
       history: Array.isArray(raw.history) ? raw.history.slice(-60) : [],
       daily: (raw.daily && typeof raw.daily === 'object' && !Array.isArray(raw.daily)) ? raw.daily : {},
-      prefs: { ...base.prefs, ...(raw.prefs && typeof raw.prefs === 'object' ? raw.prefs : {}) }
+      prefs: { ...base.prefs, ...(raw.prefs && typeof raw.prefs === 'object' ? raw.prefs : {}) },
+      updatedAt: Number(raw.updatedAt) || 0
     };
     if (raw.rpg && typeof raw.rpg === 'object') out.rpg = raw.rpg;
     return out;
@@ -172,6 +173,7 @@
   let storageWarned = false;
   function saveProgress(data, skipSync) {
     try {
+      if (!skipSync) data.updatedAt = Date.now();
       // Trim daily logs older than 90 days to protect quota
       const keys = Object.keys(data.daily || {}).sort();
       if (keys.length > 90) {
@@ -244,55 +246,93 @@
   const Speaker = {
     speaking: false,
     queue: [],
+    lang: 'zh-TW',
+    rateOverride: null,
+    _currentUtter: null,
+    _speakTimer: null,
     supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
     cachedVoice: null,
     cachedEnVoice: null,
+    _loadVoices() {
+      if (!this.supported || !window.speechSynthesis.getVoices) return;
+      const vs = window.speechSynthesis.getVoices() || [];
+      if (!vs.length) return;
+      this.cachedVoice = vs.find((v) => /zh[-_]TW/i.test(v.lang)) || vs.find((v) => /zh/i.test(v.lang)) || null;
+      this.cachedEnVoice = vs.find((v) => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Aria|Zira|Jenny|Google US/i.test(v.name || ''))
+        || vs.find((v) => /en[-_]US/i.test(v.lang))
+        || vs.find((v) => /^en/i.test(v.lang))
+        || null;
+    },
     init() {
       if (!this.supported) return;
-      const load = () => {
-        const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        this.cachedVoice = vs.find((v) => /zh[-_]TW/i.test(v.lang)) || vs.find((v) => /zh/i.test(v.lang)) || null;
-        this.cachedEnVoice = vs.find((v) => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Aria|Zira|Jenny|Google US/i.test(v.name || ''))
-          || vs.find((v) => /en[-_]US/i.test(v.lang))
-          || vs.find((v) => /^en/i.test(v.lang))
-          || null;
-      };
-      load();
+      this._loadVoices();
       if ('onvoiceschanged' in window.speechSynthesis) {
-        window.speechSynthesis.onvoiceschanged = load;
+        window.speechSynthesis.onvoiceschanged = () => this._loadVoices();
       }
     },
     stop() {
+      if (this._speakTimer) { clearTimeout(this._speakTimer); this._speakTimer = null; }
       this.queue = [];
       this.speaking = false;
+      this._currentUtter = null;
+      this.rateOverride = null;
       if (this.supported) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_) {}
       }
       const btn = document.getElementById('btn-tts');
       if (btn) btn.textContent = '🔊 朗讀';
     },
-    toggle(rawText) {
-      if (!this.supported) return;
-      if (this.speaking) { this.stop(); return; }
+    _startQueue(chunks, lang, rateOverride) {
+      const wasActive = this.supported && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
       this.stop();
-      const cleaned = cleanTextForSpeech(rawText);
-      // Split into short chunks so iOS Safari never cuts off after 15 seconds!
-      this.queue = cleaned.split(/(?<=[。！？\n])/).map((x) => x.trim()).filter(Boolean);
-      if (this.queue.length === 0) return;
+      if (!chunks || chunks.length === 0) return;
+      if (!this.cachedVoice || !this.cachedEnVoice) this._loadVoices();
+      this.queue = chunks.slice();
+      this.lang = lang || 'zh-TW';
+      this.rateOverride = rateOverride || null;
       this.speaking = true;
       const btn = document.getElementById('btn-tts');
       if (btn) btn.textContent = '⏹️ 停止';
-      this._speakNext();
+      if (wasActive) {
+        this._speakTimer = setTimeout(() => {
+          this._speakTimer = null;
+          this._speakNext();
+        }, 60);
+      } else {
+        this._speakNext();
+      }
+    },
+    toggle(rawText) {
+      if (!this.supported) return;
+      if (this.speaking) { this.stop(); return; }
+      const cleaned = cleanTextForSpeech(rawText);
+      // Split into short chunks (no lookbehind for iPadOS < 16.4!) so Safari never cuts off after 15s
+      const chunks = (cleaned.match(/[^。！？\n]+[。！？\n]?/g) || []).map((x) => x.trim()).filter(Boolean);
+      this._startQueue(chunks, 'zh-TW', null);
     },
     _speakNext() {
       if (!this.speaking || this.queue.length === 0) { this.stop(); return; }
       const chunk = this.queue.shift();
       const utter = new SpeechSynthesisUtterance(chunk);
-      utter.lang = 'zh-TW';
-      utter.rate = state.progress.prefs.speechRate || 1.0;
-      if (this.cachedVoice) utter.voice = this.cachedVoice;
-      utter.onend = () => this._speakNext();
-      utter.onerror = () => this.stop();
+      utter.lang = this.lang;
+      if (this.lang === 'en-US') {
+        utter.rate = this.rateOverride || Math.min(1.0, (state.progress.prefs.speechRate || 1.0) * 0.92);
+        if (this.cachedEnVoice) utter.voice = this.cachedEnVoice;
+      } else {
+        utter.rate = state.progress.prefs.speechRate || 1.0;
+        if (this.cachedVoice) utter.voice = this.cachedVoice;
+      }
+      this._currentUtter = utter;
+      utter.onend = () => {
+        if (this._currentUtter === utter) this._speakNext();
+      };
+      utter.onerror = () => {
+        if (this._currentUtter === utter) this.stop();
+      };
       window.speechSynthesis.speak(utter);
     },
     playEnglish(rawText, rateOverride) {
@@ -300,19 +340,11 @@
         alert('這台裝置的瀏覽器不支援語音朗讀，建議使用 Safari 或 Chrome 開啟！');
         return;
       }
-      this.stop();
       const s = String(rawText || '').trim();
       if (!s) return;
-      this.speaking = true;
-      const btn = document.getElementById('btn-tts');
-      if (btn) btn.textContent = '⏹️ 停止';
-      const utter = new SpeechSynthesisUtterance(s);
-      utter.lang = 'en-US';
-      utter.rate = rateOverride || Math.min(1.0, (state.progress.prefs.speechRate || 1.0) * 0.92);
-      if (this.cachedEnVoice) utter.voice = this.cachedEnVoice;
-      utter.onend = () => this.stop();
-      utter.onerror = () => this.stop();
-      window.speechSynthesis.speak(utter);
+      // Chunk English passages by sentence without breaking decimal numbers (e.g. 3.5)
+      const chunks = (s.match(/[^.!?\n]+(?:[.!?]+(?=\s|$)|\n?)/g) || [s]).map((x) => x.trim()).filter(Boolean);
+      this._startQueue(chunks, 'en-US', rateOverride || null);
     }
   };
 
@@ -1071,11 +1103,11 @@
     return escaped.replace(PROMPT_TRAP_RE, '<span class="trap-word">$1</span>');
   }
 
-  // Render clickable highlighter sentences for Reading Passages!
+  // Render clickable highlighter sentences for Reading Passages (iPadOS <16.4 safe + supports Chinese & English!)
   function renderPassageWithHighlighter(passageText) {
     const el = document.getElementById('q-passage');
     el.innerHTML = '';
-    const parts = passageText.split(/(?<=[。！？\n])/);
+    const parts = passageText.match(/[^。！？.!?\n]+(?:[。！？.!?]+(?=\s|$)|[。！？\n]?)|\n/g) || [passageText];
     parts.forEach((seg) => {
       if (!seg) return;
       if (seg === '\n') { el.appendChild(document.createTextNode('\n')); return; }
@@ -1606,13 +1638,18 @@
       const noteHtml = sessLoot.specialNote
         ? `<div style="margin-top:4px;font-weight:800;color:#0F766E;">${escapeHtml(sessLoot.specialNote)}</div>`
         : '';
-      const focusTip = window.LucyRPG && LucyRPG.isFocusMode()
+      const focusOn = Boolean(window.LucyRPG && LucyRPG.isFocusMode());
+      const focusTip = focusOn
         ? '<div class="muted" style="margin-top:4px;">🎯 專心考試模式中：獎勵與票券已安全存進背包，解除專心模式即可使用！</div>' : '';
+      const dqStat = (!focusOn && window.LucyRPG && typeof LucyRPG.getDailyQuestStatus === 'function')
+        ? LucyRPG.getDailyQuestStatus(state.progress) : null;
+      const dqReminderHtml = (dqStat && dqStat.claimableCount > 0)
+        ? `<div><span class="sum-dq-alert">🎁 有 ${dqStat.claimableCount} 個每日學習任務達標囉！回首頁就能領金幣與票券！</span></div>` : '';
       lootEl.classList.remove('hidden');
       lootEl.innerHTML = `
         <div>
           <strong>${escapeHtml(sessLoot.rank)} 戰利品：+${totalXpGain} EXP・🪙 +${totalCoinGain} 金幣${bossTkHtml}${ticketHtml}</strong>
-          ${noteHtml}${focusTip}
+          ${noteHtml}${focusTip}${dqReminderHtml}
           <div class="muted" style="margin-top:3px;">Lv.${sessLoot.levelInfo.level} ${escapeHtml(sessLoot.levelInfo.title)} ｜ 🪙 ${(state.progress.rpg && state.progress.rpg.coins) || 0} 金幣 ｜ ⚔️ ${btkNow} 討伐券 ｜ 🔎 ${tkNow} 破案券</div>
         </div>
         <div class="rpg-loot-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2478,6 +2515,7 @@
   }
 
   function switchView(viewName) {
+    document.body.classList.remove('printing-worksheet');
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
     document.getElementById(`view-${viewName}`).classList.add('active');
     document.querySelectorAll('.nav-btn').forEach((b) => {
@@ -2958,7 +2996,7 @@
       }
 
       if (picked.length === 0) {
-        alert('這個範圍的延伸變形題已經都練過囉，試試全四科或擬真大考吧！');
+        alert('這個範圍的延伸變形題已經都練過囉，試試全五科或擬真大考吧！');
         return;
       }
       startSession('🧬 錯題延伸變形特訓（只出變化與素養）', shuffle(picked), 'instant', sc, { forceShuffle: true });
@@ -2975,7 +3013,7 @@
     },
     startGoldenSprint(scope) {
       const qs = buildWeightedGoldenSprint(scope || 'all', 10);
-      const label = scope === 'all' ? '全四科' : window.EXAM_BANKS[scope].name;
+      const label = scope === 'all' ? '全五科' : window.EXAM_BANKS[scope].name;
       startSession(`⚡ ${label}黃金衝刺卷`, qs, 'instant', scope || 'all', { forceShuffle: true });
     },
     startTonightPrescription() {
@@ -2993,6 +3031,9 @@
         } else if (entry.rec.generatorKey && window.MATH_GENERATOR) {
           const d = { ...window.MATH_GENERATOR.generateByKey(entry.rec.generatorKey), subjectId: 'math', subjectName: '數學', _parentMistakeKey: entry.key };
           picked.push(d);
+        } else if (window.VARIANT_ENGINE) {
+          const dyn = window.VARIANT_ENGINE.generateForQuestion({ subjectId: entry.rec.subjectId, conceptGroup: entry.rec.conceptGroup });
+          if (dyn) { dyn._parentMistakeKey = entry.key; picked.push(dyn); }
         }
       };
 
@@ -3082,13 +3123,20 @@
     toggleSpeak() {
       const s = state.session;
       if (!s) return;
+      if (Speaker.speaking) { Speaker.stop(); return; }
       const q = s.questions[s.index];
       if (q.audioText) {
         Speaker.playEnglish(q.audioText);
         return;
       }
       if (q.subjectId === 'english') {
-        Speaker.playEnglish((q.passage ? q.passage + '. ' : '') + q.prompt);
+        const cleanEn = ((q.passage ? q.passage + '. ' : '') + q.prompt)
+          .replace(/[（(][^）)]*[\u4e00-\u9fff][^）)]*[）)]/g, ' ')
+          .replace(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+/g, ' ')
+          .replace(/🎧|✍️|⚠️|🔤|📖|⭐/g, ' ')
+          .replace(/_+/g, ' blank ')
+          .replace(/\s+/g, ' ').trim();
+        Speaker.playEnglish(cleanEn || q.prompt);
         return;
       }
       const text = (q.passage ? q.passage + '。' : '') + q.prompt;
@@ -3357,6 +3405,9 @@
           else if (!used.has(staticQ.id)) { used.add(staticQ.id); picked.push(staticQ); }
         } else if (rec.generatorKey && window.MATH_GENERATOR) {
           picked.push({ ...window.MATH_GENERATOR.generateByKey(rec.generatorKey), subjectId: 'math', subjectName: '數學', _parentMistakeKey: key, isVariant: true });
+        } else if (window.VARIANT_ENGINE) {
+          const dyn = window.VARIANT_ENGINE.generateForQuestion({ subjectId: rec.subjectId, conceptGroup: rec.conceptGroup });
+          if (dyn) { dyn._parentMistakeKey = key; picked.push(dyn); }
         }
       });
       const records = state.progress.records || {};
@@ -3374,6 +3425,12 @@
       }
       startSession(`🎯 攻克最弱科・${bank.name}特訓`, shuffle(picked), 'instant', targetSid, { forceShuffle: true });
     },
+    printCramSheet() {
+      document.body.classList.remove('printing-worksheet');
+      const container = document.getElementById('print-worksheet');
+      if (container) container.setAttribute('aria-hidden', 'true');
+      window.print();
+    },
     printMistakeWorksheet() {
       const container = document.getElementById('print-worksheet');
       if (!container) { alert('找不到列印容器，請重新整理頁面後再試！'); return; }
@@ -3384,16 +3441,33 @@
       }
       if (_worksheetPrintTimer) { clearTimeout(_worksheetPrintTimer); _worksheetPrintTimer = null; }
       container.innerHTML = buildWorksheetHtml(items);
+      container.setAttribute('aria-hidden', 'false');
       document.body.classList.add('printing-worksheet');
-      void container.offsetHeight; // Force synchronous layout for iPad Safari AirPrint
 
+      const mql = window.matchMedia ? window.matchMedia('print') : null;
+      let seenPrintMedia = false;
+      let cleaned = false;
+      const onMediaChange = (ev) => {
+        if (ev.matches) seenPrintMedia = true;
+        else if (seenPrintMedia) cleanup();
+      };
       const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
         document.body.classList.remove('printing-worksheet');
+        container.setAttribute('aria-hidden', 'true');
+        container.innerHTML = '';
         window.removeEventListener('afterprint', cleanup);
-        if (_worksheetPrintTimer) { clearTimeout(_worksheetPrintTimer); _worksheetPrintTimer = null; }
+        if (mql) {
+          if (typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onMediaChange);
+          else if (typeof mql.removeListener === 'function') mql.removeListener(onMediaChange);
+        }
       };
       window.addEventListener('afterprint', cleanup, { once: true });
-      _worksheetPrintTimer = setTimeout(cleanup, 1500);
+      if (mql) {
+        if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onMediaChange);
+        else if (typeof mql.addListener === 'function') mql.addListener(onMediaChange);
+      }
       window.print();
     },
     // Safari-safe export (DOM append + 10s delayed revoke!)
@@ -3509,6 +3583,10 @@
   const PinGate = {
     buf: '',
     pendingCallback: null,
+    _resetTimer: null,
+    _clearTimer() {
+      if (this._resetTimer) { clearTimeout(this._resetTimer); this._resetTimer = null; }
+    },
     isUnlocked() {
       try { return localStorage.getItem(PIN_STORE_KEY) === EXPECTED_PIN_HASH; } catch (_) { return false; }
     },
@@ -3523,20 +3601,23 @@
     verifyFor(onSuccess, title, desc) {
       const gate = document.getElementById('pin-gate');
       if (!gate) return;
+      this._clearTimer();
       this.pendingCallback = typeof onSuccess === 'function' ? onSuccess : null;
       this.buf = '';
       this.setPromptCopy(title || '🔓 家長通關碼驗證', desc || '請輸入 4 位數家庭通關碼確認操作', true);
       document.getElementById('pin-error').classList.add('hidden');
       this.renderDots();
       gate.classList.remove('hidden');
-      document.body.classList.add('pin-locked');
+      document.body.classList.add('pin-verifying');
     },
     cancel() {
       if (!this.pendingCallback) return;
+      this._clearTimer();
       this.pendingCallback = null;
       this.buf = '';
       document.getElementById('pin-gate').classList.add('hidden');
       document.body.classList.remove('pin-locked');
+      document.body.classList.remove('pin-verifying');
     },
     init() {
       const gate = document.getElementById('pin-gate');
@@ -3551,7 +3632,7 @@
         this.renderDots();
       }
       window.addEventListener('keydown', (e) => {
-        if (!document.body.classList.contains('pin-locked')) return;
+        if (gate.classList.contains('hidden')) return;
         if (/^[0-9]$/.test(e.key)) this.press(e.key);
         else if (e.key === 'Backspace') this.back();
         else if (e.key === 'Escape') {
@@ -3565,6 +3646,7 @@
       dots.forEach((d, i) => d.classList.toggle('filled', i < this.buf.length));
     },
     press(digit) {
+      this._clearTimer();
       if (this.buf.length >= 4) return;
       document.getElementById('pin-error').classList.add('hidden');
       this.buf += digit;
@@ -3579,6 +3661,7 @@
           }
           document.getElementById('pin-gate').classList.add('hidden');
           document.body.classList.remove('pin-locked');
+          document.body.classList.remove('pin-verifying');
           SoundFX.play('correct');
           syncTopbarHeight();
           if (cb) cb();
@@ -3589,12 +3672,12 @@
           void dotsEl.offsetWidth;
           dotsEl.classList.add('shake');
           document.getElementById('pin-error').classList.remove('hidden');
-          setTimeout(() => { this.buf = ''; this.renderDots(); }, 320);
+          this._resetTimer = setTimeout(() => { this._resetTimer = null; this.buf = ''; this.renderDots(); }, 320);
         }
       }
     },
-    back() { this.buf = this.buf.slice(0, -1); this.renderDots(); },
-    clear() { this.buf = ''; document.getElementById('pin-error').classList.add('hidden'); this.renderDots(); }
+    back() { this._clearTimer(); this.buf = this.buf.slice(0, -1); this.renderDots(); },
+    clear() { this._clearTimer(); this.buf = ''; document.getElementById('pin-error').classList.add('hidden'); this.renderDots(); }
   };
   window.PinGate = PinGate;
 
@@ -3614,6 +3697,23 @@
     const chkSkip = document.getElementById('chk-skip-mastered');
     if (chkSkip) chkSkip.addEventListener('change', renderConfigPanel);
     window.addEventListener('resize', syncTopbarHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncTopbarHeight, 120));
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const pinGate = document.getElementById('pin-gate');
+      if (pinGate && !pinGate.classList.contains('hidden')) return;
+      const bh = document.getElementById('bughunt-modal');
+      if (bh && !bh.classList.contains('hidden')) { App.closeBugHunt(false); return; }
+      const syncM = document.getElementById('sync-modal');
+      if (syncM && !syncM.classList.contains('hidden') && window.CloudSync) { CloudSync.closeModal(); return; }
+      const rpgM = document.getElementById('rpg-modal');
+      if (rpgM && !rpgM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closeShop(); return; }
+      const detM = document.getElementById('detective-modal');
+      if (detM && !detM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closeDetective(); return; }
+      const arenaM = document.getElementById('arena-modal');
+      if (arenaM && !arenaM.classList.contains('hidden') && window.LucyRPG) { LucyRPG.closeArena(); return; }
+      if (window.Scratchpad && Scratchpad.open) Scratchpad.toggle(false);
+    });
     renderHome();
     if (window.CloudSync) window.CloudSync.init();
   });

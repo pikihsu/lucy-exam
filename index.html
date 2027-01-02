@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lucy期末考" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lucy 115上 期末考互動測驗系統 v5.6</title>
-  <link rel="stylesheet" href="css/style.css?v=5.6" />
+  <title>Lucy 115上 期末考互動測驗系統 v5.7</title>
+  <link rel="stylesheet" href="css/style.css?v=5.7" />
 </head>
 <body>
   <!-- Family 4-Digit PIN Lock Gate (Remembers unlocked device in localStorage) -->
@@ -403,7 +403,7 @@
             </div>
             <div class="header-btns">
               <button id="btn-cram-mask" class="btn btn-accent" onclick="App.toggleCramMask()">🙈 開啟遮罩抽考</button>
-              <button class="btn btn-outline" onclick="window.print()">🖨️ 列印 A4 小抄</button>
+              <button class="btn btn-outline" onclick="App.printCramSheet()">🖨️ 列印 A4 小抄</button>
             </div>
           </div>
 
@@ -514,7 +514,10 @@
           <button class="btn btn-sm btn-primary" onclick="Scratchpad.toggle(false)">收起</button>
         </div>
       </div>
-      <canvas id="scratchpad-canvas"></canvas>
+      <div class="scratchpad-stage">
+        <canvas id="scratchpad-bg-canvas" aria-hidden="true"></canvas>
+        <canvas id="scratchpad-canvas"></canvas>
+      </div>
     </div>
   </div>
 
@@ -635,26 +638,26 @@
   <!-- RPG Level-Up / Purchase Floating Toast -->
   <div id="rpg-toast" class="rpg-toast no-print"></div>
 
-  <!-- Load All Banks & Engines (Cache-busted ?v=5.6 for iPad Safari!) -->
-  <script src="data/chinese.js?v=5.6"></script>
-  <script src="data/chinese_extra.js?v=5.6"></script>
-  <script src="data/math.js?v=5.6"></script>
-  <script src="data/math_extra.js?v=5.6"></script>
-  <script src="data/science.js?v=5.6"></script>
-  <script src="data/science_extra.js?v=5.6"></script>
-  <script src="data/social.js?v=5.6"></script>
-  <script src="data/social_extra.js?v=5.6"></script>
-  <script src="data/english.js?v=5.6"></script>
-  <script src="data/cheatsheet.js?v=5.6"></script>
-  <script src="data/v4_teacher_pack.js?v=5.6"></script>
-  <script src="data/booster_packs.js?v=5.6"></script>
-  <script src="data/detective_cases.js?v=5.6"></script>
-  <script src="js/math-generator.js?v=5.6"></script>
-  <script src="js/variant-engine.js?v=5.6"></script>
-  <script src="js/hint-engine.js?v=5.6"></script>
-  <script src="js/scratchpad.js?v=5.6"></script>
-  <script src="js/sync.js?v=5.6"></script>
-  <script src="js/rpg.js?v=5.6"></script>
-  <script src="js/app.js?v=5.6"></script>
+  <!-- Load All Banks & Engines (Cache-busted ?v=5.7 for iPad Safari!) -->
+  <script src="data/chinese.js?v=5.7"></script>
+  <script src="data/chinese_extra.js?v=5.7"></script>
+  <script src="data/math.js?v=5.7"></script>
+  <script src="data/math_extra.js?v=5.7"></script>
+  <script src="data/science.js?v=5.7"></script>
+  <script src="data/science_extra.js?v=5.7"></script>
+  <script src="data/social.js?v=5.7"></script>
+  <script src="data/social_extra.js?v=5.7"></script>
+  <script src="data/english.js?v=5.7"></script>
+  <script src="data/cheatsheet.js?v=5.7"></script>
+  <script src="data/v4_teacher_pack.js?v=5.7"></script>
+  <script src="data/booster_packs.js?v=5.7"></script>
+  <script src="data/detective_cases.js?v=5.7"></script>
+  <script src="js/math-generator.js?v=5.7"></script>
+  <script src="js/variant-engine.js?v=5.7"></script>
+  <script src="js/hint-engine.js?v=5.7"></script>
+  <script src="js/scratchpad.js?v=5.7"></script>
+  <script src="js/sync.js?v=5.7"></script>
+  <script src="js/rpg.js?v=5.7"></script>
+  <script src="js/app.js?v=5.7"></script>
 </body>
 </html>

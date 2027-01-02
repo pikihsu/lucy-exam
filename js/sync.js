@@ -10,6 +10,7 @@
   const AUTO_SYNC_DEBOUNCE_MS = 2500;
 
   let syncInFlight = false;
+  let pendingSyncDir = null;
   let autoSyncTimer = null;
 
   function defaultConfig() {
@@ -366,7 +367,10 @@
       if (!silent) openModal();
       return { ok: false, error: msg };
     }
-    if (syncInFlight) return { ok: false, error: '同步進行中' };
+    if (syncInFlight) {
+      pendingSyncDir = (pendingSyncDir === 'both' || dir === 'both') ? 'both' : 'pull';
+      return { ok: false, error: '同步進行中（已排隊自動重試）' };
+    }
 
     syncInFlight = true;
     updateBadge('syncing');
@@ -433,6 +437,7 @@
       const localData = (window.App && typeof window.App.getProgress === 'function')
         ? window.App.getProgress()
         : { version: 3, records: {}, history: [], daily: {} };
+      const prePatchUpdatedAt = Number(localData && localData.updatedAt) || 0;
       const merged = mergeProgress(localData, remoteData);
 
       if (dir !== 'pull') {
@@ -453,19 +458,29 @@
         }
       }
 
+      // Race-condition safeguard: re-merge against LIVE local state so in-flight quiz answers are NEVER erased!
+      const liveLocal = (window.App && typeof window.App.getProgress === 'function')
+        ? window.App.getProgress()
+        : merged;
+      const liveUpdatedAt = Number(liveLocal && liveLocal.updatedAt) || 0;
+      const finalMerged = mergeProgress(liveLocal, merged);
+      if (dir !== 'pull' && liveUpdatedAt > prePatchUpdatedAt) {
+        pendingSyncDir = 'both';
+      }
+
       if (window.App && typeof window.App.applyExternalProgress === 'function') {
-        window.App.applyExternalProgress(merged);
+        window.App.applyExternalProgress(finalMerged);
       }
 
       cfg.lastSyncAt = Date.now();
       saveConfig(cfg);
       updateBadge();
 
-      const recCount = Object.keys(merged.records || {}).length;
-      const histCount = (merged.history || []).length;
+      const recCount = Object.keys(finalMerged.records || {}).length;
+      const histCount = (finalMerged.history || []).length;
       const actionLabel = dir === 'pull' ? '已從雲端下載並合併' : '已雙向合併並上傳雲端';
       setStatus(`✅ ${actionLabel}（${formatTimeHHMM(cfg.lastSyncAt)}）！累計 ${recCount} 題作答紀錄、${histCount} 次測驗。`, 'ok');
-      return { ok: true, merged };
+      return { ok: true, merged: finalMerged };
     } catch (e) {
       const msg = (e && e.message) ? e.message : '同步失敗，請稍後再試。';
       updateBadge('error');
@@ -473,6 +488,11 @@
       return { ok: false, error: msg };
     } finally {
       syncInFlight = false;
+      if (pendingSyncDir) {
+        const nextDir = pendingSyncDir;
+        pendingSyncDir = null;
+        setTimeout(() => { syncNow(nextDir, { silent: true }); }, 150);
+      }
     }
   }
 

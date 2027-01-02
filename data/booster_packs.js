@@ -644,7 +644,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（trip：旅行 vs 絆倒）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・dr & tr',
-        audioText: 'Watch out for the rock on the path, or you will trip and hurt your knee.',
+        audioText: 'Watch out for the rock on the path, or you will blank and hurt your knee.',
         prompt: '🎧 Choose the best word (注意第二意思！):\n"Watch out for the rock on the path, or you will ___ and hurt your knee."',
         options: ['trip', 'tree', 'train', 'track'],
         answer: 0,
@@ -660,7 +660,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（flat：平坦的 vs 輪胎漏氣）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・fl & gl',
-        audioText: 'Dad cannot ride his bike today because the back tire is flat.',
+        audioText: 'Dad cannot ride his bike today because the back tire is blank.',
         prompt: '🎧 Choose the best word (注意第二意思！):\n"Dad cannot ride his bike today because the back tire is ___."',
         options: ['flat', 'float', 'flip', 'flap'],
         answer: 0,
@@ -676,7 +676,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（block：積木 vs 阻擋／街區）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・bl & cl',
-        audioText: 'Please move your big umbrella. Do not block my view of the stage.',
+        audioText: 'Please move your big umbrella. Do not blank my view of the stage.',
         prompt: '🎧 Choose the best word:\n"Please move your big umbrella. Do not ___ my view of the stage."',
         options: ['block', 'blink', 'blow', 'blouse'],
         answer: 0,
@@ -692,7 +692,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（close：關閉 vs 接近的／親近的）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・bl & cl',
-        audioText: 'Our school is very close to the MRT station, so we walk there in three minutes.',
+        audioText: 'Our school is very blank to the MRT station, so we walk there in three minutes.',
         prompt: '🎧 Choose the best word (注意形容詞用法！):\n"Our school is very ___ to the MRT station, so we walk there in three minutes."',
         options: ['close', 'clean', 'clap', 'cloud'],
         answer: 0,
@@ -708,7 +708,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（clip：迴紋針 vs 修剪）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・bl & cl',
-        audioText: 'My fingernails are getting too long. I need to clip them tonight.',
+        audioText: 'My fingernails are getting too long. I need to blank them tonight.',
         prompt: '🎧 Choose the best word:\n"My fingernails are getting too long. I need to ___ them tonight."',
         options: ['clip', 'climb', 'click', 'clap'],
         answer: 0,
@@ -724,7 +724,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（cross：穿越 vs 生氣的）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・br & cr',
-        audioText: 'Mom was very cross with me because I broke her favorite cup and did not tell her.',
+        audioText: 'Mom was very blank with me because I broke her favorite cup and did not tell her.',
         prompt: '🎧 Choose the best word (注意形容詞情緒用法！):\n"Mom was very ___ with me because I broke her favorite cup."',
         options: ['cross', 'crowd', 'crown', 'crew'],
         answer: 0,
@@ -740,7 +740,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（free：免費 vs 有空的）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・fr & gr',
-        audioText: 'Are you free this Saturday afternoon? Let us go to the library together!',
+        audioText: 'Are you blank this Saturday afternoon? Let us go to the library together!',
         prompt: '🎧 Choose the best word:\n"Are you ___ this Saturday afternoon? Let us go to the library together!"',
         options: ['free', 'fresh', 'freeze', 'frown'],
         answer: 0,
@@ -756,7 +756,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（present：禮物 vs 出席的）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・pr',
-        audioText: 'All twenty-five students are present in the classroom today; nobody is absent.',
+        audioText: 'All twenty-five students are blank in the classroom today; nobody is absent.',
         prompt: '🎧 Choose the best word (與 absent 缺席相反！):\n"All twenty-five students are ___ in the classroom today; nobody is absent."',
         options: ['present', 'pretty', 'proud', 'price'],
         answer: 0,
@@ -772,7 +772,7 @@ window.EXAM_BOOSTER_PACKS.push({
         concept: '一字多義辨析（drop：掉落 vs 一滴）',
         conceptGroup: 'eng-cloze',
         source: '🎯 P01 ESL 多義字狙擊・dr & tr',
-        audioText: 'I felt a cold drop of rain land right on my nose.',
+        audioText: 'I felt a cold blank of rain land right on my nose.',
         prompt: '🎧 Choose the best word:\n"I felt a cold ___ of rain land right on my nose."',
         options: ['drop', 'drum', 'draw', 'dry'],
         answer: 0,
@@ -867,7 +867,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '記「載」（ㄗㄞˋ） ／ 「散」文（ㄙㄢˋ） ／ 情不自「禁」（ㄐㄧㄣˋ）'
         ],
         answer: 1,
-        explanation: '臺灣教育部標準讀音必記三大魔王：①「記載」讀四聲 ㄗㄞˋ（只有「一年半載、千載難逢」指「年」才讀 ㄗㄞˇ）；②「散步」讀四聲 ㄙㄢˋ（「散文、零散」讀 ㄙㄢˇ）；③「情不自禁、忍俊不禁」讀一聲 ㄐㄧㄣ（「禁止」才讀四聲 ㄐㄧㄣˋ）。因此只有第二組全對！'
+        explanation: '臺灣教育部標準讀音必記三大魔王：①「記載」讀四聲 ㄗㄞˋ（只有「一年半載、千載難逢」指「年」才讀 ㄗㄞˇ）；②「散步」讀四聲 ㄙㄢˋ（「散文、零散」讀 ㄙㄢˇ）；③「情不自禁、忍俊不禁」讀一聲 ㄐㄧㄣ（「禁止」才讀四聲 ㄐㄧㄣˋ）。因此只有「記『載』（ㄗㄞˋ）／『散』步（ㄙㄢˋ）／情不自『禁』（ㄐㄧㄣ）」全對！'
       },
       {
         id: 'p02-ch-004',
@@ -887,7 +887,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '看到同學的建議被「反映」到班會上，老師的「反應」非常親切，立刻「再」三叮嚀大家放心。'
         ],
         answer: [0, 1, 3],
-        explanation: '第三句藏了雙重錯字：① 不可或缺的物品是「必需品」（非「必須品」）；② 把情況或意見陳述出去是「反映」（非「反應」）。其餘三句中：在（時間點）、再（重複／繼續）、啟事（公告）、啟示（啟發）、必須（一定要）、反映（傳達意見）、反應（回應表現）全部正確！'
+        explanation: '藏著雙重錯字的是「水和空氣是生存的『必須』品…主動向環保局『反應』」這一句：① 不可或缺的物品是「必需品」（非「必須品」）；② 把情況或意見陳述出去是「反映」（非「反應」）。其餘三句中：在（時間點）、再（重複／繼續）、啟事（公告）、啟示（啟發）、必須（一定要）、反映（傳達意見）、反應（回應表現）全部正確！'
       },
       {
         id: 'p02-ch-005',
@@ -1379,7 +1379,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '臺灣現代國曆節日各有主題：「勞動節（5/1）、教師節（9/28）」屬於各行各業節日；「世界地球日（4/22）、世界閱讀日（4/23）」屬於議題倡導類節日'
         ],
         answer: [0, 1, 3],
-        explanation: '分類陷阱在第三項！印尼的「開齋節」屬於新住民與外來宗教文化節慶，跟開國紀念日、國慶日（「國家重要紀念日」）不同分類！泰國潑水節、越南雄王節與中秋文化、以及臺灣現代國曆節日分類皆完全正確！'
+        explanation: '分類陷阱在「印尼開齋節與開國紀念日、國慶日同屬國家重要紀念日」這項！印尼的「開齋節」屬於新住民與外來宗教文化節慶，跟開國紀念日、國慶日（「國家重要紀念日」）不同分類！泰國潑水節、越南雄王節與中秋文化、以及臺灣現代國曆節日分類皆完全正確！'
       }
     ]
   }
@@ -1454,7 +1454,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '最後一段提到的「魔法」，是指只要念出咒語，破掉的衣服就會自己變回全新，不必動手修補'
         ],
         answer: 0,
-        explanation: '細節比對零失誤！① 詩中明寫「打開鐵皮餅乾盒，裡面沒有酥脆的奶油香」，可知是把餅乾盒改當針線盒再利用（故第二選項錯）；② 將「銀亮的小針」譬喻為「勤勞的划船手」，生動寫出縫紉時來回穿梭的畫面；③ 最後一段的「魔法」象徵外婆惜物愛人、親手修補的心意，並非真的超自然咒語！'
+        explanation: '細節比對零失誤！① 詩中明寫「打開鐵皮餅乾盒，裡面沒有酥脆的奶油香」，可知是把餅乾盒改當針線盒再利用（並沒有把針線和餅乾混裝）；② 將「銀亮的小針」譬喻為「勤勞的划船手」，生動寫出縫紉時來回穿梭的畫面；③ 最後一段的「魔法」象徵外婆惜物愛人、親手修補的心意，並非真的超自然咒語！'
       },
       {
         id: 'p03-ch-004',
@@ -1474,7 +1474,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '一年半「載」（ㄗㄞˋ） ／ 「散」步（ㄙㄢˇ） ／ 「禁」止（ㄐㄧㄣ） ／ 凶「惡」（ㄜˋ）'
         ],
         answer: 2,
-        explanation: '臺灣教育部四大魔王多音字一次記死：①「載」：記載（ㄗㄞˋ）、滿載而歸（ㄗㄞˋ）；指「年」才讀三聲，如一年半載（ㄗㄞˇ）。②「散」：散步（ㄙㄢˋ）、解散（ㄙㄢˋ）；散文（ㄙㄢˇ）、零散（ㄙㄢˇ）。③「禁」：情不自禁（ㄐㄧㄣ，忍不住）；禁止（ㄐㄧㄣˋ）。④「惡」：厭惡（ㄨˋ，討厭）；凶惡（ㄜˋ，兇狠）。只有第三組四個全對！'
+        explanation: '臺灣教育部四大魔王多音字一次記死：①「載」：記載（ㄗㄞˋ）、滿載而歸（ㄗㄞˋ）；指「年」才讀三聲，如一年半載（ㄗㄞˇ）。②「散」：散步（ㄙㄢˋ）、解散（ㄙㄢˋ）；散文（ㄙㄢˇ）、零散（ㄙㄢˇ）。③「禁」：情不自禁（ㄐㄧㄣ，忍不住）；禁止（ㄐㄧㄣˋ）。④「惡」：厭惡（ㄨˋ，討厭）；凶惡（ㄜˋ，兇狠）。只有「記『載』（ㄗㄞˋ）／『散』文（ㄙㄢˇ）／情不自『禁』（ㄐㄧㄣ）／厭『惡』（ㄨˋ）」四個全對！'
       },
       {
         id: 'p03-ch-005',
@@ -1494,7 +1494,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '寫完回家「做」業後，請先檢查一遍「在」交給媽媽簽名，免得漏寫題目。'
         ],
         answer: [0, 2],
-        explanation: '揪出兩個選項裡的四個大錯字！① 第二句：「停水啟事」（公開聲明／公告，非啟示）、「生活必需品」（不可或缺的物品，非必須品）。② 第四句：「回家作業」（功課，非做業）、「再交給媽媽」（表先後順序「然後才」，非在）。第一、三句每個詞皆完全正確！'
+        explanation: '揪出兩個錯誤選項裡的四個大錯字！①「停水『啟示』…生活『必須』品」錯：應為「停水啟事」（公開聲明／公告）與「生活必需品」（不可或缺的物品）。②「回家『做』業…『在』交給媽媽」錯：應為「回家作業」（功課）與「再交給媽媽」（表先後順序「然後才」）。其餘「啟示／做／必須」與「反映／反應／在／再」兩句全對！'
       },
       {
         id: 'p03-ch-006',
@@ -1514,7 +1514,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '「與其」整天坐在書桌前發呆，「而且」不如立刻拿起筆把這份作業「半途而廢」地完成。'
         ],
         answer: 2,
-        explanation: '逐句抓蟲！① 第一句：「雖然……所以……」關聯詞混搭錯誤，前後是因果關係，應改為「因為……所以……」。② 第二句：「手足無措」形容慌張不知如何是好，與「從容應對」語意完全矛盾！③ 第四句：「與其……不如……」多塞了「而且」，且「半途而廢」指做到一半就放棄，不能用來形容「完成」作業。只有第三句的「即使……只要……就……」與「同心協力」邏輯滿分！'
+        explanation: '逐句抓蟲！①「雖然……所以……」關聯詞混搭錯誤，前後是因果關係，應改為「因為……所以……」。②「手足無措」形容慌張不知如何是好，與「從容應對」語意完全矛盾！③「與其……而且……不如……半途而廢」多塞了「而且」，且「半途而廢」指做到一半就放棄，不能形容「完成」作業。只有「即使……只要……同心協力……就……」邏輯滿分！'
       }
     ],
     math: [
@@ -2331,7 +2331,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '魯凱族習慣選在最炎熱的夏天打獵保存獵物，而鄒族的戰祭則是慶祝農曆三月播種發芽的春季活動'
         ],
         answer: 1,
-        explanation: '布農族木刻畫曆記錄的是農事與打耳祭等重要祭期；達悟族飛魚三祭順序是「招魚祭→收藏祭→終食祭」，終食祭後禁食飛魚以落實海洋永續；魯凱族是在「冬季」氣溫低時狩獵利於保存；農曆三月播種祭是「邵族」而非鄒族！因此第二項最正確！'
+        explanation: '布農族木刻畫曆記錄的是農事與打耳祭等重要祭期；達悟族飛魚三祭順序是「招魚祭→收藏祭→終食祭」，終食祭後禁食飛魚以落實海洋永續；魯凱族是在「冬季」氣溫低時狩獵利於保存；農曆三月播種祭是「邵族」而非鄒族！因此「皆展現原住民族順應自然、與環境共生的生活智慧」這項最正確！'
       },
       {
         id: 'p03-soc-004',
@@ -2377,7 +2377,7 @@ window.EXAM_BOOSTER_PACKS.push({
           '無論是湖口與三峽轉型文化觀光、南屯呈現新舊商家並存，或是橋南保存古樸打鐵鋪，都是認識家鄉歷史變遷的重要窗口'
         ],
         answer: [0, 1, 3],
-        explanation: '第三項是經典陷阱！臺中南屯老街早年雖多打鐵農具老店，但現今展現的是「傳統老店與現代新興商店並存」的活力，並非禁止開新店！其餘三項精準歸納了五大老街特色與交通變遷的因果關係！'
+        explanation: '陷阱選項是「臺中南屯老街嚴格禁止開設現代新商店」！臺中南屯老街早年雖多打鐵農具老店，但現今展現的是「傳統老店與現代新興商店並存」的活力，並非禁止開新店！其餘三項精準歸納了五大老街特色與交通變遷的因果關係！'
       },
       {
         id: 'p03-soc-006',
