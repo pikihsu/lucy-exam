@@ -670,17 +670,29 @@
   function getBoosterQuestionList() {
     const out = [];
     const seen = new Set();
-    // Hot pack questions come first, then latest static booster pack!
     const allQs = getAllQuestionsFlat();
-    allQs.filter((q) => q.isHotPack).forEach((q) => { if (!seen.has(q.id)) { seen.add(q.id); out.push(q); } });
     const packs = Array.isArray(window.EXAM_BOOSTER_PACKS) ? window.EXAM_BOOSTER_PACKS : [];
     const latest = packs.length > 0 ? packs[packs.length - 1] : null;
+    const latestList = [];
+
+    // Newest-first tiering: Latest static pack (e.g. P04) + Cloud Hot Pack -> P03 -> P02 -> P01
     if (latest) {
       allQs.filter((q) => q.packId === latest.packId && !q.isHotPack).forEach((q) => {
+        if (!seen.has(q.id)) { seen.add(q.id); out.push(q); latestList.push(q); }
+      });
+    }
+    const hotQs = [];
+    allQs.filter((q) => q.isHotPack).forEach((q) => {
+      if (!seen.has(q.id)) { seen.add(q.id); out.push(q); hotQs.push(q); }
+    });
+    for (let i = packs.length - 2; i >= 0; i--) {
+      const pid = packs[i].packId;
+      allQs.filter((q) => q.packId === pid && !q.isHotPack).forEach((q) => {
         if (!seen.has(q.id)) { seen.add(q.id); out.push(q); }
       });
     }
-    return { list: out, latest, hasHot: Boolean(hotPackMeta && hotPackMeta.items && allQs.some((q) => q.isHotPack)) };
+    const hasHot = Boolean(hotPackMeta && hotPackMeta.items && hotQs.length > 0);
+    return { list: out, latest, latestList, hotQs, hasHot };
   }
 
   function renderCountdownStamp() {
@@ -770,22 +782,30 @@
         : '自動組合弱點觀念 ＋ 未練單元補漏 ＋ 動態變形題（10 題防背答案）！';
     document.getElementById('rx-parent-tip').textContent = tip;
 
-    // v5.0 Modular Booster Pack Card
+    // v5.0-v5.91 Multi-Pack Modular Booster Card (Shows latest pack + ALL unseen booster/hot packs!)
     const bCard = document.getElementById('booster-card');
     if (bCard) {
-      const { list: bList, latest, hasHot } = getBoosterQuestionList();
+      const { list: bList, latest, latestList, hotQs, hasHot } = getBoosterQuestionList();
       if (bList.length > 0) {
-        const doneCnt = bList.filter((q) => state.progress.records[q.id] && state.progress.records[q.id].attempts > 0).length;
+        const isDone = (q) => Boolean(state.progress.records[q.id] && state.progress.records[q.id].attempts > 0);
+        const doneCnt = bList.filter(isDone).length;
         const remainCnt = Math.max(0, bList.length - doneCnt);
-        const titleTxt = hasHot && hotPackMeta && hotPackMeta.title
-          ? `🎁 ${hotPackMeta.title}`
-          : (latest ? `🎁 新關卡 ${latest.shortTitle || latest.packId}` : '🎁 最新弱點補充包');
+        const latestRemain = latestList.filter((q) => !isDone(q)).length;
+        const hotRemain = hotQs.filter((q) => !isDone(q)).length;
+        let titleTxt = '🎁 最新弱點補充包';
+        if (latest && hasHot && hotRemain > 0) {
+          titleTxt = `🎁 ${latest.shortTitle || latest.packId} ＋ 雲端熱推 ${hotPackMeta.shortTitle || hotPackMeta.packId}`;
+        } else if (latest) {
+          titleTxt = `🎁 新關卡 ${latest.shortTitle || latest.packId}`;
+        } else if (hasHot && hotPackMeta && hotPackMeta.title) {
+          titleTxt = `🎁 ${hotPackMeta.title}`;
+        }
         document.getElementById('booster-title').textContent = titleTxt;
         document.getElementById('booster-count-pill').textContent = remainCnt > 0
-          ? `剩 ${remainCnt} 題未寫（已完成 ${doneCnt}/${bList.length}）`
+          ? `共剩 ${remainCnt} 題未寫（最新 ${latest ? latest.packId : '包'} 剩 ${latestRemain}/${latestList.length}）`
           : `🏆 全破！${bList.length}/${bList.length} 題`;
         document.getElementById('booster-desc').textContent =
-          (hasHot && hotPackMeta && hotPackMeta.desc) || (latest && latest.desc) || '針對近期錯題量身打造，優先出零舊題！';
+          (latest && latest.desc) || (hasHot && hotPackMeta && hotPackMeta.desc) || '針對近期錯題量身打造，優先出零舊題！';
         document.getElementById('booster-progress-fill').style.width = `${Math.round((doneCnt / bList.length) * 100)}%`;
         const hotPill = document.getElementById('booster-hot-pill');
         if (hotPill) hotPill.classList.toggle('hidden', !hasHot);
@@ -2875,19 +2895,22 @@
       startSession(`${bank.name}・${modeText}${skipMastered ? '（新題優先）' : ''}`, pool, state.config.mode, bank.id);
     },
     startBoosterPack(limitCount) {
-      const { list, latest, hasHot } = getBoosterQuestionList();
+      const { list, latest, latestList, hotQs, hasHot } = getBoosterQuestionList();
       if (list.length === 0) {
         alert('目前沒有最新補充包題目！');
         return;
       }
-      const unseen = list.filter((q) => !state.progress.records[q.id] || state.progress.records[q.id].attempts === 0);
-      const seen = list.filter((q) => state.progress.records[q.id] && state.progress.records[q.id].attempts > 0);
-      const ordered = shuffle(unseen).concat(shuffle(seen));
+      const isSeen = (q) => Boolean(state.progress.records[q.id] && state.progress.records[q.id].attempts > 0);
+      const topIds = new Set(latestList.concat(hotQs).map((q) => q.id));
+      const topUnseen = shuffle(list.filter((q) => topIds.has(q.id) && !isSeen(q)));
+      const olderUnseen = shuffle(list.filter((q) => !topIds.has(q.id) && !isSeen(q)));
+      const unseen = topUnseen.concat(olderUnseen);
+      const seen = shuffle(list.filter(isSeen));
+      const ordered = unseen.concat(seen);
       const maxN = Number(limitCount) || 10;
-      const picked = maxN >= 999 ? (unseen.length > 0 ? shuffle(unseen) : ordered) : ordered.slice(0, maxN);
-      const label = hasHot && hotPackMeta && hotPackMeta.shortTitle
-        ? hotPackMeta.shortTitle
-        : (latest ? (latest.shortTitle || latest.packId) : '最新補充包');
+      const cap = maxN >= 999 ? Math.min(40, Math.max(10, unseen.length || ordered.length)) : maxN;
+      const picked = (unseen.length > 0 ? unseen : ordered).slice(0, cap);
+      const label = (latest ? (latest.shortTitle || latest.packId) : (hasHot && hotPackMeta ? hotPackMeta.shortTitle : '最新補充包'));
       startSession(`🎁 ${label}（${unseen.length > 0 ? '零舊題優先' : '全破重刷'}）`, picked, 'instant', 'all', { forceShuffle: true });
     },
     startBossLiteracyDrill() {
